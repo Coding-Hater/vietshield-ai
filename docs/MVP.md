@@ -26,6 +26,10 @@ Baseline phân loại hai nhãn `legitimate` và `scam`. `scam` là mã kỹ thu
 
 Hai ngưỡng được chọn trên **452 mẫu validation**, dùng lưới bước 0,01. Chọn mốc thấp lớn nhất không vượt 0,50 mà tỷ lệ bắt được lớp dương từ mốc đó đạt ít nhất 95%. Mốc 0,40 đạt recall 95,45%. Chọn mốc cao nhỏ nhất từ 0,50 có ít nhất 20 tin vượt ngưỡng và precision từ 95%. Mốc 0,64 đạt precision 96,52%. Tập test được giữ nguyên cho kết quả baseline đã báo cáo. Các mốc này cần đánh giá lại khi có nguồn SMS hoặc chiến dịch khác.
 
+### Mở rộng tuần 15–16
+
+API trả thêm `risk_policy` và `thresholds` theo phiên bản thực sự suy luận. Baseline dùng `baseline-v1`. PhoBERT dùng `phobert-v1` với ngưỡng 0,0089 và 0,69 chọn trên cùng validation. Lưới 0,01 ban đầu cho ngưỡng thấp bằng 0 nên quy trình tinh chỉnh khoảng đầu với bước 0,0001. Có 305, 23 và 124 mẫu lần lượt ở mức thấp, trung bình và cao, trong đó 6, 8 và 118 mẫu mang nhãn dương. Đây là kết quả thăm dò, chưa kiểm chứng trên nguồn độc lập. [Chi tiết và khoảng bất định](THESIS.md).
+
 ## Giải thích
 
 Mỗi n-gram ký tự có đóng góp bằng giá trị TF-IDF nhân hệ số của Logistic Regression. Tổng đóng góp trên mọi đặc trưng cộng hệ số chặn là log-odds của lớp gộp. Giá trị dương làm tăng điểm lớp gộp và giá trị âm làm giảm điểm. API trả tối đa ba cụm cho mỗi chiều để giao diện dễ đọc. Các cụm ký tự có thể chồng lấp và là dấu hiệu của mô hình. Nên xác minh tin nhắn qua kênh chính thức trước khi chuyển tiền hoặc cung cấp thông tin.

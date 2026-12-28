@@ -5,6 +5,13 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt \
     && useradd --create-home appuser
 
+ARG INSTALL_OCR=false
+COPY requirements-ocr.txt .
+RUN if [ "$INSTALL_OCR" = "true" ]; then \
+      apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 libgomp1 \
+      && pip install --no-cache-dir -r requirements.txt -r requirements-ocr.txt; \
+    fi
+
 COPY app ./app
 COPY alembic.ini .
 COPY migrations ./migrations

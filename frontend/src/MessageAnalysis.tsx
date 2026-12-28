@@ -12,12 +12,21 @@ type Analysis = {
   score: number
   risk: Risk
   model_version: string
+  risk_policy: string
+  thresholds: [number, number]
+  history: string
   contributions: Contribution[]
   recommendations: string[]
 }
 
 const riskLabels: Record<Risk, string> = { low: 'Thấp', medium: 'Trung bình', high: 'Cao' }
-const formatScore = new Intl.NumberFormat('vi-VN', { style: 'percent', maximumFractionDigits: 1 })
+const formatScore = new Intl.NumberFormat('vi-VN', { style: 'percent', maximumFractionDigits: 2 })
+
+export function SaveStatus({ value }: { value: string }) {
+  if (value === 'saved') return <p className="mt-3 text-sm text-accent">Đã lưu vào lịch sử.</p>
+  if (value === 'unavailable') return <p role="alert" className="mt-3 text-warning">Có kết quả nhưng chưa lưu được. Hãy kiểm tra PostgreSQL.</p>
+  return null
+}
 
 function Result({ analysis }: { analysis: Analysis }) {
   return (
@@ -39,8 +48,12 @@ function Result({ analysis }: { analysis: Analysis }) {
         </div>
       </dl>
 
+      <p className="mt-3 text-sm text-muted">Điểm này phản ánh nhãn gộp. Bạn không thể dùng điểm để kết luận xác suất lừa đảo riêng.</p>
       <section className="mt-6 border-t border-line pt-5" aria-labelledby="explanation-title">
         <h3 id="explanation-title" className="font-semibold">Vì sao có kết quả này?</h3>
+        {analysis.model_version.endsWith('-phobert') ? (
+          <p className="mt-2 text-sm text-muted">PhoBERT xét ngữ cảnh trong tối đa 128 token. Phần cuối tin dài có thể bị cắt. Chưa có giải thích từng cụm từ.</p>
+        ) : <>
         <p className="mt-1 text-sm leading-relaxed text-muted">
           Các cụm ký tự dưới đây làm tăng hoặc giảm điểm cho nhãn gộp trong mô hình.
         </p>
@@ -60,6 +73,7 @@ function Result({ analysis }: { analysis: Analysis }) {
         ) : (
           <p className="mt-2 text-sm text-muted">Không có cụm ký tự có đóng góp đáng kể.</p>
         )}
+        </>}
       </section>
 
       <section className="mt-6 border-t border-line pt-5" aria-labelledby="recommendations-title">
@@ -69,6 +83,15 @@ function Result({ analysis }: { analysis: Analysis }) {
         </ul>
       </section>
       <p className="mt-6 wrap-anywhere text-xs text-muted">Phiên bản mô hình {analysis.model_version}</p>
+      {analysis.thresholds && (
+        <details className="mt-3 text-sm text-muted">
+          <summary className="cursor-pointer">Cách xác định mức cảnh báo</summary>
+          <p className="mt-2">Thấp khi điểm dưới {formatScore.format(analysis.thresholds[0])}.
+            Cao từ {formatScore.format(analysis.thresholds[1])}. Các điểm còn lại ở mức trung bình.</p>
+          <p>Nhãn dự đoán dùng mốc 50%. Bộ ngưỡng {analysis.risk_policy} dùng cho khuyến nghị.</p>
+        </details>
+      )}
+      <SaveStatus value={analysis.history} />
     </>
   )
 }
@@ -84,8 +107,8 @@ async function errorMessage(response: Response): Promise<string> {
   return 'Không thể phân tích tin nhắn. Hãy thử lại.'
 }
 
-export default function MessageAnalysis() {
-  const [text, setText] = useState('')
+export default function MessageAnalysis({ initialText = '', save = false }: { initialText?: string; save?: boolean }) {
+  const [text, setText] = useState(initialText)
   const [analysis, setAnalysis] = useState<Analysis | null>(null)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
@@ -103,7 +126,7 @@ export default function MessageAnalysis() {
     if (!text.trim() || length > MAX_MESSAGE_LENGTH || request.current) return
 
     const controller = new AbortController()
-    const timeout = window.setTimeout(() => controller.abort(), 12000)
+    const timeout = window.setTimeout(() => controller.abort(), 150000)
     request.current = controller
     setAnalysis(null)
     setError('')
@@ -112,7 +135,9 @@ export default function MessageAnalysis() {
     try {
       const response = await fetch('/api/v1/messages/analyze', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json',
+          ...(save ? { 'X-Save-History': '1' } : {}),
+          ...(initialText ? { 'X-Input-Kind': 'image' } : {}) },
         body: JSON.stringify({ text }),
         signal: controller.signal,
         cache: 'no-store',
@@ -139,9 +164,18 @@ export default function MessageAnalysis() {
 
   return (
     <section aria-labelledby="analysis-title">
-      <h1 id="analysis-title" className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
-        Phân tích tin nhắn
-      </h1>
+      {initialText ? (
+        <>
+          <h2 id="analysis-title" className="font-display text-3xl">Rà soát và sửa chữ trước khi phân tích</h2>
+          <p className="mt-2 text-warning" role="status">
+            OCR có thể bỏ sót chữ có dấu hoặc đọc sai số. Hãy đối chiếu với ảnh và chỉ giữ phần tin nhắn cần kiểm tra.
+          </p>
+        </>
+      ) : (
+        <h1 id="analysis-title" className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
+          Phân tích tin nhắn
+        </h1>
+      )}
       <p className="mt-3 max-w-xl text-pretty leading-relaxed text-muted">
         Kiểm tra tin nhắn tiếng Việt bằng mô hình phân loại với nhãn gộp “rác hoặc lừa đảo”.
       </p>
@@ -151,6 +185,8 @@ export default function MessageAnalysis() {
           <label htmlFor="message" className="block font-semibold">Nội dung tin nhắn</label>
           <textarea
             id="message"
+            autoComplete="off"
+            spellCheck={false}
             aria-describedby="message-count"
             aria-invalid={length > MAX_MESSAGE_LENGTH}
             rows={8}
@@ -172,6 +208,11 @@ export default function MessageAnalysis() {
             >
               {pending ? 'Đang phân tích…' : 'Phân tích'}
             </button>
+            <button type="button" disabled={pending || !text}
+              className="text-sm text-muted underline underline-offset-4 disabled:opacity-50"
+              onClick={() => { setText(''); setAnalysis(null); setError('') }}>
+              Xóa nội dung
+            </button>
             <p id="message-count" className="text-sm tabular-nums text-muted">
               {length} / 2.000 ký tự
             </p>
@@ -191,7 +232,7 @@ export default function MessageAnalysis() {
           {pending && <p role="status">Đang lấy kết quả từ mô hình…</p>}
           {!analysis && !error && !pending && (
             <p className="leading-relaxed text-muted">
-              Kết quả hiển thị mức rủi ro, các cụm ký tự có ảnh hưởng và cách xác minh tin nhắn.
+              Kết quả hiển thị mức cảnh báo, điểm mô hình và cách xác minh tin nhắn. Baseline còn giải thích các cụm ký tự ảnh hưởng đến điểm.
             </p>
           )}
         </section>

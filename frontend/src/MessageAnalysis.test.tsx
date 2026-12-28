@@ -15,6 +15,8 @@ it('gửi tin nhắn và hiển thị nhãn gộp, mức rủi ro, giải thích
     risk: 'high',
     score: 0.875,
     model_version: 'vs-public-sms-v1-baseline',
+    risk_policy: 'baseline-v1',
+    thresholds: [0.40, 0.64],
     contributions: [{ feature: ' phí', log_odds_contribution: 0.4 }],
     recommendations: ['Xác minh qua kênh chính thức.'],
   }))
@@ -30,6 +32,7 @@ it('gửi tin nhắn và hiển thị nhãn gộp, mức rủi ro, giải thích
 
   expect(await screen.findByText('Nghiêng về rác hoặc lừa đảo')).toBeTruthy()
   expect(screen.getByText('Cao')).toBeTruthy()
+  expect(screen.getByText(/Thấp khi điểm/).textContent).toContain('64%')
   expect(screen.getByText('↑ Tăng')).toBeTruthy()
   expect(screen.getByText('Xác minh qua kênh chính thức.')).toBeTruthy()
   expect(fetchAnalysis).toHaveBeenCalledWith('/api/v1/messages/analyze', expect.objectContaining({
@@ -37,7 +40,8 @@ it('gửi tin nhắn và hiển thị nhãn gộp, mức rủi ro, giải thích
     body: JSON.stringify({ text: 'Nội dung cần kiểm tra' }),
   }))
 
-  fireEvent.change(textarea, { target: { value: 'Nội dung đã đổi' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Xóa nội dung' }))
+  expect((textarea as HTMLTextAreaElement).value).toBe('')
   expect(screen.queryByText('Nghiêng về rác hoặc lừa đảo')).toBeNull()
 })
 

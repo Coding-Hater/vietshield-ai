@@ -1,9 +1,9 @@
 from alembic import context
-from sqlalchemy import MetaData
+from app.schema import metadata
 
 from app.database import create_database_engine, database_url
 
-target_metadata = MetaData()
+target_metadata = metadata
 
 
 def run_migrations() -> None:

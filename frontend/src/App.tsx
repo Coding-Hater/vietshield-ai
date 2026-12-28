@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import MessageAnalysis from './MessageAnalysis'
+import Workspace from './Workspace'
 
 type DatabaseStatus = 'connected' | 'not_configured' | 'unavailable' | 'unknown'
 type SystemStatus = { api: boolean; database: DatabaseStatus }
@@ -75,7 +75,7 @@ export default function App() {
       </header>
 
       <main className="space-y-10 py-10 sm:py-14">
-        <MessageAnalysis />
+        <Workspace />
         <details className="max-w-md border-t border-line pt-4" open>
           <summary className="mb-4 cursor-pointer font-semibold">Trạng thái hệ thống</summary>
           <dl className="space-y-3" aria-live="polite" aria-busy={status === null}>

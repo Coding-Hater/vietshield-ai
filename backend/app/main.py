@@ -1,13 +1,29 @@
-from contextlib import asynccontextmanager
+import asyncio
+import logging
+from contextlib import asynccontextmanager, suppress
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from app.api.health import router as health_router
 from app.api.messages import router as messages_router
+from app.api.ocr import router as ocr_router
+from app.api.urls import router as urls_router
 from app.database import create_database_engine, database_url
 from app.message_model import load_message_model
+from app.api.workspace import router as workspace_router
+from app.history import purge
+from app.registry import PhoBERT
+
+
+async def cleanup(engine):
+    while True:
+        try:
+            await asyncio.to_thread(purge, engine)
+        except HTTPException:
+            logging.getLogger(__name__).warning("History cleanup unavailable")
+        await asyncio.sleep(3600)
 
 
 @asynccontextmanager
@@ -15,10 +31,17 @@ async def lifespan(app: FastAPI):
     url = database_url()
     engine = create_database_engine(url) if url else None
     app.state.database_engine = engine
+    app.state.phobert = PhoBERT()
+    task = asyncio.create_task(cleanup(engine)) if engine is not None else None
     try:
         app.state.message_model = load_message_model()
         yield
     finally:
+        app.state.phobert.stop()
+        if task:
+            task.cancel()
+            with suppress(asyncio.CancelledError):
+                await task
         if engine is not None:
             engine.dispose()
 
@@ -26,6 +49,9 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="VietShield AI", version="0.2.0", lifespan=lifespan)
 app.include_router(health_router)
 app.include_router(messages_router)
+app.include_router(urls_router)
+app.include_router(ocr_router)
+app.include_router(workspace_router)
 
 
 @app.exception_handler(RequestValidationError)

@@ -1,0 +1,68 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, expect, it, vi } from 'vitest'
+import Workspace from './Workspace'
+
+afterEach(() => { cleanup(); vi.unstubAllGlobals() })
+
+function click(name: string) {
+  fireEvent.click(screen.getByRole('button', { name }))
+}
+
+it('lưu theo lựa chọn và báo lỗi lưu riêng với kết quả URL', async () => {
+  const api = vi.fn().mockResolvedValue(Response.json({
+    risk: 'low', recommendation: 'Kiểm tra nguồn', signals: [], history: 'unavailable',
+  }))
+  vi.stubGlobal('fetch', api)
+  render(<Workspace />)
+  const checkbox = screen.getByRole<HTMLInputElement>('checkbox')
+  expect(checkbox.checked).toBe(false)
+  fireEvent.click(checkbox)
+  click('Đường dẫn')
+  fireEvent.change(screen.getByLabelText(/Đường dẫn HTTP/), { target: { value: 'https://example.invalid' } })
+  click('Kiểm tra URL')
+  expect(await screen.findByText(/chưa lưu được/)).toBeTruthy()
+  expect(screen.getByText('Kiểm tra nguồn')).toBeTruthy()
+  expect(api.mock.calls[0][1].headers['X-Save-History']).toBe('1')
+})
+
+it('xác nhận trước khi xóa và tải lại lịch sử', async () => {
+  const api = vi.fn().mockResolvedValueOnce(Response.json({
+    items: [{ id: 'entry', kind: 'url', risk: 'low', version: 'url-rules-v1', score: null, created_at: '2026-01-01' }],
+    has_more: false,
+  })).mockResolvedValueOnce(new Response(null, { status: 204 }))
+    .mockResolvedValueOnce(Response.json({ items: [], has_more: false }))
+  vi.stubGlobal('fetch', api)
+  render(<Workspace />)
+  click('Lịch sử')
+  fireEvent.click(await screen.findByText('Xóa'))
+  expect(api).toHaveBeenCalledTimes(1)
+  click('Xác nhận xóa')
+  expect(await screen.findByText(/Chưa có kết quả/)).toBeTruthy()
+  expect(api).toHaveBeenCalledWith('/api/v1/history/entry', { method: 'DELETE' })
+})
+
+it('đổi khoảng thống kê và hiển thị khi trống', async () => {
+  const api = vi.fn().mockResolvedValueOnce(Response.json({ total: 1,
+    groups: [{ kind: 'image', risk: 'medium', day: '2026-01-01', count: 1 }] }))
+    .mockResolvedValueOnce(Response.json({ total: 0, groups: [] }))
+  vi.stubGlobal('fetch', api)
+  render(<Workspace />)
+  click('Thống kê')
+  expect(await screen.findByText('2026-01-01')).toBeTruthy()
+  fireEvent.change(screen.getByRole('combobox'), { target: { value: '30' } })
+  expect(await screen.findByText(/Chưa có lượt/)).toBeTruthy()
+  expect(api.mock.calls[1][0]).toBe('/api/v1/dashboard?days=30')
+})
+
+it('chỉ cập nhật lựa chọn mô hình sau khi API xác nhận', async () => {
+  const items = [{ name: 'PhoBERT', version: 'v2', configured: true, positive: {} }]
+  const api = vi.fn().mockResolvedValueOnce(Response.json({ items, selected: 'v1' }))
+    .mockResolvedValueOnce(Response.json({ selected: 'v2' }))
+    .mockResolvedValueOnce(Response.json({ items, selected: 'v2' }))
+  vi.stubGlobal('fetch', api)
+  render(<Workspace />)
+  click('Mô hình AI')
+  fireEvent.click(await screen.findByText('Chọn phiên bản'))
+  expect(await screen.findByText('Đang chọn')).toBeTruthy()
+  expect(api.mock.calls[1][0]).toBe('/api/v1/models/v2/select')
+})

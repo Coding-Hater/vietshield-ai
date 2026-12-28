@@ -3,7 +3,10 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException, Request, Response, status
 from pydantic import BaseModel, Field
 
-from app.message_model import MODEL_VERSION, Risk, UnusableMessage, risk_for_score
+from app.api.workspace import selected
+from app.history import record
+from app.message_model import Risk, UnusableMessage, risk_for_score
+from app.registry import resolve_model, risk_settings
 
 router = APIRouter(prefix="/api/v1", tags=["messages"])
 MAX_MESSAGE_LENGTH = 2000
@@ -44,6 +47,9 @@ class MessageAnalysis(BaseModel):
     score: float = Field(ge=0, le=1)
     risk: Risk
     model_version: str
+    risk_policy: str
+    thresholds: tuple[float, float]
+    history: Literal["off", "saved", "unavailable"] = "off"
     contributions: list[Contribution]
     recommendations: tuple[str, ...]
 
@@ -58,7 +64,8 @@ def analyze_message(body: MessageInput, request: Request, response: Response) ->
     if not body.text.strip():
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Hãy nhập nội dung tin nhắn.", headers=headers)
 
-    model = request.app.state.message_model
+    version = selected(request)
+    model = resolve_model(request.app.state, version)
     if model is None:
         raise HTTPException(
             status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -68,20 +75,28 @@ def analyze_message(body: MessageInput, request: Request, response: Response) ->
 
     try:
         label, score, explanation = model.predict(body.text)
+    except RuntimeError:
+        raise HTTPException(503, "Mô hình phân tích hiện chưa sẵn sàng.", headers=headers) from None
     except UnusableMessage as error:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(error), headers=headers) from None
 
-    risk = risk_for_score(score)
+    policy, thresholds = risk_settings(version)
+    risk = risk_for_score(score, *thresholds)
     response.headers.update(headers)
-    return MessageAnalysis(
+    result = MessageAnalysis(
         label=label,
         label_text=LABEL_TEXT[label],
         score=score,
         risk=risk,
-        model_version=MODEL_VERSION,
+        model_version=version,
+        risk_policy=policy,
+        thresholds=thresholds,
         contributions=[
             Contribution(feature=feature, log_odds_contribution=weight)
             for feature, weight in explanation
         ],
         recommendations=RECOMMENDATIONS[risk],
     )
+    kind = "image" if request.headers.get("X-Input-Kind") == "image" else "message"
+    result.history = record(request, response, kind, result)
+    return result

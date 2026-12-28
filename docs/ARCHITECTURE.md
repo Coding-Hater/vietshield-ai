@@ -8,8 +8,13 @@ Với hai sinh viên và 16 tuần, một backend FastAPI chia theo mô-đun gi�
 flowchart LR
     A["Trình duyệt"] --> B["nginx hoặc Vite dev proxy"]
     B --> C["FastAPI /api/v1"]
-    C -->|SELECT 1| D["PostgreSQL"]
+    C -->|Lịch sử, thống kê và danh mục| D["PostgreSQL"]
     C --> E["Baseline SMS trong bộ nhớ"]
+    C --> P["Tiến trình PhoBERT CPU tùy chọn"]
+    C --> F["URL · phân tích chuỗi cục bộ"]
+    C --> G["Pillow và PaddleOCR trên CPU"]
+    G --> H["Văn bản để người dùng rà soát"]
+    H -->|Người dùng xác nhận| B
 ```
 
 | API | Phản hồi |
@@ -18,20 +23,22 @@ flowchart LR
 | `GET /api/v1/ready` | HTTP 200, `status: ready`, `database: connected` khi truy vấn thành công |
 | `GET /api/v1/ready` khi chưa sẵn sàng | HTTP 503, `status: not_ready`, `database: unavailable` hoặc `not_configured` |
 | `GET /docs` | Swagger UI |
+| `POST /api/v1/urls/analyze` | Cảnh báo theo quy tắc tĩnh và danh sách dấu hiệu |
+| `POST /api/v1/images/extract` | Nhận byte PNG/JPEG, trả chữ OCR và số dòng để rà soát |
 | `POST /api/v1/messages/analyze` | Suy luận SMS tiếng Việt, điểm nhãn gộp rác/lừa đảo, mức rủi ro, giải thích và khuyến nghị |
 
-Compose giới hạn cổng công bố ở loopback. nginx phục vụ React và chuyển tiếp API. FastAPI dùng một engine SQLAlchemy mỗi tiến trình, dọn pool khi tắt, và trả về trạng thái tổng quát khi truy vấn lỗi. Alembic đã có cấu hình PostgreSQL. Migration đầu tiên sẽ tạo cùng tính năng có nhu cầu lưu trữ.
+Compose giới hạn cổng công bố ở loopback. nginx phục vụ React và chuyển tiếp API. FastAPI dùng một engine SQLAlchemy mỗi tiến trình, dọn pool khi tắt, và trả về trạng thái tổng quát khi truy vấn lỗi. Alembic quản lý schema và dữ liệu danh mục ban đầu.
 
 ## Luồng MVP văn bản
 
 1. API xác thực độ dài, chuẩn hóa Unicode và che định danh theo cùng quy tắc với dữ liệu huấn luyện.
 2. FastAPI nạp một lần mô hình có phiên bản sau khi kiểm tra SHA-256. Trả HTTP 503 nếu chưa nạp được mô hình.
 3. Bộ suy luận chạy trên CPU và trả nhãn gộp, điểm mô hình và đóng góp của đặc trưng. Ánh xạ mức rủi ro bằng ngưỡng chọn trên validation.
-4. API trả hướng dẫn phòng tránh theo mức cảnh báo. Luồng phân tích chạy độc lập với PostgreSQL và xử lý nội dung trong bộ nhớ. Tính năng lịch sử bổ sung sau khi chốt quyền lưu và xóa.
+4. API trả hướng dẫn phòng tránh theo mức cảnh báo. Luồng phân tích chạy độc lập với PostgreSQL và xử lý nội dung trong bộ nhớ. Khi bật lưu, API ghi kết quả tối thiểu vào PostgreSQL sau suy luận.
 
 [Chi tiết ngưỡng, cách giải thích và contract API](MVP.md).
 
-Dữ liệu dự kiến gồm `analysis_runs` với loại đầu vào, nhãn, mức rủi ro, thời điểm và phiên bản mô hình. Bảng `model_versions` lưu mã phiên bản, dấu vân tay dữ liệu/artifact, cấu hình thực nghiệm và chỉ số đã đo. Chỉ triển khai bảng, quan hệ và migration khi có luồng nghiệp vụ sử dụng.
+[Lịch sử và quản lý phiên bản](WORKSPACE.md) dùng hai bảng `analysis_runs` và `model_versions`. Khóa ngoại giữ phiên bản mô hình tại thời điểm suy luận. Với URL, bản ghi lưu phiên bản bộ quy tắc riêng. Dashboard nhóm theo múi giờ Việt Nam và phạm vi khóa trình duyệt.
 
 ## Phương pháp nghiên cứu
 
@@ -48,6 +55,6 @@ Dữ liệu dự kiến gồm `analysis_runs` với loại đầu vào, nhãn, m
 ## Bảo vệ dữ liệu và phân tích URL
 
 - URL là dữ liệu đầu vào. Luồng phân tích tuyệt đối không truy vấn DNS, gửi HTTP, theo chuyển hướng hay tạo liên kết bấm được từ URL nghi ngờ.
-- Ảnh dùng cho OCR có giới hạn kích thước, kiểu tệp và số pixel. Xử lý rồi xóa tệp tạm.
+- [Luồng OCR](URL_OCR.md) giới hạn dung lượng, kiểu tệp và số pixel. Ứng dụng đọc ảnh trong bộ nhớ.
 - Thiết kế lịch sử cần quyền truy cập, thời hạn lưu, xóa theo yêu cầu và hạn chế tối đa lưu nội dung gốc. Dữ liệu nhạy cảm không xuất hiện trong log hoặc artifact công khai.
 - Mức rủi ro thể hiện tín hiệu của hệ thống. Hướng dẫn người dùng xác minh qua kênh chính thức trước khi làm theo yêu cầu trong tin nhắn.

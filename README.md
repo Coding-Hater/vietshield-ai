@@ -4,6 +4,18 @@
 
 MVP hiện phân tích SMS tiếng Việt bằng baseline đã huấn luyện, hiển thị điểm cho nhãn gộp **rác hoặc lừa đảo**, mức rủi ro, các cụm ký tự có ảnh hưởng và khuyến nghị. Xem [hướng dẫn MVP](docs/MVP.md) và [yêu cầu và trạng thái](docs/REQUIREMENTS.md).
 
+Tuần 11–12 bổ sung kiểm tra URL thụ động và trích chữ PNG/JPEG bằng PaddleOCR để rà soát trước khi phân tích. Xem [cài đặt OCR, kiểm thử và giới hạn tiếng Việt](docs/URL_OCR.md). Cần tải trước hai mô hình để dùng OCR. Bản Compose mặc định chưa cài PaddleOCR.
+
+Tuần 13–14 bổ sung [lịch sử, thống kê và chuyển phiên bản AI](docs/WORKSPACE.md). Lịch sử tắt mặc định. Bật lưu để xem kết quả riêng của trình duyệt trong 30 ngày. Xem hướng dẫn liên kết để cấu hình PostgreSQL và PhoBERT khi chạy trực tiếp.
+
+## Hồ sơ bảo vệ
+
+- [Báo cáo tốt nghiệp](docs/THESIS.md) và [bản Word chỉnh sửa được](docs/VietShield-AI.docx)
+- [Kịch bản 12 phút cho hai người và câu hỏi phản biện](docs/DEFENSE.md)
+- [Biên bản kiểm thử, quy trình tái lập và giới hạn triển khai](docs/VERIFICATION.md)
+
+Trước khi trình diễn, làm theo hướng dẫn trong kịch bản và chạy `python check_demo.py` tại backend bằng môi trường ảo. Trạng thái kết nối PostgreSQL trên giao diện chỉ kiểm tra kết nối, chưa xác minh đủ các mô hình.
+
 ## Chạy bằng Docker Compose
 
 Cần Docker với Linux containers và Docker Compose v2 trở lên. Từ thư mục gốc, sao chép `.env.example` thành `.env` rồi đặt mật khẩu riêng cho PostgreSQL.
@@ -58,7 +70,7 @@ Nếu cổng 8000 đã được sử dụng, chạy Uvicorn với `--port 8001` 
 
 Bài kiểm thử mô hình thật cần artifact ở đường dẫn mặc định và `data/releases/vs-public-sms-v1/dataset.csv`. Git loại các tệp này khỏi repository. CI kiểm tra nhánh thiếu mô hình kể cả khi checkout không chứa artifact.
 
-Dùng Python trong môi trường ảo đã tạo. Có thể chạy Alembic trong stack Compose bằng `docker compose exec backend python -m alembic upgrade head`. Giai đoạn nền tảng chưa cần bảng nghiệp vụ. GitHub Actions cấu hình các job backend, frontend và kiểm tra toàn bộ stack qua nginx.
+Dùng Python trong môi trường ảo đã tạo. Compose chạy migration trước khi khởi động API. Nếu chạy trực tiếp với PostgreSQL, chạy `python -m alembic upgrade head` trong backend trước Uvicorn. Chỉ chạy kiểm thử tích hợp trên database kiểm thử riêng. GitHub Actions cấu hình các job backend, frontend và kiểm tra toàn bộ stack qua nginx.
 
 ## Cấu trúc dự án
 

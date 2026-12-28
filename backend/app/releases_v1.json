@@ -1,0 +1,77 @@
+{
+  "vs-public-sms-v1-baseline": {
+    "name": "TF-IDF + Logistic Regression",
+    "dataset": "vs-public-sms-v1",
+    "dataset_sha256": "385792fe9a344a597e8c19412586d495df99d4c01448b18cd50657f3f47a3f31",
+    "seed": 42,
+    "configuration": {
+      "analyzer": "char",
+      "ngram_range": [
+        3,
+        5
+      ],
+      "sublinear_tf": true,
+      "classifier": "LogisticRegression",
+      "max_iter": 1000,
+      "C": 10.0
+    },
+    "accuracy": 0.9493392070484582,
+    "macro_f1": 0.9389881213226057,
+    "test_size": 454,
+    "positive": {
+      "precision": 0.9037037037037037,
+      "recall": 0.9242424242424242,
+      "f1-score": 0.9138576779026217,
+      "support": 132.0
+    },
+    "files": {
+      "vs-public-sms-v1-baseline/text_baseline.joblib": "96759b002e71a3f70a0586b3315209a40d0ee99528d87a93e01e5b9f705507c9"
+    }
+  },
+  "vs-public-sms-v1-phobert": {
+    "name": "PhoBERT-base",
+    "dataset": "vs-public-sms-v1",
+    "dataset_sha256": "385792fe9a344a597e8c19412586d495df99d4c01448b18cd50657f3f47a3f31",
+    "seed": 42,
+    "configuration": {
+      "seed": 42,
+      "epochs": 3,
+      "batch_size": 8,
+      "max_tokens": 128,
+      "learning_rate": 2e-05,
+      "weight_decay": 0.01,
+      "warmup_steps": 51,
+      "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "device_type": "cuda",
+      "precision": "torch.bfloat16",
+      "word_segmenter": "VnCoreNLP RDRSegmenter (py-vncorenlp 0.1.4)",
+      "word_segmenter_revision": "62bbc58fe5d113c898eae112656be97dcf50b3a0",
+      "torch": "2.8.0+cu128",
+      "transformers": "4.57.3",
+      "python": "3.11.9",
+      "cpu_threads": 4,
+      "best_epoch": 3
+    },
+    "accuracy": 0.9691629955947136,
+    "macro_f1": 0.9627807837350385,
+    "test_size": 454,
+    "positive": {
+      "precision": 0.9402985074626866,
+      "recall": 0.9545454545454546,
+      "f1-score": 0.9473684210526315,
+      "support": 132.0
+    },
+    "files": {
+      "vncorenlp/models/wordsegmenter/vi-vocab": "0a47c5b55bbce163029d37730a67b9479740388695c29c106c112b815613eaa5",
+      "vncorenlp/models/wordsegmenter/wordsegmenter.rdr": "9e62f96bd93e37a24f364238e8d8ae986fa5dad6dbc9f4eae622ab3651b7fa06",
+      "vncorenlp/VnCoreNLP-1.2.jar": "9e2811cdbc2ddfc71d04be5dc36e185c88dcd1ad4d5d69e4ff2e1369dccf7793",
+      "vs-public-sms-v1-phobert/checkpoint/added_tokens.json": "6887f87ac991379ea91aedb4dd5e1af4f6ee38693ec0ca1c2b6209559ce283d8",
+      "vs-public-sms-v1-phobert/checkpoint/bpe.codes": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8",
+      "vs-public-sms-v1-phobert/checkpoint/config.json": "65ac1b669e67e550ab560ae44ec6b6bc81c5bdee377daba02c6a0cc3f44045e8",
+      "vs-public-sms-v1-phobert/checkpoint/model.safetensors": "4dbb60fb8df9cd7c94efec7743ada1c3d74147e2dae4242c1f2d243713fb79c9",
+      "vs-public-sms-v1-phobert/checkpoint/special_tokens_map.json": "eaf93cc0da3f87f0b8b13b433234465ee99aede80e008704ea480062035c2cee",
+      "vs-public-sms-v1-phobert/checkpoint/tokenizer_config.json": "59de4d1982406e28457bf1ae11d83baaac9fda053729ba259c387cd835012a28",
+      "vs-public-sms-v1-phobert/checkpoint/vocab.txt": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777"
+    }
+  }
+}

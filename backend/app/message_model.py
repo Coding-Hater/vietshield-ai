@@ -27,12 +27,21 @@ class UnusableMessage(ValueError):
     pass
 
 
-def risk_for_score(score: float) -> Risk:
-    if score < LOW_BOUNDARY:
+def risk_for_score(score: float, low: float = LOW_BOUNDARY, high: float = HIGH_BOUNDARY) -> Risk:
+    if score < low:
         return "low"
-    if score < HIGH_BOUNDARY:
+    if score < high:
         return "medium"
     return "high"
+
+
+def checked_text(text: str) -> str:
+    masked = mask_public_text(text)
+    if len(significant_text(masked).split()) < 2:
+        raise UnusableMessage("Hãy nhập ít nhất hai từ có nội dung sau khi che thông tin định danh.")
+    if RESIDUAL.search(masked):
+        raise UnusableMessage("Hãy xóa thông tin định danh còn sót rồi thử lại.")
+    return masked
 
 
 class MessageModel:
@@ -44,11 +53,7 @@ class MessageModel:
         self.feature_names = self.vectorizer.get_feature_names_out()
 
     def predict(self, text: str) -> tuple[str, float, list[tuple[str, float]]]:
-        masked = mask_public_text(text)
-        if len(significant_text(masked).split()) < 2:
-            raise UnusableMessage("Hãy nhập ít nhất hai từ có nội dung sau khi che thông tin định danh.")
-        if RESIDUAL.search(masked):
-            raise UnusableMessage("Hãy xóa thông tin định danh còn sót rồi thử lại.")
+        masked = checked_text(text)
 
         features = self.vectorizer.transform([masked])
         if not features.nnz:
