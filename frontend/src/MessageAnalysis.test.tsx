@@ -1,0 +1,65 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { afterEach, expect, it, vi } from 'vitest'
+import MessageAnalysis from './MessageAnalysis'
+
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+})
+
+it('gửi tin nhắn và hiển thị nhãn gộp, mức rủi ro, giải thích và khuyến nghị từ API', async () => {
+  const fetchAnalysis = vi.fn().mockResolvedValue(Response.json({
+    label: 'scam',
+    label_text: 'Nghiêng về rác hoặc lừa đảo',
+    positive_class: 'rác hoặc lừa đảo',
+    risk: 'high',
+    score: 0.875,
+    model_version: 'vs-public-sms-v1-baseline',
+    contributions: [{ feature: ' phí', log_odds_contribution: 0.4 }],
+    recommendations: ['Xác minh qua kênh chính thức.'],
+  }))
+  vi.stubGlobal('fetch', fetchAnalysis)
+  render(<MessageAnalysis />)
+
+  const textarea = screen.getByLabelText('Nội dung tin nhắn')
+  const button = screen.getByRole<HTMLButtonElement>('button', { name: 'Phân tích' })
+  expect(button.disabled).toBe(true)
+
+  fireEvent.change(textarea, { target: { value: 'Nội dung cần kiểm tra' } })
+  fireEvent.click(button)
+
+  expect(await screen.findByText('Nghiêng về rác hoặc lừa đảo')).toBeTruthy()
+  expect(screen.getByText('Cao')).toBeTruthy()
+  expect(screen.getByText('↑ Tăng')).toBeTruthy()
+  expect(screen.getByText('Xác minh qua kênh chính thức.')).toBeTruthy()
+  expect(fetchAnalysis).toHaveBeenCalledWith('/api/v1/messages/analyze', expect.objectContaining({
+    method: 'POST',
+    body: JSON.stringify({ text: 'Nội dung cần kiểm tra' }),
+  }))
+
+  fireEvent.change(textarea, { target: { value: 'Nội dung đã đổi' } })
+  expect(screen.queryByText('Nghiêng về rác hoặc lừa đảo')).toBeNull()
+})
+
+it('thông báo khi mô hình chưa sẵn sàng', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 503 })))
+  render(<MessageAnalysis />)
+
+  fireEvent.change(screen.getByLabelText('Nội dung tin nhắn'), { target: { value: 'Nội dung tin nhắn' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Phân tích' }))
+
+  expect((await screen.findByRole('alert')).textContent).toMatch('Mô hình phân tích hiện chưa sẵn sàng')
+  expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Phân tích' }).disabled).toBe(false)
+})
+
+it('chặn văn bản vượt quá 2.000 ký tự', () => {
+  const fetchAnalysis = vi.fn()
+  vi.stubGlobal('fetch', fetchAnalysis)
+  render(<MessageAnalysis />)
+
+  const textarea = screen.getByLabelText('Nội dung tin nhắn')
+  fireEvent.change(textarea, { target: { value: 'ắ'.repeat(2001) } })
+  expect(textarea.getAttribute('aria-invalid')).toBe('true')
+  expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Phân tích' }).disabled).toBe(true)
+  expect(fetchAnalysis).not.toHaveBeenCalled()
+})

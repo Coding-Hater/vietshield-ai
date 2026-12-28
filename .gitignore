@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# VietShield local configuration and artifacts
+.env.*
+!.env.example
+/data/
+/artifacts/
+/frontend/node_modules/
+/frontend/coverage/
+/frontend/.npm-logs/
+*.tsbuildinfo

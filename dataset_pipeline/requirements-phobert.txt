@@ -1,0 +1,5 @@
+-r requirements.txt
+torch>=2.6,<3
+transformers==4.57.3
+py-vncorenlp==0.1.4
+joblib==1.6.0
