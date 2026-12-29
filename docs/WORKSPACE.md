@@ -37,7 +37,7 @@ Chạy React ở cửa sổ khác bằng `npm run dev` trong frontend. Luôn m�
 
 ## Chuyển và kiểm chứng mô hình
 
-Mở **Mô hình AI**, chọn phiên bản, rồi phân tích tin nhắn và kiểm tra mã ở cuối kết quả. Có thể quay về baseline bằng cùng thao tác. Lựa chọn áp dụng cho tất cả tab trong phiên trình duyệt, không đổi cấu hình chung. URL luôn dùng url-rules-v1.
+Mở **Mô hình AI**, chọn phiên bản, rồi phân tích tin nhắn và kiểm tra mã ở cuối kết quả. Có thể quay về baseline bằng cùng thao tác. Lựa chọn áp dụng cho tất cả tab trong phiên trình duyệt, không đổi cấu hình chung. URL mới dùng `url-rules-v2`. Lịch sử cũ giữ phiên bản đã dùng khi phân tích.
 
 Danh mục [releases_v1.json](../backend/app/releases_v1.json) là snapshot từ baseline_metrics.json và phobert_metrics.json, cùng bản chia nhóm 454 mẫu test, seed 42. Migration đầu tiên ghi vào model_versions. Không chỉnh sửa snapshot cũ khi thêm phiên bản. Cần báo cáo thật, adapter suy luận, hash mới, migration bổ sung và kiểm thử chuyển về phiên bản trước. Giao diện không nhận tệp thực thi hoặc đường dẫn tùy ý.
 

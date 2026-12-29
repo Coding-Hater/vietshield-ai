@@ -72,7 +72,7 @@ def test_history_isolation_and_retention():
         assert "never-retain" not in client.get(HISTORY).text
         item = first["items"][0]
         assert set(item) == {"id", "created_at", "kind", "risk", "risk_policy", "label", "score", "version"}
-        assert item["risk_policy"] == "url-rules-v1"
+        assert item["risk_policy"] == "url-rules-v2"
         path = HISTORY + "/" + item["id"]
         token = client.cookies.get("vs_history")
         client.cookies.clear()

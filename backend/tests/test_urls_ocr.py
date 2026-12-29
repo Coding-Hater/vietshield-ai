@@ -40,6 +40,26 @@ def client(monkeypatch):
     ("https://[2001:db8::1]", "medium"),
     ("http://192.0.2.1", "high"),
     ("https://example.invalid@other.invalid", "high"),
+    ("vietcombank-xacthuc.top", "high"),
+    ("vcb-digibank.xyz", "high"),
+    ("bit.ly/abc", "medium"),
+    ("https://Vietcombank-XacThuc.TOP/", "high"),
+    ("https://vcb-digibank.example", "high"),
+    ("https://vietcombank.com.vn.example", "high"),
+    ("https://notvietcombank.com.vn", "high"),
+    ("https://vietcombank.com.vn", "low"),
+    ("https://WWW.VIETCOMBANK.COM.VN./", "low"),
+    ("https://digibankm5.vietcombank.com.vn/", "low"),
+    ("https://user@vietcombank.com.vn", "high"),
+    ("http://www.vietcombank.com.vn", "medium"),
+    ("https://example.invalid/vietcombank?to=bit.ly", "low"),
+    ("https://BIT.LY./abc", "medium"),
+    ("https://t.co/a", "medium"),
+    ("https://notbit.ly/abc", "low"),
+    ("https://bit.ly.example/abc", "low"),
+    ("https://other.xyz/", "medium"),
+    ("other.top", "medium"),
+    ("example.invalid", "low"),
 ])
 def test_offline(client, url, risk):
     result = client.post(URL, json={"url": url})
@@ -47,11 +67,13 @@ def test_offline(client, url, risk):
     assert result.headers["cache-control"] == "no-store"
     assert url not in result.text
     assert result.json()["risk"] == risk
+    assert result.json()["version"] == "url-rules-v2"
     assert bool(result.json()["signals"]) == (risk != "low")
 
 
 @pytest.mark.parametrize("url", [
-    "javascript:void(0)", "https://", "example.invalid", "https://a..invalid",
+    "javascript:void(0)", "https://", "ftp://example.invalid", "https://a..invalid",
+    "//example.invalid", "user@example.invalid", "example.invalid:80", "bad",
     "https://[::1]extra", "http://bad host.invalid", "https://a.invalid:70000",
     "https://a.invalid\\x", "https://999.999.999.999", "https://a.invalid/" + "a" * 4096,
 ])

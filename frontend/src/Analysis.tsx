@@ -65,10 +65,10 @@ function UrlAnalysis({ save }: { save: boolean }) {
           event.preventDefault()
           if (url.trim()) void send('/urls/analyze', JSON.stringify({ url: url.trim() }))
         }}>
-          <label className="block font-semibold" htmlFor="url-input">Đường dẫn HTTP hoặc HTTPS</label>
+          <label className="block font-semibold" htmlFor="url-input">Đường dẫn HTTP, HTTPS hoặc tên miền</label>
           <textarea id="url-input" rows={5} spellCheck={false} autoComplete="off" autoCapitalize="off"
             className="my-4 block w-full break-all border border-line bg-canvas p-3"
-            placeholder="Dán đường dẫn đầy đủ…" value={url} disabled={pending}
+            placeholder="Dán đường dẫn hoặc tên miền…" value={url} disabled={pending}
             onChange={event => { setUrl(event.target.value); reset() }} />
           <button className={action} disabled={pending || !url.trim() || [...url].length > 4096}>
             {pending ? 'Đang kiểm tra…' : 'Kiểm tra URL'}

@@ -15,16 +15,21 @@ Với Docker Compose, chạy script tải trên máy chủ bằng Python 3.11, �
 
 ## Đường dẫn
 
-React gửi JSON có trường `url` tới `POST /api/v1/urls/analyze`. Nhập URL HTTP(S) đầy đủ, tối đa 4.096 ký tự. API tách chuỗi bằng urllib.parse, kiểm tra IP và chuẩn hóa tên miền bằng IDNA cục bộ. Từ chối định dạng sai bằng HTTP 422. API trả `risk`, `signals`, `recommendation` và `version`. Không gửi lại URL, tạo liên kết, tra DNS, truy vấn danh tiếng hay mở trang.
+React gửi JSON có trường `url` tới `POST /api/v1/urls/analyze`. Nhập URL HTTP(S) đầy đủ hoặc tên miền kèm đường dẫn tùy chọn (không có cổng hay thông tin đăng nhập khi thiếu giao thức), tối đa 4.096 ký tự. API tách chuỗi bằng urllib.parse, kiểm tra IP và chuẩn hóa tên miền bằng IDNA cục bộ. Từ chối định dạng sai bằng HTTP 422. API trả `risk`, `signals`, `recommendation` và `version`. Không gửi lại URL, tạo liên kết, tra DNS, truy vấn danh tiếng hay mở trang.
 
-Bộ quy tắc `url-rules-v1` đếm mỗi dấu hiệu một lần.
+Bộ quy tắc `url-rules-v2` đếm mỗi dấu hiệu một lần.
 
 - Có phần thông tin người dùng trước dấu @ trong địa chỉ máy chủ.
 - Dùng HTTP hoặc dùng cổng khác mặc định. Mỗi điều kiện tính riêng.
 - Dùng IP trực tiếp, tên miền quốc tế mã hóa Punycode hoặc tên miền có ít nhất năm nhãn. Mỗi điều kiện tính riêng.
 - Tổng chiều dài vượt 200 ký tự.
+- Dấu hiệu giả thương hiệu khi hostname sau chuẩn hóa và bỏ dấu chấm, gạch nối chứa `vietcombank` hoặc `vcbdigibank` bên ngoài `vietcombank.com.vn` và tên miền con đúng ranh giới nhãn. Căn cứ [FAQ chính thức VCB Digibank, phần đăng nhập web](https://digibankm5.vietcombank.com.vn/get_file/ibomni/html/faq_uiux/index.html?theme=theme-mass). Danh sách hiện chỉ bao phủ thương hiệu này. Miễn quy tắc này vẫn xét HTTP, thông tin trước @ và các tín hiệu khác.
+- Host đúng bằng `bit.ly` hoặc `t.co` có thể che đích đến theo [tài liệu Bitly](https://dev.bitly.com/api-reference/) và [trợ giúp X](https://help.x.com/en/using-x/url-shortener). Không giải rút gọn.
+- Đuôi `.top` và `.xyz` là tín hiệu yếu dựa trên quan sát lịch sử trong [Interisle, Phishing Landscape 2023](https://interisle.net/s/PhishingLandscape2023.pdf). Riêng đuôi miền chỉ nâng cảnh báo lên trung bình. Website hợp pháp vẫn có thể dùng các đuôi này.
 
-Không có dấu hiệu thì mức thấp. Một dấu hiệu thì mức trung bình. Có từ hai dấu hiệu hoặc có phần thông tin trước @ thì mức cao. Đây là quy ước thủ công, chưa hiệu chỉnh bằng dữ liệu URL có nhãn. Tên miền tiếng Việt hợp pháp cũng có thể bị cảnh báo. Trang lừa đảo dùng HTTPS với địa chỉ ngắn có thể nhận mức thấp. Chưa huấn luyện XGBoost.
+Các danh sách trên nằm trong mã nguồn, không cập nhật qua mạng. Chỉ so tên máy chủ, bỏ dấu chấm cuối. Không suy diễn HTTPS khi thiếu giao thức. Bỏ qua từ khóa trong query và đường dẫn khi xét thương hiệu.
+
+Không có dấu hiệu thì mức thấp. Một dấu hiệu thì mức trung bình. Mức cao khi có từ hai dấu hiệu, có thông tin trước @ hoặc có dấu hiệu giả thương hiệu. Đây là quy ước thủ công, chưa hiệu chỉnh bằng dữ liệu URL có nhãn. Tên miền tiếng Việt hợp pháp cũng có thể bị cảnh báo. Trang lừa đảo dùng HTTPS với địa chỉ ngắn có thể nhận mức thấp. Chưa huấn luyện XGBoost.
 
 ## Ảnh chụp
 

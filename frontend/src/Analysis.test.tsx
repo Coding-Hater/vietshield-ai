@@ -13,7 +13,7 @@ function click(name: string) {
 
 it('chỉ gửi URL trong JSON đến API nội bộ và không tạo liên kết', async () => {
   const fetcher = vi.fn().mockResolvedValue(Response.json({
-    risk: 'medium', signals: ['Dùng HTTP'], recommendation: 'Xác minh nguồn gửi', version: 'url-rules-v1',
+    risk: 'medium', signals: ['Dùng HTTP'], recommendation: 'Xác minh nguồn gửi', version: 'url-rules-v2',
   }))
   vi.stubGlobal('fetch', fetcher)
   render(<Analysis />)
