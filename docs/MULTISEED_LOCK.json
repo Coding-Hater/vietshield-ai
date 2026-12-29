@@ -1,0 +1,23 @@
+{
+  "bootstrap_repeats": 10000,
+  "bootstrap_seed": 42,
+  "cutoff": 0.5,
+  "evaluation_manifest_sha256": "d170937b31a7e8cd064fe9bbe99ca00ab0188b5b490db0db678d326e040cf2f2",
+  "seeds": [
+    17,
+    42,
+    73
+  ],
+  "selection_sha256": {
+    "17": "7ca6c05e4d7293dcdfb377f8ba719702f295f4812d35f0bf6c08932bb607b4be",
+    "42": "b47abe04454cf2ad6c540c5254e18a21fa3fe0228aa224598b82159e92ac6a69",
+    "73": "1584b2009830de1fb1d90aa59990271388ed722e2526957366e14e39c60a078b"
+  },
+  "training_manifest_sha256": "1ab0ee97c8a41c15a2d99002d3f952b837745efc277296866422964ac487f2b0",
+  "v2_linear_sha256": "bef564cf104870c694387b760bdbaf537eaeb74d24d8c9dbd0e03bbdd3374a38",
+  "v2_phobert_sha256": {
+    "17": "d95f3de91f46988990f613af5a757c27278efe07581db722166289143ac9ea7f",
+    "42": "21a3e6e40398297bdbf8129e93be434453b63435e8747f769bd16f04aa51eaca",
+    "73": "99a99aa6f5af60b4226f61f5911c650d5745755268fe4ba90439c84c085e71a3"
+  }
+}

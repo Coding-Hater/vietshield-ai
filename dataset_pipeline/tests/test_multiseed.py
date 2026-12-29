@@ -110,3 +110,41 @@ def test_published_split_and_no_transcripts():
     chosen = [s for s in catalog if split["decisions"][s["id"]] == "selected"]
     assert len({s["group"] for s in chosen}) == len(chosen) == split["groups"]
     assert Counter(s["label"] for s in chosen) == split["labels"]
+
+
+def load_published_locks(tmp_path):
+    lock = ms.public_json(ms.LOCK)
+    assert lock["seeds"] == list(ms.SEEDS) == [17, 42, 73]
+    assert lock["cutoff"] == .5
+    assert lock["bootstrap_seed"] == 42
+    assert lock["bootstrap_repeats"] == adapt.REPEATS == 10000
+    assert lock["training_manifest_sha256"] == adapt.V3_MANIFEST
+    assert lock["v2_phobert_sha256"] == {str(s): adapt.V2_WEIGHTS[s] for s in ms.SEEDS}
+    split = ms.public_json(ms.DOCS / "REPORTED_SMS_SPLIT.json")
+    assert digest(encode(split)) == lock["evaluation_manifest_sha256"]
+    selections = {}
+    for seed in ms.SEEDS:
+        suffix = "" if seed == 42 else f"_{seed}"
+        path = tmp_path / f"{seed}.json"
+        path.write_bytes(encode(ms.public_json(ms.DOCS / f"V3_SELECTION{suffix}.json")))
+        choice = adapt.read_selection(path, lock["selection_sha256"][str(seed)], seed)
+        assert choice["manifest_sha256"] == adapt.V3_MANIFEST
+        pho = choice["phobert"]
+        assert (pho["learning_rate"], pho["epochs"], pho["batch_size"]) == (1e-5, 2, 8)
+        assert pho["max_tokens"] == 128
+        for kind in ms.FAMILIES:
+            trials = choice[kind]["scores"]
+            for trial in trials.values():
+                for name, n in (("old_dev", 452), ("dev", 712)):
+                    assert sum(map(sum, trial[name]["matrix"])) == n
+        selections[seed] = choice
+    return lock, selections, split
+
+
+def test_published_validation_selections(tmp_path):
+    _, selections, _ = load_published_locks(tmp_path)
+    summary = ms.validation_summary(selections)
+    for family in ms.FAMILIES:
+        old = summary[family]["old_dev"]
+        assert old["v3"]["mean"] >= old["v2"]["mean"] - adapt.MAX_DROP
+        assert 0 <= summary[family]["dev"]["v3"]["mean"] <= 1

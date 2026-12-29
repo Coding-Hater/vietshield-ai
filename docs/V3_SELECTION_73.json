@@ -1,0 +1,263 @@
+{
+  "cutoff": 0.5,
+  "linear": {
+    "C": 10,
+    "model_digest": "658aae2afec8cdbdc43837ee34a5e7df9baffd78a77a673261206d8b21096466",
+    "scores": {
+      "balanced": {
+        "dev": {
+          "accuracy": 0.9606741573033708,
+          "macro_f1": 0.8798225308641976,
+          "matrix": [
+            [
+              634,
+              7
+            ],
+            [
+              21,
+              50
+            ]
+          ],
+          "positive_f1": 0.78125,
+          "positive_precision": 0.8771929824561403,
+          "positive_recall": 0.704225352112676
+        },
+        "mean_macro_f1": 0.9084896456893112,
+        "old_dev": {
+          "accuracy": 0.9469026548672567,
+          "macro_f1": 0.9371567605144248,
+          "matrix": [
+            [
+              303,
+              17
+            ],
+            [
+              7,
+              125
+            ]
+          ],
+          "positive_f1": 0.9124087591240876,
+          "positive_precision": 0.8802816901408451,
+          "positive_recall": 0.946969696969697
+        }
+      },
+      "uniform": {
+        "dev": {
+          "accuracy": 0.9564606741573034,
+          "macro_f1": 0.8510088225565838,
+          "matrix": [
+            [
+              640,
+              1
+            ],
+            [
+              30,
+              41
+            ]
+          ],
+          "positive_f1": 0.7256637168141593,
+          "positive_precision": 0.9761904761904762,
+          "positive_recall": 0.5774647887323944
+        },
+        "mean_macro_f1": 0.878272900656734,
+        "old_dev": {
+          "accuracy": 0.9247787610619469,
+          "macro_f1": 0.9055369787568843,
+          "matrix": [
+            [
+              311,
+              9
+            ],
+            [
+              25,
+              107
+            ]
+          ],
+          "positive_f1": 0.8629032258064516,
+          "positive_precision": 0.9224137931034483,
+          "positive_recall": 0.8106060606060606
+        }
+      },
+      "v2": {
+        "dev": {
+          "accuracy": 0.17696629213483145,
+          "macro_f1": 0.17603008088978767,
+          "matrix": [
+            [
+              75,
+              566
+            ],
+            [
+              20,
+              51
+            ]
+          ],
+          "positive_f1": 0.14825581395348839,
+          "positive_precision": 0.08265802269043761,
+          "positive_recall": 0.7183098591549296
+        },
+        "mean_macro_f1": 0.5597352456611038,
+        "old_dev": {
+          "accuracy": 0.9535398230088495,
+          "macro_f1": 0.9434404104324199,
+          "matrix": [
+            [
+              311,
+              9
+            ],
+            [
+              12,
+              120
+            ]
+          ],
+          "positive_f1": 0.9195402298850575,
+          "positive_precision": 0.9302325581395349,
+          "positive_recall": 0.9090909090909091
+        }
+      }
+    },
+    "selected": "balanced"
+  },
+  "manifest_sha256": "1ab0ee97c8a41c15a2d99002d3f952b837745efc277296866422964ac487f2b0",
+  "max_old_drop": 0.02,
+  "phobert": {
+    "batch_size": 8,
+    "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "epochs": 2,
+    "files": {
+      "added_tokens.json": "6887f87ac991379ea91aedb4dd5e1af4f6ee38693ec0ca1c2b6209559ce283d8",
+      "bpe.codes": "9dfe53fb8abbddd3387da99641c36e00bee757a3679aad9cf0a7cdc4b30f6ef8",
+      "config.json": "65ac1b669e67e550ab560ae44ec6b6bc81c5bdee377daba02c6a0cc3f44045e8",
+      "model.safetensors": "7512d0ac6a0fdc04628256e495082853ee11426c67f0777cdc78f7a0f2180a4a",
+      "special_tokens_map.json": "edd71739099fe63dc2f70815facad5253c70ded0e0d4df49ef883ce4511af365",
+      "tokenizer_config.json": "59de4d1982406e28457bf1ae11d83baaac9fda053729ba259c387cd835012a28",
+      "vocab.txt": "dffd7543c401fb6567253ae7c3313004532c33d062525250049c616544bad777"
+    },
+    "learning_rate": 1e-05,
+    "max_tokens": 128,
+    "scores": {
+      "epoch_1": {
+        "dev": {
+          "accuracy": 0.9297752808988764,
+          "macro_f1": 0.7994004552933487,
+          "matrix": [
+            [
+              618,
+              23
+            ],
+            [
+              27,
+              44
+            ]
+          ],
+          "positive_f1": 0.6376811594202898,
+          "positive_precision": 0.6567164179104478,
+          "positive_recall": 0.6197183098591549
+        },
+        "mean_macro_f1": 0.8685328292969835,
+        "old_dev": {
+          "accuracy": 0.9469026548672567,
+          "macro_f1": 0.9376652033006183,
+          "matrix": [
+            [
+              301,
+              19
+            ],
+            [
+              5,
+              127
+            ]
+          ],
+          "positive_f1": 0.9136690647482014,
+          "positive_precision": 0.8698630136986302,
+          "positive_recall": 0.9621212121212122
+        },
+        "train_loss": 0.20572629571801349
+      },
+      "epoch_2": {
+        "dev": {
+          "accuracy": 0.9396067415730337,
+          "macro_f1": 0.8192498656890006,
+          "matrix": [
+            [
+              625,
+              16
+            ],
+            [
+              27,
+              44
+            ]
+          ],
+          "positive_f1": 0.6717557251908397,
+          "positive_precision": 0.7333333333333333,
+          "positive_recall": 0.6197183098591549
+        },
+        "mean_macro_f1": 0.8858604743797264,
+        "old_dev": {
+          "accuracy": 0.9601769911504425,
+          "macro_f1": 0.9524710830704521,
+          "matrix": [
+            [
+              308,
+              12
+            ],
+            [
+              6,
+              126
+            ]
+          ],
+          "positive_f1": 0.9333333333333333,
+          "positive_precision": 0.9130434782608695,
+          "positive_recall": 0.9545454545454546
+        },
+        "train_loss": 0.1187737540577212
+      },
+      "v2": {
+        "dev": {
+          "accuracy": 0.8792134831460674,
+          "macro_f1": 0.576366403763664,
+          "matrix": [
+            [
+              614,
+              27
+            ],
+            [
+              59,
+              12
+            ]
+          ],
+          "positive_f1": 0.21818181818181817,
+          "positive_precision": 0.3076923076923077,
+          "positive_recall": 0.16901408450704225
+        },
+        "mean_macro_f1": 0.7654944488183779,
+        "old_dev": {
+          "accuracy": 0.9623893805309734,
+          "macro_f1": 0.9546224938730918,
+          "matrix": [
+            [
+              311,
+              9
+            ],
+            [
+              8,
+              124
+            ]
+          ],
+          "positive_f1": 0.9358490566037736,
+          "positive_precision": 0.9323308270676691,
+          "positive_recall": 0.9393939393939394
+        }
+      }
+    },
+    "selected": "epoch_2",
+    "training_precision": "bf16",
+    "warmup_steps": 87,
+    "weight_decay": 0.01
+  },
+  "python": "3.11.9",
+  "seed": 73,
+  "sklearn": "1.9.1",
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.3"
+}
