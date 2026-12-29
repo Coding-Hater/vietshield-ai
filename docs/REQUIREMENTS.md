@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | FR-00 | Nền tảng kiểm tra trạng thái | API health HTTP 200. Readiness trả HTTP 200 khi PostgreSQL kết nối được và 503 khi không sẵn sàng. React hiển thị trạng thái thực. | Có mã và kiểm thử |
 | FR-01 | Phân tích tin nhắn tiếng Việt | Trả nhãn và điểm của artifact có phiên bản. Từ chối đầu vào rỗng hoặc quá giới hạn. Trả lỗi rõ ràng khi thiếu mô hình. | MVP dùng nhãn gộp rác/lừa đảo |
-| FR-02 | Phân tích URL | Chỉ dùng đặc trưng tĩnh. Kiểm thử URL sai định dạng và việc không phát sinh truy cập mạng từ đầu vào. | Đã kiểm thử bộ quy tắc tĩnh |
+| FR-02 | Phân tích URL | Chỉ dùng đặc trưng tĩnh. Kiểm thử URL sai định dạng và việc không phát sinh truy cập mạng từ đầu vào. | [Đã đo trên PhishVN](EXTERNAL.md#url), recall thấp |
 | FR-03 | Phân tích ảnh chụp | Trích xuất văn bản bằng PaddleOCR. Trả trạng thái rõ ràng khi ảnh không hợp lệ hoặc không đọc được. | Đã tích hợp, cần rà chữ có dấu và đo trên ảnh thật |
 | FR-04 | Phân loại hình thức lừa đảo | Trả nhóm theo bộ nhãn đã thống nhất và hỗ trợ nhóm chưa xác định. Có số mẫu và chỉ số theo nhóm. | Dự kiến |
 | FR-05 | Đánh giá rủi ro | Có ngưỡng được chọn trên validation, có phiên bản và mô tả ý nghĩa từng mức. | Đã chọn và lưu phiên bản ngưỡng riêng cho hai mô hình SMS |

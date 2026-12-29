@@ -42,6 +42,8 @@ HTTP 413 báo ảnh quá lớn, 415 sai loại, 422 ảnh hỏng hoặc không �
 
 ## Kiểm chứng và giới hạn
 
+Xem [kết quả PhishVN](EXTERNAL.md#url) và [phép đo CER/WER trên tiêu đề giao diện](EXTERNAL.md#ocr). Ở mức URL thấp, giao diện ghi “Chưa thấy dấu hiệu” để tránh hiểu nhầm là đã kiểm tra tính an toàn của trang.
+
 ```powershell
 cd backend
 $env:OCR_TEST_FONT = 'C:\Windows\Fonts\arial.ttf'

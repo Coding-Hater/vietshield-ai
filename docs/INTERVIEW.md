@@ -23,3 +23,11 @@
 3. **Vì sao nhân đôi dữ liệu rồi đặt trọng số 0,5?** Giữ tổng trọng số huấn luyện cho mỗi SMS để giảm ảnh hưởng lên mức phạt tương đối của Logistic Regression. Từ điển và IDF vẫn thay đổi.
 4. **Vì sao API chạy mà mô hình chưa sẵn sàng?** Tiến trình FastAPI có thể phản hồi dù thiếu trọng số. Kiểm tra riêng mô hình của phiên bằng `/api/v1/ready/sms`. Kiểm tra này không thay thế việc thử một yêu cầu suy luận.
 5. **Tại sao tám luồng cho thông lượng cao hơn nhưng p95 cũng tăng?** Các yêu cầu có thể chờ đến lượt xử lý và cạnh tranh CPU. Cần đo lại trên máy riêng với độ dài tin đa dạng trước khi đặt cam kết độ trễ.
+
+## Phỏng vấn về đánh giá ngoài nguồn
+
+1. **Vì sao không lấy test.csv của tác giả làm kiểm định độc lập?** Các dòng đó đã có trong full_dataset.csv. Bản chia lại có thể dùng chính chúng cho train. Cần đối chiếu với toàn bộ nguồn ban đầu.
+2. **Vì sao không kết hợp hai tập ngoài thành một chỉ số?** Một tập đo benign/scam, tập kia đo ham/spam. Hai định nghĩa và tỷ lệ lớp dương khác nhau. Cộng gộp khiến kết quả phụ thuộc tỷ lệ phối trộn tùy ý.
+3. **Độ phủ n-gram thấp có chắc gây báo nhầm?** Chưa. Dấu của hệ số và tổng đóng góp quyết định nhãn. Cần một tập phát triển mới và so sánh theo các nhóm có độ dài tương đương để kiểm tra giả thuyết.
+4. **Có nên hạ ngưỡng để tăng recall trên thormia?** Dùng chính bộ kiểm định để chỉnh ngưỡng sẽ làm mất tính khách quan của lần đánh giá sau. Cần chọn chi phí lỗi, xây dựng validation riêng và giữ một tập kiểm định mới.
+5. **Mức URL thấp có ý nghĩa gì?** Chưa có quy tắc nào khớp. Trên phần PhishVN đã đo, 2.234 bản ghi phishing vẫn được xếp thấp. Cần xác minh qua kênh chính thức.

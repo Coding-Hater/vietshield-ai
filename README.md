@@ -1,6 +1,6 @@
 # VietShield AI
 
-[![CI](https://github.com/Coding-Hater/vietshield-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Coding-Hater/vietshield-ai/actions/workflows/ci.yml)
+[English](README.en.md) · [![CI](https://github.com/Coding-Hater/vietshield-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Coding-Hater/vietshield-ai/actions/workflows/ci.yml)
 
 **Tin nhắn này có cần xác minh trước khi làm theo?** VietShield phân tích SMS tiếng Việt, giải thích các cụm ký tự ảnh hưởng đến điểm baseline và đưa ra khuyến nghị. Nhãn nguồn gộp **rác hoặc lừa đảo**, bao gồm cả quảng cáo.
 
@@ -22,7 +22,7 @@ python demo.py --download
 
 Lần đầu cần Internet để cài thư viện và tải [CSV công khai CC BY 4.0](docs/DATA_CARD.md). Demo xác minh SHA-256, khôi phục bản chia v2 và huấn luyện TF-IDF trong RAM trên 1.357 tin train. Chạy được SMS và URL thụ động. [Cài bản đầy đủ](docs/SETUP.md) để dùng PostgreSQL, PaddleOCR và PhoBERT.
 
-Nhập SMS hoặc trích chữ từ ảnh, sửa lỗi OCR, chọn **Phân tích**. Ở mức trung bình, ứng dụng đề nghị xác minh thêm. Có thể chọn PhoBERT trong **Mô hình AI** để đối chiếu. [15 câu hỏi phỏng vấn](docs/INTERVIEW.md) · [Kịch bản bảo vệ](docs/DEFENSE.md)
+Nhập SMS, chọn **Phân tích**. Ở mức trung bình, ứng dụng đề nghị xác minh thêm. Với bản đầy đủ, bạn có thể rà chữ nhận dạng từ ảnh và chọn PhoBERT trong **Mô hình AI** để đối chiếu.
 
 ```mermaid
 flowchart LR
@@ -42,7 +42,20 @@ Bản v2 giữ nguyên 1.942 nhóm của v1. Chọn C và epoch trên validation
 | TF-IDF + Logistic Regression | 94,93% | 93,90% | 13 / 10 | 93,90 ± 0,00% |
 | PhoBERT-base | 96,92% | 96,29% | 9 / 5 | 96,04 ± 0,44% |
 
-Khoảng bootstrap 95% của chênh lệch Macro-F1 ở seed 42 chứa 0. Chỉ có một nguồn SMS và một bản chia. Điểm chưa hiệu chỉnh, không suy ra xác suất lừa đảo riêng. Chưa đánh giá OCR trên ảnh thật hay độ chính xác của quy tắc URL trên bộ có nhãn.
+Khoảng bootstrap 95% của chênh lệch Macro-F1 ở seed 42 chứa 0. Bảng này dùng một nguồn SMS và một bản chia. Điểm chưa hiệu chỉnh, không suy ra xác suất lừa đảo riêng.
+
+## Khi đổi nguồn SMS
+
+Giữ nguyên hai mô hình v2, loại nhóm trùng hoặc gần trùng với nguồn cũ và lấy một đại diện mỗi nhóm. [Quy trình, nguồn và ma trận lỗi](docs/EXTERNAL.md#sms)
+
+| Tập ngoài | Nhãn dương theo nguồn | Macro-F1 TF-IDF | Macro-F1 PhoBERT |
+|---|---|---:|---:|
+| VI Fraud Bench · thormia | Lừa đảo (166/367) | 45,49% | 75,32% |
+| Vietnamese SMS Spam Detection | Spam (48/500) | 14,98% | 56,16% |
+
+**Khả năng chuyển nguồn còn hạn chế.** PhoBERT bỏ sót 74/166 tin được nguồn thormia gán nhãn lừa đảo ở mốc 0,5. Hai nguồn ngoài chưa được thẩm định độc lập về nguồn gốc và nhãn. Không dùng kết quả nội bộ để dự báo độ chính xác thực địa.
+
+**Giới hạn URL.** Luật thụ động chỉ cảnh báo 349/2.583 URL phishing (13,51%) trên [PhishVN](docs/EXTERNAL.md#url). Chưa thấy dấu hiệu vẫn có thể gặp trang giả mạo. OCR chưa được đánh giá trên ảnh SMS thực tế có bản chép tay.
 
 [Phân tích lỗi, hiệu chỉnh và độ bền](docs/STUDY.md) · [Model Card](docs/MODEL_CARD.md) · [Data Card](docs/DATA_CARD.md) · [Kiểm chứng](docs/VERIFICATION.md)
 
@@ -61,4 +74,9 @@ Mở [ứng dụng](http://localhost:8080). Bản clone dùng được chức n�
 
 [Kiến trúc](docs/ARCHITECTURE.md) · [Lộ trình](docs/ROADMAP.md) · [Báo cáo](docs/THESIS.md) · [Word](docs/VietShield-AI.docx) · [PDF](docs/VietShield-AI.pdf)
 
-**Phân công dự kiến** · A phụ trách dữ liệu, huấn luyện và đánh giá. B phụ trách ứng dụng, tích hợp và kiểm thử. Cả hai cùng rà nhãn và chuẩn bị [phần bảo vệ](docs/DEFENSE.md).
+<details>
+<summary>Tài liệu học tập và kế hoạch nhóm</summary>
+
+A phụ trách dữ liệu, huấn luyện và đánh giá. B phụ trách ứng dụng, tích hợp và kiểm thử. Đây là kế hoạch phân công. [Kịch bản bảo vệ](docs/DEFENSE.md) · [Câu hỏi ôn tập](docs/INTERVIEW.md)
+
+</details>

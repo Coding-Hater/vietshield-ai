@@ -23,6 +23,26 @@ Khi demo đang chạy ở cổng mặc định, mở terminal thứ hai và ch�
 
 Đây là một lần đo trên máy phát triển có tác vụ khác đang chạy, dùng lại tiêu đề giao diện ngắn, tắt lịch sử. Không suy rộng sang SMS dài, PhoBERT, OCR hoặc tải thực tế.
 
+### Đo thêm với SMS validation
+
+Từ thư mục gốc, dùng Python của backend có thư viện kiểm thử để chạy `python backend/benchmark_validation.py`. Cần bản chia và baseline v2 đã xác minh. [Lần đo bằng FastAPI TestClient](VALIDATION_LATENCY.json) sử dụng toàn bộ 452 tin validation đã che ở cả hai mức tải sau 5 yêu cầu làm nóng. Script tắt PostgreSQL và lịch sử, không gọi ra mạng, chỉ in số liệu tổng hợp.
+
+| Luồng | HTTP 200 | p50 (ms) | p95 (ms) | Lượt thành công/giây |
+|---|---:|---:|---:|---:|
+| 1 | 452/452 | 14,46 | 28,28 | 60,94 |
+| 8 | 452/452 | 94,03 | 158,08 | 78,92 |
+
+Thời gian tính từ lúc luồng gọi TestClient đến lúc nhận phản hồi, bao gồm chi phí của thư viện kiểm thử. Máy đang có tác vụ khác chạy. Phép đo này không đi qua Uvicorn hoặc nginx, nên không so trực tiếp với bảng HTTP ở trên.
+
+### Kiểm tra vận hành và quay lại mô hình trước
+
+1. Kiểm tra `/api/v1/health`, `/api/v1/ready` và `/api/v1/ready/sms` riêng. Lỗi DB ảnh hưởng đến lịch sử. Khi mô hình trả 503, kiểm tra mã băm, Python, Java và dung lượng bộ nhớ trước khi nạp lại.
+2. Trên môi trường thử, chạy migration rồi chạy `backend/check_demo.py` từ thư mục backend theo [biên bản](VERIFICATION.md). Thử một tin đã được phép dùng, tắt lưu và đối chiếu phiên bản trả về. Khi kiểm tra tải, ghi riêng p95, số 422 và 503 theo loại đầu vào và phiên bản. Không ghi nội dung đầu vào hay cookie.
+3. Nếu một phiên bản gặp sự cố, chọn lại bản đã kiểm chứng trong **Mô hình AI**. Xác nhận phiên bản trong thanh trạng thái và kết quả phân tích. Thao tác chỉ tác động đến phiên trình duyệt đó. Để quay lại bản phát hành toàn hệ thống, cần triển khai lại bản mã và trọng số tương thích đã lưu, kiểm tra lược đồ và các phiên cũ. Không ghi đè snapshot hoặc tự hạ migration trên kho đang lưu lịch sử.
+4. Khi tỷ lệ cảnh báo hoặc từ chối thay đổi, tách thống kê theo nguồn đã được phép dùng và phiên bản. Kiểm tra bằng mẫu mới có nhãn trước khi kết luận chất lượng giảm. Không dùng các bộ đánh giá đã công bố để điều chỉnh ngưỡng.
+
+Đây là hướng dẫn cho môi trường cục bộ. Dự án chưa có giám sát liên tục, triển khai công khai hoặc tự động khôi phục phiên bản.
+
 ## Chạy bằng Docker Compose
 
 Cần Docker với Linux containers và Docker Compose v2 trở lên. Từ thư mục gốc, sao chép `.env.example` thành `.env` rồi đặt mật khẩu riêng cho PostgreSQL.

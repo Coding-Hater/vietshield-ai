@@ -1,5 +1,7 @@
 # Model Card · VietShield SMS v2
 
+Xem thêm [đánh giá ngoài nguồn](EXTERNAL.md#sms). So sánh trong từng nguồn vì nhãn spam và nhãn scam có phạm vi khác nhau.
+
 **Mục đích.** Hỗ trợ người nhận quyết định có nên xác minh tin nhắn. Không dùng để tự động chặn giao dịch, kết luận hành vi phạm tội hoặc xác thực danh tính.
 
 | Thành phần | Baseline | PhoBERT-base |

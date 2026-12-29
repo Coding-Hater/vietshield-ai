@@ -1,5 +1,7 @@
 # Biên bản kiểm chứng VietShield AI
 
+Các kết quả dưới đây ghi nhận từng thời điểm. [GitHub Actions trên main](https://github.com/Coding-Hater/vietshield-ai/actions/workflows/ci.yml?query=branch%3Amain) cho biết trạng thái hiện tại. Các job CI dùng bản clone không có trọng số. Đối chiếu dự đoán và phép đo ngoài nguồn cần dữ liệu và mô hình tại máy.
+
 ## Mốc đối chứng v1
 
 Đã chạy cục bộ trên Windows, mã gốc `4353907`, Python 3.11, PostgreSQL 18 tạm, có PaddleOCR và PhoBERT. Đây là kết quả trước khi sửa ở giai đoạn 1.
@@ -72,12 +74,29 @@ $env:OCR_TEST_FONT = 'C:\Windows\Fonts\arial.ttf'
 .\.venv\Scripts\python check_demo.py
 ```
 
-Đọc số ca bị bỏ qua khi máy thiếu mô hình hoặc biến môi trường. Kiểm tra OCR dùng ảnh chữ dựng trong test, chỉ xác nhận đường chạy. Chưa có tập ảnh thật để đo CER. Phân tích URL chỉ kiểm tra chuỗi và chưa có số đo trên bộ URL gán nhãn. Không dùng kết quả kiểm thử phần mềm để suy ra độ chính xác phát hiện lừa đảo ngoài thực tế.
+Đọc số ca bị bỏ qua khi máy thiếu mô hình hoặc biến môi trường. Kiểm tra OCR dùng ảnh chữ dựng trong test, chỉ xác nhận đường chạy. Xem [đánh giá ngoài nguồn](EXTERNAL.md) để biết kết quả URL và giới hạn OCR. Không dùng kết quả kiểm thử phần mềm để suy ra độ chính xác phát hiện lừa đảo ngoài thực tế.
 
 ## Bản demo huấn luyện tại chỗ và đánh giá ngưỡng v2
 
 - Windows, Python 3.11.9 và Node.js 24. Pytest dữ liệu 46 đạt, backend 69 đạt gồm PostgreSQL 18 tạm, OCR và chuyển mô hình. Alembic upgrade head và check đạt. Vitest 16 đạt. TypeScript và Vite build thành công. `backend/check_demo.py` đạt 9/9.
 - Bản sao nguồn ban đầu không chứa môi trường, dữ liệu hay trọng số. Đã tải CSV đúng SHA-256, dựng v2 và fit lại. Lần chạy đầu trùng cổng 8080. Sau khi sửa cổng mặc định và chạy lại trên bản sao này, giao diện trả HTTP 200, SMS báo nguồn `refit`, [200 lượt đo](LATENCY.json) hoàn tất. URL thử nghiệm IP dùng riêng cho tài liệu trả mức cao.
-- Đã chạy [thử nghiệm validation và kiểm tra chính sách cảnh báo](DECISIONS.md). Chưa chạy đánh giá trên nguồn SMS độc lập vì chưa có dữ liệu đủ điều kiện.
-- Docker Compose config đạt khi bật và tắt OCR. Build cục bộ thất bại ở bước Docker ghi vào `containerd/metadata` với lỗi `read-only file system`. Chưa chạy kiểm tra container qua nginx ở bản này. GitHub Actions chưa chạy cho các commit cục bộ.
+- Đã chạy [thử nghiệm validation và kiểm tra chính sách cảnh báo](DECISIONS.md). Xem [phép đo chuyển nguồn bổ sung sau đợt này](EXTERNAL.md#sms).
+- Docker Compose config đạt khi bật và tắt OCR. Build cục bộ thất bại ở bước Docker ghi vào `containerd/metadata` với lỗi `read-only file system`. Trên GitHub, [lần chạy 52488694117 của commit 9cf0cf5](https://github.com/Coding-Hater/vietshield-ai/actions/runs/52488694117) đạt cả bốn job dataset, backend, frontend và compose, gồm build và kiểm tra qua nginx.
 - [Ghi hình Chrome 2 phút 07 giây](demo/vietshield.webm) với API thật, máy chủ cục bộ và PostgreSQL tạm. Có một lần nạp PhoBERT trả 503 khi thử song song với bộ kiểm thử, chưa xác định nguyên nhân. Phiên ghi thành công đã nạp trước PhoBERT và OCR. PaddleOCR đọc “nhắn” thành “nhăn” trên ảnh tiêu đề, đã sửa tay trước khi gửi. Kiểm tra chuyển mô hình, bốn lượt lưu, xóa một lượt và tổng còn ba. Playwright không ghi nhận yêu cầu ngoài máy từ trang trong phiên ghi. Đây là kiểm thử giao diện với nội dung minh họa.
+
+## Đợt kiểm tra chuyển nguồn
+
+Windows, Python 3.11.9, Node.js 24, PostgreSQL 18 tạm. Kiểm thử cục bộ với baseline và PhoBERT v1/v2, PaddleOCR và font tiếng Việt.
+
+| Kiểm tra | Kết quả |
+|---|---|
+| Pytest dữ liệu | 56 đạt, gồm lọc nhóm và kiểm tra tính nhất quán của báo cáo với hai README |
+| Pytest backend | 75 đạt, hai cảnh báo từ OpenTelemetry và môi trường Paddle không có ccache |
+| Alembic và kiểm tra demo | upgrade head, check và 9/9 mục của check_demo.py đạt |
+| Vitest và build | 16 đạt, TypeScript và Vite build thành công |
+| Tái lập ma trận TF-IDF | Dự đoán theo lô khớp đường suy luận từng tin trên test v2 và cả hai nguồn bổ sung |
+| Đánh giá SMS và URL | [Bản ghi nguồn, lọc trùng, ma trận và các giới hạn](EXTERNAL.md) |
+| OCR | Đo kỹ thuật trên sáu tiêu đề UI. Chưa chạy trên ảnh SMS thật vì thiếu ảnh được phép sử dụng có bản chép tay |
+| Tải API | [Hai mức đồng thời trên tập validation](VALIDATION_LATENCY.json), chạy trong tiến trình và tắt lưu lịch sử |
+
+Không huấn luyện lại, thay trọng số hay chỉnh ngưỡng trong đợt này. Các lệnh đo chỉ in số liệu tổng hợp. Đối chiếu dữ liệu ngoài và mô hình cần tệp được cấp phép tại máy. CI kiểm tra số liệu công bố và logic bằng các ca kỹ thuật, không tải dữ liệu ngoài.
