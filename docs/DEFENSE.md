@@ -5,7 +5,7 @@ Dự kiến 12 phút cho hai người, chưa tính hỏi đáp. A phụ trách d
 ## Chuẩn bị từ hôm trước
 
 1. Trên máy trình bày, làm theo [hướng dẫn cục bộ](WORKSPACE.md). Chuẩn bị PostgreSQL riêng cho demo, chạy migration, kiểm tra phiên bản Python, Node và Java. Chỉ chuyển các artifact được phép dùng và xác minh hash. Không sao chép mật khẩu, cookie, môi trường ảo Windows hay CSV vào Git.
-2. Dùng thư mục mô hình đúng tên như [danh mục phiên bản](../backend/app/releases_v1.json). Thiết lập Python PhoBERT và font như bên dưới. Cài [PaddleOCR](URL_OCR.md) và tải trọng số trước khi ngắt Internet. Mở sẵn báo cáo và kết quả kiểm thử cục bộ.
+2. Dùng thư mục mô hình đúng tên như [danh mục v1](../backend/app/releases_v1.json) và [danh mục v2](../backend/app/releases_v2.json). Thiết lập Python PhoBERT và font như bên dưới. Cài [PaddleOCR](URL_OCR.md) và tải trọng số trước khi ngắt Internet. Mở sẵn báo cáo và kết quả kiểm thử cục bộ.
 3. Chọn hai SMS đã được phép trình chiếu và rà lại thủ công, một tin thông thường và một tin cần xác minh. Không dùng số tài khoản, mã xác thực hay tên thật. Dùng cùng nội dung khi đổi mô hình. Nếu thiếu quyền, dùng tiêu đề giao diện “Phân tích tin nhắn” để kiểm tra thao tác, không rút kết luận về độ chính xác từ ví dụ này.
 4. Chuẩn bị một PNG hoặc JPEG được phép sử dụng, cắt sát nội dung. Nếu chưa có ảnh thật đã được phép, chụp tiêu đề giao diện. Gọi đây là bài kiểm tra thao tác OCR. Giới hạn 5 MiB, 10 triệu pixel, tối đa 8.192 px mỗi chiều.
 5. Chạy trong PowerShell 7 tại gốc repo sau khi cấu hình biến môi trường PostgreSQL. Lệnh kiểm tra sử dụng API nội bộ, không ghi lịch sử. Khi khởi động, ứng dụng vẫn dọn dữ liệu đã quá hạn. Mỗi dòng FAIL cần được xử lý hoặc bỏ phần tương ứng khỏi demo trực tiếp.

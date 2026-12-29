@@ -17,6 +17,10 @@
       "above": [
         115,
         111
+      ],
+      "middle_predicted_legitimate": [
+        11,
+        6
       ]
     },
     "test": {
@@ -52,6 +56,10 @@
       "above": [
         124,
         118
+      ],
+      "middle_predicted_legitimate": [
+        20,
+        7
       ]
     },
     "test": {

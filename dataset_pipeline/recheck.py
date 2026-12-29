@@ -1,4 +1,5 @@
 """Đối chiếu hai artifact, chọn ngưỡng trên validation và bootstrap theo nhóm."""
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -9,8 +10,8 @@ from .experiment_data import evaluation, metric_summary, read_experiment_release
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
-from app.message_model import MODEL_VERSION, load_message_model
-from app.registry import PHOBERT, RELEASES, PhoBERT
+from app.message_model import BASELINE_V2, MODEL_VERSION, load_message_model
+from app.registry import PHOBERT, PHOBERT_V2, RELEASES, PhoBERT
 
 
 def choose_thresholds(scores, labels):
@@ -54,24 +55,35 @@ def bootstrap(rows, a, b, repeats=10000):
 
 
 def main():
-    manifest, split = read_experiment_release(ROOT / "data/releases/vs-public-sms-v1")
-    if any(item["dataset_sha256"] != manifest["dataset_sha256"] for item in RELEASES.values()):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--version", choices=("v1", "v2"), default="v1")
+    version = parser.parse_args().version
+    names = (MODEL_VERSION, PHOBERT) if version == "v1" else (BASELINE_V2, PHOBERT_V2)
+    manifest, split = read_experiment_release(ROOT / f"data/releases/vs-public-sms-{version}")
+    if any(RELEASES[key]["dataset_sha256"] != manifest["dataset_sha256"] or
+           RELEASES[key]["dataset"] != manifest["dataset_reference"] for key in names):
         raise ValueError("Sai bản dữ liệu.")
-    base, pho = load_message_model(), PhoBERT()
+    base, pho = load_message_model(names[0]), PhoBERT(names[1])
     if base is None:
         raise RuntimeError("Thiếu baseline đã xác minh.")
     results = {"dataset_sha256": manifest["dataset_sha256"], "seed": 42, "bootstrap_repeats": 10000}
     predictions = []
     try:
-        for name in (MODEL_VERSION, PHOBERT):
+        for name in names:
             def scores(rows):
                 texts = [row["text"] for row in rows]
-                if name == PHOBERT:
+                if name == names[1]:
                     return [pho.run(text) for text in texts]
                 return base.classifier.predict_proba(base.vectorizer.transform(texts))[:, 1]
 
-            thresholds = choose_thresholds(scores(split["validation"]),
-                                           [row["label"] for row in split["validation"]])
+            validation = np.asarray(scores(split["validation"]))
+            labels = [row["label"] for row in split["validation"]]
+            thresholds = choose_thresholds(validation, labels)
+            middle = (validation >= thresholds["low"]) & (validation < thresholds["high"])
+            negative = middle & (validation <= .5)
+            thresholds["middle_predicted_legitimate"] = [
+                int(negative.sum()), int((negative & (np.asarray(labels) == "scam")).sum())
+            ]
             print(name, thresholds, file=sys.stderr, flush=True)
             pred = ["scam" if score > .5 else "legitimate" for score in scores(split["test"])]
             predictions.append(pred)

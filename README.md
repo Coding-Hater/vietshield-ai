@@ -31,7 +31,7 @@ docker compose up --build --wait
 - Swagger UI [http://localhost:8080/docs](http://localhost:8080/docs)
 - Kiểm tra kết nối PostgreSQL [http://localhost:8080/api/v1/ready](http://localhost:8080/api/v1/ready)
 
-Đặt artifact baseline đã xác minh tại `artifacts/vs-public-sms-v1-baseline/text_baseline.joblib`. Compose gắn thư mục artifact ở chế độ chỉ đọc. FastAPI cũng tìm tệp này khi chạy trực tiếp và có thể nhận đường dẫn đến cùng artifact qua `VIETSHIELD_MODEL_PATH`. Khởi động lại backend sau khi đặt tệp. API phân tích trả HTTP 503 nếu artifact không dùng được.
+Đặt baseline đã xác minh tại `artifacts/vs-public-sms-v2-baseline/text_baseline.joblib` hoặc giữ bản cũ tại `artifacts/vs-public-sms-v1-baseline/text_baseline.joblib`. Compose gắn cả hai thư mục chỉ đọc. Khi chạy trực tiếp có thể chỉ định `VIETSHIELD_MODEL_V2_PATH` và `VIETSHIELD_MODEL_PATH` tương ứng. Khởi động lại backend sau khi đặt tệp. Phiên mới ưu tiên baseline v2 đã xác minh, dùng v1 nếu v2 chưa sẵn sàng. Phiên đã chọn mô hình cụ thể sẽ nhận HTTP 503 khi thiếu trọng số của phiên bản đó. Xem [cách huấn luyện và đối chiếu v1 với v2](docs/SMS_V2.md).
 
 Chạy `docker compose logs backend db` nếu backend chưa sẵn sàng. Dừng bằng `docker compose down`. Volume PostgreSQL được giữ lại giữa các lần chạy. Nếu thay thông tin xác thực sau khi volume đã khởi tạo, hãy cập nhật tài khoản trong PostgreSQL trước khi khởi động lại ứng dụng với cấu hình mới.
 
@@ -68,7 +68,7 @@ Nếu cổng 8000 đã được sử dụng, chạy Uvicorn với `--port 8001` 
 | `frontend/` | `npm test` | Trạng thái API, phản hồi HTTP 503, mất kết nối và thao tác thử lại |
 | `frontend/` | `npm run build` | Kiểm tra kiểu TypeScript và build Vite |
 
-Bài kiểm thử mô hình thật cần artifact ở đường dẫn mặc định và `data/releases/vs-public-sms-v1/dataset.csv`. Git loại các tệp này khỏi repository. CI kiểm tra nhánh thiếu mô hình kể cả khi checkout không chứa artifact.
+Bài kiểm thử mô hình thật cần artifact và CSV tương ứng tại `data/releases/vs-public-sms-v1/dataset.csv` hoặc `data/releases/vs-public-sms-v2/dataset.csv`. Kiểm thử chuyển đủ bốn mô hình cần cả hai phiên bản. Git loại các tệp này khỏi repository. CI kiểm tra nhánh thiếu mô hình kể cả khi checkout không chứa artifact.
 
 Dùng Python trong môi trường ảo đã tạo. Compose chạy migration trước khi khởi động API. Nếu chạy trực tiếp với PostgreSQL, chạy `python -m alembic upgrade head` trong backend trước Uvicorn. Chỉ chạy kiểm thử tích hợp trên database kiểm thử riêng. GitHub Actions cấu hình các job backend, frontend và kiểm tra toàn bộ stack qua nginx.
 
