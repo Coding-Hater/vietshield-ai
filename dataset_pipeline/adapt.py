@@ -30,6 +30,24 @@ EPOCHS = 2
 BATCH = 8
 LR = 1e-5
 REPEATS = 10_000
+V3_MANIFEST = "1ab0ee97c8a41c15a2d99002d3f952b837745efc277296866422964ac487f2b0"
+V2_WEIGHTS = {
+    17: "d95f3de91f46988990f613af5a757c27278efe07581db722166289143ac9ea7f",
+    SEED: RELEASES[PHOBERT_V2]["files"][f"{PHOBERT_V2}/checkpoint/model.safetensors"],
+    73: "99a99aa6f5af60b4226f61f5911c650d5745755268fe4ba90439c84c085e71a3",
+}
+
+
+def v2_checkpoint(seed):
+    if seed == SEED:
+        return PHO  # Encoder đã kiểm tra cùng VnCoreNLP.
+    root = ART / f"v2-phobert-{seed}"
+    prefix = f"{PHOBERT_V2}/checkpoint/"
+    files = {name.removeprefix(prefix): sha for name, sha in RELEASES[PHOBERT_V2]["files"].items()
+             if name.startswith(prefix)}
+    files["model.safetensors"] = V2_WEIGHTS[seed]
+    verify(root / "checkpoint", files)
+    return root / "checkpoint"
 
 
 def metrics(rows, predictions):
@@ -69,12 +87,12 @@ def reference_linear():
     return model.vectorizer, model.classifier
 
 
-def fit_linear(train, variant):
+def fit_linear(train, variant, seed=SEED):
     import warnings
 
     if variant not in ("uniform", "balanced"):
         raise ValueError("Cấu hình ngoài giao thức.")
-    pipeline = make_baseline(10., SEED)
+    pipeline = make_baseline(10., seed)
     if variant == "balanced":
         pipeline.set_params(classifier__class_weight="balanced")
     with warnings.catch_warnings():
@@ -92,11 +110,11 @@ def fingerprint(model):
     return h.hexdigest()
 
 
-def develop_linear(parts, destination):
+def develop_linear(parts, destination, seed=SEED):
     ref = reference_linear()
     results = {"v2": assess(parts, lambda name: linear(ref, parts[name]))}
     for variant in ("uniform", "balanced"):
-        model = fit_linear(parts["old_train"] + parts["train"], variant)
+        model = fit_linear(parts["old_train"] + parts["train"], variant, seed)
         results[variant] = assess(parts, lambda name: linear(model, parts[name]))
         if select(results) == variant:
             joblib.dump(model, destination / "candidate.joblib")
@@ -131,7 +149,7 @@ class Encoder:
             raise ValueError("Sai checkpoint hoặc thứ tự nhãn.")
         return model.to(self.device)
 
-    def loader(self, rows, train=False):
+    def loader(self, rows, train=False, seed=SEED):
         import torch
         from torch.utils.data import DataLoader
 
@@ -142,7 +160,7 @@ class Encoder:
             for item, row in zip(items, rows, strict=True):
                 item["label"] = LABELS.index(row["label"])
         return DataLoader(items, batch_size=BATCH, shuffle=train, collate_fn=self.collator,
-                          generator=torch.Generator().manual_seed(SEED))
+                          generator=torch.Generator().manual_seed(seed))
 
     def predict(self, model, loader):
         import torch
@@ -158,14 +176,14 @@ class Encoder:
         return out
 
 
-def develop_pho(parts, destination):
+def develop_pho(parts, destination, seed=SEED):
     import torch
     from transformers import get_linear_schedule_with_warmup
 
     encoder = Encoder()
-    model = encoder.load(PHO)
+    model = encoder.load(v2_checkpoint(seed))
     evaluation_loaders = {k: encoder.loader(parts[k]) for k in ("old_dev", "dev")}
-    train = encoder.loader(parts["old_train"] + parts["train"], train=True)
+    train = encoder.loader(parts["old_train"] + parts["train"], train=True, seed=seed)
     steps = EPOCHS * len(train)
     warmup = int(steps * .1)
     optimizer = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=.01)
@@ -210,22 +228,24 @@ def file_digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def develop(manifest_sha, run):
+def develop(manifest_sha, run, seed=SEED):
     import torch
     import transformers
 
+    if seed not in V2_WEIGHTS or manifest_sha != V3_MANIFEST:
+        raise ValueError("Sai seed hoặc bản chia v3.")
     if run.exists():
         raise ValueError("Chọn thư mục lần chạy mới.")
     parts = load_parts(DEVELOPMENT, manifest_sha)
-    result = {"manifest_sha256": manifest_sha, "seed": SEED, "cutoff": .5,
+    result = {"manifest_sha256": manifest_sha, "seed": seed, "cutoff": .5,
               "max_old_drop": MAX_DROP, "python": platform.python_version(),
               "sklearn": sklearn.__version__, "torch": torch.__version__,
               "transformers": transformers.__version__}
     with TemporaryDirectory(dir=run.parent) as staging:
         bundle = Path(staging) / "bundle"
         bundle.mkdir()
-        result["linear"] = develop_linear(parts, bundle)
-        result["phobert"] = develop_pho(parts, bundle)
+        result["linear"] = develop_linear(parts, bundle, seed)
+        result["phobert"] = develop_pho(parts, bundle, seed)
         lock = encode(result)
         (bundle / "selection.json").write_bytes(lock)
         bundle.rename(run)
@@ -256,12 +276,12 @@ def compare_linear(rows, ref, candidate):
     }
 
 
-def read_selection(path, expected_sha256):
+def read_selection(path, expected_sha256, seed=SEED):
     payload = path.read_bytes()
     if digest(payload) != expected_sha256:
         raise ValueError("Sai mã băm của lựa chọn đã khóa.")
     lock = json.loads(payload)
-    if (lock["seed"], lock["cutoff"], lock["max_old_drop"]) != (SEED, .5, MAX_DROP):
+    if (lock["seed"], lock["cutoff"], lock["max_old_drop"]) != (seed, .5, MAX_DROP):
         raise ValueError("Sai giao thức v3.")
     # JSON lưu theo alphabet. Phải khôi phục thứ tự ưu tiên khi hòa.
     for family, variants in (("linear", ("v2", "uniform", "balanced")),
@@ -285,7 +305,7 @@ def restore_linear(lock):
     candidate = ref
     if variant != "v2":
         train = load_parts(("old_train", "train"), lock["manifest_sha256"])
-        candidate = fit_linear(train["old_train"] + train["train"], variant)
+        candidate = fit_linear(train["old_train"] + train["train"], variant, lock["seed"])
     if fingerprint(candidate) != lock["linear"]["model_digest"]:
         raise ValueError("Sai mô hình tuyến tính đã khóa.")
     return ref, candidate
@@ -307,6 +327,18 @@ def audit(lock_sha, run):
     (run / "validation_audit.json").write_bytes(encode(report))
 
 
+def selected_checkpoint(run, selection, original):
+    if selection["selected"] == "v2":
+        return original
+    folder = run / "candidate"
+    files = selection["files"]
+    if (not {"config.json", "model.safetensors"} <= files.keys()
+            or set(files) != {p.name for p in folder.iterdir()}):
+        raise ValueError("Danh sách tệp không khớp.")
+    verify(folder, files)
+    return folder
+
+
 def confirm(lock_sha, run):
     output = run / "confirmation.json"
     if output.exists():
@@ -319,15 +351,8 @@ def confirm(lock_sha, run):
     encoder = Encoder()
     original = encoder.load(PHO)
     chosen = lock["phobert"]["selected"]
-    adapted = original
-    if chosen != "v2":
-        folder = run / "candidate"
-        files = lock["phobert"]["files"]
-        if (not {"config.json", "model.safetensors"} <= files.keys()
-                or set(files) != {p.name for p in folder.iterdir()}):
-            raise ValueError("Danh sách tệp không khớp.")
-        verify(folder, files)
-        adapted = encoder.load(folder)
+    folder = selected_checkpoint(run, lock["phobert"], PHO)
+    adapted = original if folder == PHO else encoder.load(folder)
 
     rows = load_parts(("confirmation",), manifest_sha)["confirmation"]
     loader = encoder.loader(rows)
@@ -350,18 +375,23 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("phase", choices=["develop", "audit", "confirm"])
     parser.add_argument("sha256", help="SHA-256 của manifest khi develop, của selection khi confirm")
-    parser.add_argument("--run", type=Path, default=ART / "sms-adapt-v3")
+    parser.add_argument("--seed", type=int, choices=tuple(V2_WEIGHTS), default=SEED)
+    parser.add_argument("--run", type=Path)
     args = parser.parse_args()
+    if args.phase != "develop" and args.seed != SEED:
+        parser.error("Các seed bổ sung chỉ dùng develop và phép đo nhiều seed riêng.")
+    suffix = "" if args.seed == SEED else f"-{args.seed}"
+    args.run = args.run or ART / f"sms-adapt-v3{suffix}"
     os.environ["HF_HUB_OFFLINE"] = "1"
     os.environ["TRANSFORMERS_OFFLINE"] = "1"
     import torch
 
-    random.seed(SEED)
-    np.random.seed(SEED)
-    torch.manual_seed(SEED)
+    random.seed(args.seed)
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
     torch.set_num_threads(4)
     if args.phase == "develop":
-        develop(args.sha256, args.run.resolve())
+        develop(args.sha256, args.run.resolve(), args.seed)
     elif args.phase == "audit":
         audit(args.sha256, args.run.resolve())
     else:
