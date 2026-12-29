@@ -120,6 +120,21 @@ def test_paired_resampling_holds_identical_predictions_fixed():
     assert comparison["delta_ci95"] == [0., 0.]
 
 
+def test_linear_zero_vector_kept_in_full_metrics_but_not_in_matched_api_subset():
+    train = [row("hoa tím", 1, "x"), row("cỏ xanh", 0, "y"), row("cây xanh", 0, "z")]
+    oov = row("qzzxx", 1, "outside")
+    ref = adapt.fit_linear(train, "uniform")
+    new = adapt.fit_linear(train + [oov], "uniform")
+    rows = [row("hoa tím" if i % 2 else "cỏ xanh", i % 2, str(i)) for i in range(60)] + [oov]
+    comparison = adapt.compare_linear(rows, ref, new)
+    assert comparison["zero_vectors"] == {"v2": 1, "selected": 0}
+    assert comparison["v2"]["matrix"] == [[30, 0], [1, 30]]
+    assert comparison["common_support"]["rows"] == 60
+    assert comparison["common_support"]["positives"] == 30
+    for key in ("selected", "v2"):
+        assert comparison["common_support"][key]["matrix"] == [[30, 0], [0, 30]]
+
+
 def test_wrong_linear_weights_stop_before_confirmation(tmp_path, monkeypatch):
     train = [row("hoa tím", 1, "x"), row("cỏ xanh", 0, "y")]
     model = adapt.fit_linear(train, "uniform")

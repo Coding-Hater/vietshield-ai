@@ -49,12 +49,17 @@ def select(results):
     return max(eligible, key=lambda key: results[key]["mean_macro_f1"])
 
 
-def linear(model, rows):
+def linear_batch(model, rows):
     vectorizer, classifier = model
     features = vectorizer.transform([r["text"] for r in rows])
-    if (features.getnnz(axis=1) == 0).any():
+    return classifier.predict(features).tolist(), features.getnnz(axis=1) > 0
+
+
+def linear(model, rows):
+    labels, supported = linear_batch(model, rows)
+    if not supported.all():
         raise ValueError("Có bản ghi không có đặc trưng. Dừng thay vì bỏ qua.")
-    return classifier.predict(features).tolist()
+    return labels
 
 
 def reference_linear():
@@ -233,6 +238,24 @@ def compare(rows, v2, selected):
             "delta_ci95": bootstrap(rows, v2, selected, repeats=REPEATS)}
 
 
+def compare_linear(rows, ref, candidate):
+    # Hồi quy logistic vẫn tính được trên vector 0. API sẽ từ chối tin đó.
+    before, old_ok = linear_batch(ref, rows)
+    after, new_ok = linear_batch(candidate, rows) if ref is not candidate else (before, old_ok)
+    shared = np.flatnonzero(old_ok & new_ok)
+    common = [rows[i] for i in shared]
+    if {r["label"] for r in common} != set(LABELS):
+        raise ValueError("Phần cùng có đặc trưng thiếu lớp.")
+    return {
+        **compare(rows, before, after),
+        "zero_vectors": {"v2": int((~old_ok).sum()), "selected": int((~new_ok).sum())},
+        "common_support": {
+            "rows": len(common), "positives": sum(r["label"] == LABELS[1] for r in common),
+            **compare(common, [before[i] for i in shared], [after[i] for i in shared]),
+        },
+    }
+
+
 def read_selection(path, expected_sha256):
     payload = path.read_bytes()
     if digest(payload) != expected_sha256:
@@ -308,14 +331,12 @@ def confirm(lock_sha, run):
 
     rows = load_parts(("confirmation",), manifest_sha)["confirmation"]
     loader = encoder.loader(rows)
-    base_labels = linear(ref, rows)
     pho_labels = encoder.predict(original, loader)
     result = {
         "selection_sha256": lock_sha, "manifest_sha256": manifest_sha,
         "seed": SEED, "cutoff": lock["cutoff"], "bootstrap_repeats": REPEATS,
         "rows": len(rows), "positives": sum(r["label"] == LABELS[1] for r in rows),
-        "linear": {"choice": variant, **compare(
-            rows, base_labels, base_labels if candidate is ref else linear(candidate, rows))},
+        "linear": {"choice": variant, **compare_linear(rows, ref, candidate)},
         "phobert": {"choice": chosen, **compare(
             rows, pho_labels, pho_labels if adapted is original else encoder.predict(adapted, loader))},
     }
