@@ -54,6 +54,18 @@ it('đổi khoảng thống kê và hiển thị khi trống', async () => {
   expect(api.mock.calls[1][0]).toBe('/api/v1/dashboard?days=30')
 })
 
+it('lịch sử dùng cùng lời khuyên cho SMS rủi ro trung bình', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(Response.json({
+    items: [{ id: 'sms', kind: 'message', risk: 'medium', score: 0.0089, label: 'legitimate',
+      version: 'vs-public-sms-v1-phobert', risk_policy: 'phobert-v1', created_at: '2026-01-01' }],
+    has_more: false,
+  })))
+  render(<Workspace />)
+  click('Lịch sử')
+  expect(await screen.findByText('Cần xác minh thêm')).toBeTruthy()
+  expect(screen.queryByText(/Nghiêng về hợp lệ/)).toBeNull()
+})
+
 it('chỉ cập nhật lựa chọn mô hình sau khi API xác nhận', async () => {
   const items = [{ name: 'PhoBERT', version: 'v2', configured: true, positive: {} }]
   const api = vi.fn().mockResolvedValueOnce(Response.json({ items, selected: 'v1' }))

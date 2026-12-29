@@ -1,6 +1,6 @@
 # MVP phân tích tin nhắn
 
-Mở giao diện VietShield AI, nhập SMS tiếng Việt và chọn **Phân tích**. Giao diện hiển thị mức rủi ro, nhãn dự đoán, điểm của lớp gộp **rác hoặc lừa đảo**, các cụm ký tự ảnh hưởng đến điểm và khuyến nghị. [Cách chạy dự án](../README.md).
+Mở VietShield AI, nhập SMS tiếng Việt và chọn **Phân tích**. Xem mức cảnh báo và khuyến nghị trước. Mở **Điểm mô hình và cách xác định mức cảnh báo** để xem nhãn kỹ thuật và điểm của lớp gộp **rác hoặc lừa đảo**. [Cách chạy dự án](../README.md).
 
 ## API và artifact
 
@@ -12,7 +12,7 @@ Gửi `POST /api/v1/messages/analyze` với JSON chứa trường `text` từ 1 
 | HTTP 422 | Văn bản rỗng, vượt giới hạn, còn tín hiệu định danh hoặc thiếu đặc trưng có thể dùng sau khi che. |
 | HTTP 503 | Artifact thiếu, sai fingerprint hoặc không tương thích với môi trường suy luận. |
 
-FastAPI chỉ giải tuần tự artifact `vs-public-sms-v1-baseline` đã khớp SHA-256 `96759b002e71a3f70a0586b3315209a40d0ee99528d87a93e01e5b9f705507c9`. Các phiên bản thư viện suy luận được ghim trong backend. Giữ file Joblib ngoài Git và chỉ dùng artifact đáng tin cậy có mã phiên bản xác minh. [Báo cáo huấn luyện](BASELINE_REPORT.md).
+FastAPI kiểm tra SHA-256 trước khi nạp từng bộ trọng số. Dùng đúng quy tắc che của phiên bản đã chọn. Xem [danh mục và cách đổi phiên bản](WORKSPACE.md), [báo cáo baseline v1](BASELINE_REPORT.md) và [đối chiếu v2](SMS_V2.md).
 
 ## Nhãn và mức rủi ro
 
@@ -29,6 +29,20 @@ Hai ngưỡng được chọn trên **452 mẫu validation**, dùng lưới bư�
 ### Mở rộng tuần 15–16
 
 API trả thêm `risk_policy` và `thresholds` theo phiên bản thực sự suy luận. Baseline dùng `baseline-v1`. PhoBERT dùng `phobert-v1` với ngưỡng 0,0089 và 0,69 chọn trên cùng validation. Lưới 0,01 ban đầu cho ngưỡng thấp bằng 0 nên quy trình tinh chỉnh khoảng đầu với bước 0,0001. Có 305, 23 và 124 mẫu lần lượt ở mức thấp, trung bình và cao, trong đó 6, 8 và 118 mẫu mang nhãn dương. Đây là kết quả thăm dò, chưa kiểm chứng trên nguồn độc lập. [Chi tiết và khoảng bất định](THESIS.md).
+
+### Vì sao tin có điểm dưới 0,50 vẫn cần xác minh?
+
+Điểm lớn hơn 0,50 cho nhãn kỹ thuật `scam`. Ngưỡng cảnh báo phục vụ quyết định khác. Mục tiêu là giữ recall validation ít nhất 95% khi tính cả cảnh báo trung bình. Trên 452 tin validation có 132 tin dương, cùng quy tắc chọn ngưỡng cho kết quả dưới đây. Các số trong cột giữa lần lượt là tổng số tin và số tin dương theo nhãn nguồn.
+
+| Phiên bản | Mốc thấp / cao | Mức trung bình | Trong đó điểm ≤ 0,50 | Recall khi cảnh báo từ mức trung bình | Recall nếu chỉ cảnh báo khi điểm > 0,50 |
+|---|---|---|---|---:|---:|
+| Baseline v1 và v2 | 0,40 / 0,64 | 25 / 15 | 11 / 6 | 126/132 = 95,45% | 120/132 = 90,91% |
+| PhoBERT v1 | 0,0089 / 0,69 | 23 / 8 | 20 / 7 | 126/132 = 95,45% | 119/132 = 90,15% |
+| PhoBERT v2 | 0,01 / 0,83 | 22 / 5 | 18 / 4 | 126/132 = 95,45% | 122/132 = 92,42% |
+
+Với PhoBERT v1, đồng nhất cảnh báo với nhãn sẽ giảm 13 cảnh báo nhầm nhưng bỏ qua thêm 7 tin dương. Với v2, đánh đổi tương ứng là 14 và 4. Giữ hai quyết định riêng, dùng **Cần xác minh thêm** cho toàn bộ vùng trung bình trên kết quả và lịch sử. Nhãn kỹ thuật nằm trong phần chi tiết có giải thích. API vẫn trả cả hai để đối chiếu. Mốc 0,0089 chỉ mô tả phân bố điểm v1 trên validation, không tương ứng với xác suất lừa đảo 0,89%.
+
+Đối chiếu [v1](RECHECK.json) và [v2](RECHECK_V2.json) bằng trường `middle_predicted_legitimate`. Đây là đánh đổi đo tại nguồn hiện tại. Không có cam kết recall 95% khi triển khai trên nguồn mới.
 
 ## Giải thích
 

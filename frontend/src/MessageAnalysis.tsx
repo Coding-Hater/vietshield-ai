@@ -38,17 +38,13 @@ function Result({ analysis }: { analysis: Analysis }) {
             {riskLabels[analysis.risk]}
           </dd>
         </div>
-        <div className="flex flex-wrap justify-between gap-x-5 gap-y-1 border-t border-line pt-3">
-          <dt className="text-sm text-muted">Nhãn dự đoán</dt>
-          <dd className="font-semibold">{analysis.label_text}</dd>
-        </div>
-        <div className="flex flex-wrap justify-between gap-x-5 gap-y-1 border-t border-line pt-3">
-          <dt className="text-sm text-muted">Điểm cho nhãn {analysis.positive_class}</dt>
-          <dd className="font-semibold tabular-nums">{formatScore.format(analysis.score)}</dd>
-        </div>
       </dl>
-
-      <p className="mt-3 text-sm text-muted">Điểm này phản ánh nhãn gộp. Bạn không thể dùng điểm để kết luận xác suất lừa đảo riêng.</p>
+      <p className="mt-3 font-semibold">
+        {analysis.risk === 'medium' ? 'Cần xác minh thêm' : analysis.label_text}
+      </p>
+      <p className="mt-2 text-sm text-muted">
+        Mô hình nhận diện chung tin {analysis.positive_class}. Mức cảnh báo giúp bạn quyết định cách xử lý.
+      </p>
       <section className="mt-6 border-t border-line pt-5" aria-labelledby="explanation-title">
         <h3 id="explanation-title" className="font-semibold">Vì sao có kết quả này?</h3>
         {analysis.model_version.endsWith('-phobert') ? (
@@ -85,10 +81,13 @@ function Result({ analysis }: { analysis: Analysis }) {
       <p className="mt-6 wrap-anywhere text-xs text-muted">Phiên bản mô hình {analysis.model_version}</p>
       {analysis.thresholds && (
         <details className="mt-3 text-sm text-muted">
-          <summary className="cursor-pointer">Cách xác định mức cảnh báo</summary>
+          <summary className="cursor-pointer">Điểm mô hình và cách xác định mức cảnh báo</summary>
+          <p className="mt-2 tabular-nums">Điểm cho nhãn {analysis.positive_class} là {formatScore.format(analysis.score)}.</p>
+          <p>Điểm chưa được hiệu chỉnh thành xác suất và không đo riêng nguy cơ lừa đảo.</p>
+          <p className="mt-2">Nhãn kỹ thuật ở mốc 50% là <strong>{analysis.label}</strong>.</p>
           <p className="mt-2">Thấp khi điểm dưới {formatScore.format(analysis.thresholds[0])}.
             Cao từ {formatScore.format(analysis.thresholds[1])}. Các điểm còn lại ở mức trung bình.</p>
-          <p>Nhãn dự đoán dùng mốc 50%. Bộ ngưỡng {analysis.risk_policy} dùng cho khuyến nghị.</p>
+          <p>Bộ ngưỡng {analysis.risk_policy} ưu tiên giảm bỏ sót nên có thể đề nghị xác minh cả khi điểm dưới 50%.</p>
         </details>
       )}
       <SaveStatus value={analysis.history} />

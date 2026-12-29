@@ -45,6 +45,26 @@ it('gửi tin nhắn và hiển thị nhãn gộp, mức rủi ro, giải thích
   expect(screen.queryByText('Nghiêng về rác hoặc lừa đảo')).toBeNull()
 })
 
+it.each(['legitimate', 'scam'])('ưu tiên xác minh ở mức trung bình với nhãn %s', async label => {
+  const negative = label === 'legitimate'
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({
+    label, label_text: negative ? 'Nghiêng về hợp lệ' : 'Nghiêng về rác hoặc lừa đảo',
+    positive_class: 'rác hoặc lừa đảo', risk: 'medium', score: negative ? 0.0089 : 0.60,
+    model_version: 'vs-public-sms-v1-phobert', risk_policy: 'phobert-v1',
+    thresholds: [0.0089, 0.69], contributions: [], recommendations: ['Kiểm tra nguồn gửi.'],
+  })))
+  render(<MessageAnalysis />)
+  fireEvent.change(screen.getByLabelText('Nội dung tin nhắn'), { target: { value: 'Kiểm thử giao diện' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Phân tích' }))
+  expect(await screen.findByText('Cần xác minh thêm')).toBeTruthy()
+  expect(screen.getByText('Trung bình')).toBeTruthy()
+  expect(screen.queryByText(/Nghiêng về/)).toBeNull()
+  const details = screen.getByText(label).closest('details')
+  expect(details?.open).toBe(false)
+  expect(details?.textContent).toContain('0,89%')
+  expect(details?.textContent).toContain('giảm bỏ sót')
+})
+
 it('thông báo khi mô hình chưa sẵn sàng', async () => {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 503 })))
   render(<MessageAnalysis />)

@@ -78,7 +78,10 @@ function History() {
         {data.items.map(row => <li key={row.id} className="flex flex-wrap items-center justify-between gap-4 py-4">
           <div className="min-w-0">
             <p className="font-semibold">{kinds[row.kind]} · <span className="result-risk" data-risk={row.risk}>{risks[row.risk]}</span></p>
-            {row.score !== null && <p className="text-sm">{row.label === 'scam' ? 'Nghiêng về rác hoặc lừa đảo' : 'Nghiêng về hợp lệ'} · Điểm nhãn gộp {percent.format(row.score)}</p>}
+            {row.score !== null && (row.risk === 'medium'
+              ? <p className="text-sm">Cần xác minh thêm</p>
+              : <p className="text-sm">{row.label === 'scam' ? 'Nghiêng về rác hoặc lừa đảo' : 'Nghiêng về hợp lệ'} · Điểm nhãn gộp {percent.format(row.score)}</p>
+            )}
             <p className="mt-1 wrap-anywhere text-sm text-muted">{new Date(row.created_at).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })} · {row.version}</p>
             {row.kind !== 'url' && <p className="text-xs text-muted">Bộ ngưỡng {row.risk_policy ?? 'chưa ghi nhận'}</p>}
           </div>
