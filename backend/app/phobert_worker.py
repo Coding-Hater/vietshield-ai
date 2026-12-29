@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 VERSION = "vs-public-sms-v1-phobert"
+VERSION_V2 = "vs-public-sms-v2-phobert"
 
 
 def verify(root, files):
@@ -18,7 +19,9 @@ def verify(root, files):
 
 def main():
     root = Path(sys.argv[1]).resolve()
-    release = json.loads(Path(__file__).with_name("releases_v1.json").read_text("utf8"))[VERSION]
+    version = sys.argv[2]
+    snapshot = {VERSION: "releases_v1.json", VERSION_V2: "releases_v2.json"}[version]
+    release = json.loads(Path(__file__).with_name(snapshot).read_text("utf8"))[version]
     verify(root, release["files"])
     os.environ["HF_HUB_OFFLINE"] = "1"
     if not os.getenv("JAVA_HOME"):
@@ -35,7 +38,7 @@ def main():
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
     torch.set_num_threads(4)
-    checkpoint = root / VERSION / "checkpoint"
+    checkpoint = root / version / "checkpoint"
     tokenizer = AutoTokenizer.from_pretrained(checkpoint, use_fast=False, local_files_only=True)
     model = AutoModelForSequenceClassification.from_pretrained(
         checkpoint, local_files_only=True, use_safetensors=True,

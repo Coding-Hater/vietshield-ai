@@ -21,6 +21,7 @@ services:
         INSTALL_OCR: ${INSTALL_OCR:-false}
     environment:
       VIETSHIELD_MODEL_PATH: /models/text_baseline.joblib
+      VIETSHIELD_MODEL_V2_PATH: /models-v2/text_baseline.joblib
       VIETSHIELD_OCR_DIR: /ocr
       POSTGRES_HOST: db
       POSTGRES_DB: ${POSTGRES_DB:-vietshield}
@@ -28,6 +29,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     volumes:
       - ./artifacts/vs-public-sms-v1-baseline:/models:ro
+      - ./artifacts/vs-public-sms-v2-baseline:/models-v2:ro
       - ./artifacts/ocr:/ocr:ro
     depends_on:
       db:

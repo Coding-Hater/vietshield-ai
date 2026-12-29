@@ -1,5 +1,6 @@
 import hashlib
 import io
+import json
 import logging
 import os
 import warnings
@@ -12,6 +13,7 @@ from sklearn.exceptions import InconsistentVersionWarning
 from app.text_preprocessing import RESIDUAL, mask_public_text, significant_text
 
 MODEL_VERSION = "vs-public-sms-v1-baseline"
+BASELINE_V2 = "vs-public-sms-v2-baseline"
 MODEL_SHA256 = "96759b002e71a3f70a0586b3315209a40d0ee99528d87a93e01e5b9f705507c9"
 DEFAULT_MODEL_PATH = (
     Path(__file__).resolve().parents[2] / "artifacts" / MODEL_VERSION / "text_baseline.joblib"
@@ -35,8 +37,8 @@ def risk_for_score(score: float, low: float = LOW_BOUNDARY, high: float = HIGH_B
     return "high"
 
 
-def checked_text(text: str) -> str:
-    masked = mask_public_text(text, legacy=True)
+def checked_text(text: str, *, legacy: bool = False) -> str:
+    masked = mask_public_text(text, legacy=legacy)
     if len(significant_text(masked).split()) < 2:
         raise UnusableMessage("Hãy nhập ít nhất hai từ có nội dung sau khi che thông tin định danh.")
     if RESIDUAL.search(masked):
@@ -45,7 +47,8 @@ def checked_text(text: str) -> str:
 
 
 class MessageModel:
-    def __init__(self, pipeline):
+    def __init__(self, pipeline, *, legacy=False):
+        self.legacy = legacy
         if tuple(pipeline.classes_) != LABELS:
             raise ValueError("Unexpected model classes")
         self.vectorizer = pipeline.named_steps["tfidf"]
@@ -53,7 +56,7 @@ class MessageModel:
         self.feature_names = self.vectorizer.get_feature_names_out()
 
     def predict(self, text: str) -> tuple[str, float, list[tuple[str, float]]]:
-        masked = checked_text(text)
+        masked = checked_text(text, legacy=self.legacy)
 
         features = self.vectorizer.transform([masked])
         if not features.nnz:
@@ -71,8 +74,18 @@ class MessageModel:
         return label, score, increasing + decreasing
 
 
-def load_message_model() -> MessageModel | None:
-    path = Path(os.getenv("VIETSHIELD_MODEL_PATH") or DEFAULT_MODEL_PATH)
+def load_message_model(version: str = MODEL_VERSION) -> MessageModel | None:
+    if version == MODEL_VERSION:
+        path = Path(os.getenv("VIETSHIELD_MODEL_PATH") or DEFAULT_MODEL_PATH)
+        expected = MODEL_SHA256
+    elif version == BASELINE_V2:
+        name = f"{BASELINE_V2}/text_baseline.joblib"
+        default = DEFAULT_MODEL_PATH.parents[1] / name
+        path = Path(os.getenv("VIETSHIELD_MODEL_V2_PATH") or default)
+        releases = json.loads(Path(__file__).with_name("releases_v2.json").read_text("utf8"))
+        expected = releases[BASELINE_V2]["files"][name]
+    else:
+        raise ValueError("Unknown baseline version")
     try:
         payload = path.read_bytes()
     except OSError:
@@ -80,7 +93,7 @@ def load_message_model() -> MessageModel | None:
         return None
 
     # Joblib deserialization is restricted to the exact reviewed artifact bytes.
-    if hashlib.sha256(payload).hexdigest() != MODEL_SHA256:
+    if hashlib.sha256(payload).hexdigest() != expected:
         logger.warning("SMS model artifact checksum mismatch")
         return None
 
@@ -88,7 +101,7 @@ def load_message_model() -> MessageModel | None:
         with warnings.catch_warnings():
             warnings.simplefilter("error", InconsistentVersionWarning)
             pipeline = joblib.load(io.BytesIO(payload))
-        return MessageModel(pipeline)
+        return MessageModel(pipeline, legacy=version == MODEL_VERSION)
     except Exception:
         logger.error("Verified SMS model could not be loaded")
         return None

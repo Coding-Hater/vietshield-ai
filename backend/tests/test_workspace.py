@@ -6,9 +6,8 @@ from sqlalchemy import text
 
 from app.main import app
 from app.history import purge
-from app.message_model import MODEL_VERSION
-from app.registry import PHOBERT, risk_settings
-from app.message_model import risk_for_score
+from app.message_model import BASELINE_V2, MODEL_VERSION, risk_for_score
+from app.registry import PHOBERT, PHOBERT_V2, RELEASES, risk_settings
 from app.phobert_worker import verify
 
 PG = pytest.mark.skipif(os.getenv("RUN_POSTGRES_TESTS") != "1", reason="Cần PostgreSQL đã migration")
@@ -23,6 +22,7 @@ SWITCH = {"X-VietShield": "1"}
 
 @pytest.mark.parametrize("version,low,high", [
     (PHOBERT, .0089, .69), (MODEL_VERSION, .40, .64),
+    (PHOBERT_V2, .01, .83), (BASELINE_V2, .40, .64),
 ])
 def test_release_boundaries(version, low, high):
     _, thresholds = risk_settings(version)
@@ -40,7 +40,10 @@ def test_without_postgres(monkeypatch):
         assert result.json()["history"] == "unavailable"
         assert client.get(HISTORY).status_code == 401
         assert client.get(DASH).status_code == 401
-        assert client.get(MODELS).json()["selected"] == MODEL_VERSION
+        catalog = client.get(MODELS).json()
+        configured = {item["version"] for item in catalog["items"] if item["configured"]}
+        assert catalog["selected"] == (BASELINE_V2 if BASELINE_V2 in configured else MODEL_VERSION)
+        assert client.post(f"{MODELS}/{PHOBERT_V2}/select", headers=SWITCH).status_code == 503
         assert client.post(f"{MODELS}/{PHOBERT}/select", headers=SWITCH).status_code == 503
         assert client.post(f"{MODELS}/invalid/select", headers=SWITCH).status_code == 404
         assert client.post(f"{MODELS}/{MODEL_VERSION}/select").status_code == 403
@@ -105,8 +108,10 @@ def test_history_isolation_and_retention():
 def test_switch_verified_models():
     with TestClient(app) as client:
         catalog = client.get(MODELS).json()
-        assert {item["version"] for item in catalog["items"] if item["configured"]} == {PHOBERT, MODEL_VERSION}
-        for version, source in [(PHOBERT, "image"), (MODEL_VERSION, "message")]:
+        assert {item["version"] for item in catalog["items"] if item["configured"]} == set(RELEASES)
+        assert catalog["selected"] == BASELINE_V2
+        for version, source in [(PHOBERT_V2, "image"), (BASELINE_V2, "message"),
+                                (PHOBERT, "image"), (MODEL_VERSION, "message")]:
             result = client.post(f"{MODELS}/{version}/select", headers=SWITCH)
             assert result.status_code == 200, result.text
             assert client.get(MODELS).json()["selected"] == version
@@ -119,4 +124,4 @@ def test_switch_verified_models():
             assert row["version"] == version and row["kind"] == source
             assert row["risk_policy"] == prediction.json()["risk_policy"]
             assert row["score"] == pytest.approx(prediction.json()["score"])
-        assert client.get(DASH).json()["total"] == 2
+        assert client.get(DASH).json()["total"] == len(RELEASES)

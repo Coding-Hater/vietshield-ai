@@ -126,7 +126,7 @@ def test_local_ocr(client):
         matches = sum(block.size for block in SequenceMatcher(None, title, text).get_matching_blocks())
         assert len(title) - 1 <= matches == len(text)
         assert result.json()["lines"] == 1
-        if app.state.message_model:
+        if app.state.models[app.state.default_version] is not None:
             assert client.post("/api/v1/messages/analyze", json={"text": result.json()["text"]}).status_code == 200
     blank = encode(Image.new("RGB", (640, 100), "white"))
     assert client.post(OCR, content=blank, headers=PNG).status_code == 422

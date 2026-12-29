@@ -4,8 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from sqlalchemy import text
 
 from app.history import HEADERS, WINDOW, owner, transaction
-from app.message_model import MODEL_VERSION
-from app.registry import PHOBERT, RELEASES, resolve_model
+from app.registry import RELEASES, PhoBERT, resolve_model
 
 
 def no_store(response: Response):
@@ -54,7 +53,11 @@ def dashboard(request: Request, days: int = Query(7, ge=1, le=30), key: str = De
 
 
 def selected(request):
-    return request.cookies.get("vs_model", MODEL_VERSION)
+    return request.cookies.get("vs_model", request.app.state.default_version)
+
+
+def configured(model):
+    return model.configured() if isinstance(model, PhoBERT) else model is not None
 
 
 @router.get("/models")
@@ -67,9 +70,8 @@ def models(request: Request):
                 "SELECT version, report FROM model_versions ORDER BY version"
             ))}
     return {"selected": selected(request), "items": [
-        {"version": version, **report, "configured": (
-            state.phobert.configured() if version == PHOBERT else state.message_model is not None
-        )} for version, report in reports.items() if report == RELEASES.get(version)
+        {"version": version, **report, "configured": configured(resolve_model(state, version))}
+        for version, report in reports.items() if report == RELEASES.get(version)
     ]}
 
 
@@ -83,7 +85,7 @@ def choose(version: str, request: Request, response: Response):
     try:
         if model is None:
             raise RuntimeError
-        if version == PHOBERT:
+        if isinstance(model, PhoBERT):
             model.run()
     except RuntimeError:
         raise HTTPException(503, "Không nạp được phiên bản đã xác minh.", headers=HEADERS) from None

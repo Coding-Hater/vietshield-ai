@@ -6,8 +6,8 @@ from fastapi.testclient import TestClient
 from PIL import Image, ImageDraw, ImageFont
 
 from app.main import app
-from app.message_model import MODEL_VERSION
-from app.registry import PHOBERT
+from app.message_model import BASELINE_V2, MODEL_VERSION
+from app.registry import PHOBERT, PHOBERT_V2, RELEASES
 
 API = "/api/v1"
 
@@ -44,10 +44,12 @@ def main():
         checks = {
             "FastAPI": lambda c: c.get(API + "/health").is_success,
             "PostgreSQL": lambda c: c.get(API + "/ready").is_success,
-            "Catalog": lambda c: len(c.get(API + "/models").json()["items"]) == 2,
+            "Catalog": lambda c: {item["version"] for item in c.get(API + "/models").json()["items"]} == set(RELEASES),
             "URL": lambda c: c.post(API + "/urls/analyze", json={"url": "https://example.invalid"}).is_success,
             "Baseline": lambda c: predict(c, MODEL_VERSION),
             "PhoBERT": lambda c: predict(c, PHOBERT),
+            "Baseline v2": lambda c: predict(c, BASELINE_V2),
+            "PhoBERT v2": lambda c: predict(c, PHOBERT_V2),
             "PaddleOCR": ocr,
         }
         results = [check(client, name, action) for name, action in checks.items()]

@@ -11,10 +11,10 @@ from app.api.messages import router as messages_router
 from app.api.ocr import router as ocr_router
 from app.api.urls import router as urls_router
 from app.database import create_database_engine, database_url
-from app.message_model import load_message_model
+from app.message_model import BASELINE_V2, MODEL_VERSION, load_message_model
 from app.api.workspace import router as workspace_router
 from app.history import purge
-from app.registry import PhoBERT
+from app.registry import PHOBERT, PHOBERT_V2, PhoBERT
 
 
 async def cleanup(engine):
@@ -31,13 +31,20 @@ async def lifespan(app: FastAPI):
     url = database_url()
     engine = create_database_engine(url) if url else None
     app.state.database_engine = engine
-    app.state.phobert = PhoBERT()
+    app.state.models = {
+        MODEL_VERSION: load_message_model(),
+        BASELINE_V2: load_message_model(BASELINE_V2),
+        PHOBERT: PhoBERT(),
+        PHOBERT_V2: PhoBERT(PHOBERT_V2),
+    }
+    app.state.default_version = BASELINE_V2 if app.state.models[BASELINE_V2] is not None else MODEL_VERSION
     task = asyncio.create_task(cleanup(engine)) if engine is not None else None
     try:
-        app.state.message_model = load_message_model()
         yield
     finally:
-        app.state.phobert.stop()
+        for model in app.state.models.values():
+            if isinstance(model, PhoBERT):
+                model.stop()
         if task:
             task.cancel()
             with suppress(asyncio.CancelledError):
