@@ -1,0 +1,25 @@
+{
+  "system": "Windows",
+  "python": "3.11.9",
+  "model": {
+    "status": "ready",
+    "model_version": "vs-public-sms-v2-baseline",
+    "source": "refit"
+  },
+  "runs": [
+    {
+      "clients": 1,
+      "requests": 100,
+      "requests_per_second": 54.64,
+      "p50_ms": 13.33,
+      "p95_ms": 32.74
+    },
+    {
+      "clients": 8,
+      "requests": 100,
+      "requests_per_second": 87.26,
+      "p50_ms": 89.3,
+      "p95_ms": 113.51
+    }
+  ]
+}

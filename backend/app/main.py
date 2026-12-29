@@ -1,5 +1,7 @@
 import asyncio
 import logging
+import os
+from pathlib import Path
 from contextlib import asynccontextmanager, suppress
 
 from fastapi import FastAPI, HTTPException, Request
@@ -11,10 +13,10 @@ from app.api.messages import router as messages_router
 from app.api.ocr import router as ocr_router
 from app.api.urls import router as urls_router
 from app.database import create_database_engine, database_url
-from app.message_model import BASELINE_V2, MODEL_VERSION, load_message_model
+from app.message_model import BASELINE_V2, MODEL_VERSION, MessageModel, load_message_model
 from app.api.workspace import router as workspace_router
 from app.history import purge
-from app.registry import PHOBERT, PHOBERT_V2, PhoBERT
+from app.registry import PHOBERT, PHOBERT_V2, RELEASES, PhoBERT
 
 
 async def cleanup(engine):
@@ -28,12 +30,20 @@ async def cleanup(engine):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    source = os.getenv("VIETSHIELD_DEMO_SOURCE")
+    app.state.refit = bool(source)
+    if source:
+        from dataset_pipeline.demo import fit_baseline
+        baseline = MessageModel(fit_baseline(Path(source), RELEASES[BASELINE_V2]))
+    else:
+        baseline = load_message_model(BASELINE_V2)
+
     url = database_url()
     engine = create_database_engine(url) if url else None
     app.state.database_engine = engine
     app.state.models = {
-        MODEL_VERSION: load_message_model(),
-        BASELINE_V2: load_message_model(BASELINE_V2),
+        MODEL_VERSION: None if source else load_message_model(),
+        BASELINE_V2: baseline,
         PHOBERT: PhoBERT(),
         PHOBERT_V2: PhoBERT(PHOBERT_V2),
     }

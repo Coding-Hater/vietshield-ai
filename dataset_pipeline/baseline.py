@@ -27,6 +27,13 @@ def load_release(release: Path) -> tuple[dict, dict]:
     }
 
 
+def make_baseline(c: float, seed: int) -> Pipeline:
+    return Pipeline([
+        ("tfidf", TfidfVectorizer(analyzer="char", ngram_range=(3, 5), sublinear_tf=True)),
+        ("classifier", LogisticRegression(C=c, max_iter=1000, random_state=seed)),
+    ])
+
+
 def train_baseline(release: Path, destination: Path, *, training_seed: int | None = None) -> dict:
     if destination.exists():
         raise ValueError("Đầu ra baseline đã tồn tại. Chọn thư mục mới.")
@@ -41,10 +48,7 @@ def train_baseline(release: Path, destination: Path, *, training_seed: int | Non
     best_score = -1.0
     best_c = None
     for c in (0.1, 1.0, 10.0):
-        model = Pipeline([
-            ("tfidf", TfidfVectorizer(analyzer="char", ngram_range=(3, 5), sublinear_tf=True)),
-            ("classifier", LogisticRegression(C=c, max_iter=1000, random_state=seed)),
-        ])
+        model = make_baseline(c, seed)
         model.fit(train_text, train_labels)
         score = f1_score(
             val_labels, model.predict(val_text), labels=LABELS, average="macro", zero_division=0,

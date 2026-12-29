@@ -227,6 +227,7 @@ __marimo__/
 !.env.example
 /data/
 /artifacts/
+/.demo/
 /frontend/node_modules/
 /frontend/coverage/
 /frontend/.npm-logs/

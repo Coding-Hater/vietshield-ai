@@ -2,6 +2,27 @@
 
 [Hướng dẫn OCR](URL_OCR.md) · [PostgreSQL và chuyển mô hình](WORKSPACE.md) · [Kiểm chứng](VERIFICATION.md)
 
+## Demo SMS từ bản clone sạch
+
+Chạy `python demo.py --download` với Python 3.11 và Node.js 24. Đợi Uvicorn báo sẵn sàng rồi mở [127.0.0.1:18080](http://127.0.0.1:18080). Nếu trùng cổng, thêm `--port 18081`. Dừng bằng Ctrl+C.
+
+Chỉ tùy chọn `--download` mới cho phép tải CSV còn thiếu từ revision cố định của [nguồn SMS](DATA_CARD.md). Có thể tự đặt tệp vào `data/external/vietnamese-sms-a90e2bd/full_dataset.csv` rồi chạy `python demo.py`. Nếu sai mã băm, chương trình dừng và giữ nguyên tệp. Pip và npm vẫn có thể cần mạng. Thư mục `.demo/` chứa môi trường riêng và giao diện đã build. Cả hai thư mục đều được Git bỏ qua.
+
+Mỗi lần chạy, ứng dụng tạo v1 và v2 trong thư mục tạm, đối chiếu SHA-256, fit baseline trên train với C = 10, seed 42. Không nạp joblib trong chế độ này. Trang mô hình ghi số đo tham chiếu của bản nghiên cứu. Khác biệt phần cứng hoặc thư viện có thể ảnh hưởng lần fit mới. Demo tắt kết nối cơ sở dữ liệu, không kèm trọng số OCR và PhoBERT.
+
+Kiểm tra `GET /api/v1/ready/sms` theo cookie chọn mô hình. HTTP 200 trả phiên bản và nguồn `refit` hoặc `artifact`. HTTP 503 cho biết chưa nạp xong hoặc thiếu mô hình. Phép kiểm tra không khởi động worker PhoBERT. Chọn lại mô hình để nạp khi cần. `GET /api/v1/ready` chỉ kiểm tra PostgreSQL nên trả 503 trong demo gọn.
+
+## Đo độ trễ
+
+Khi demo đang chạy ở cổng mặc định, mở terminal thứ hai và chạy `python benchmark_demo.py`. [Lần đo trên Windows](LATENCY.json) dùng HTTP nội bộ, mỗi lượt mở một kết nối, 5 lượt làm nóng rồi 100 lượt cho mỗi mức đồng thời. Script dừng khi có lỗi. Độ trễ tính cả gửi và nhận phản hồi, lấy phân vị theo thứ hạng làm tròn lên.
+
+| Số luồng gửi | p50 (ms) | p95 (ms) | Lượt/giây |
+|---:|---:|---:|---:|
+| 1 | 13,33 | 32,74 | 54,64 |
+| 8 | 89,30 | 113,51 | 87,26 |
+
+Đây là một lần đo trên máy phát triển có tác vụ khác đang chạy, dùng lại tiêu đề giao diện ngắn, tắt lịch sử. Không suy rộng sang SMS dài, PhoBERT, OCR hoặc tải thực tế.
+
 ## Chạy bằng Docker Compose
 
 Cần Docker với Linux containers và Docker Compose v2 trở lên. Từ thư mục gốc, sao chép `.env.example` thành `.env` rồi đặt mật khẩu riêng cho PostgreSQL.

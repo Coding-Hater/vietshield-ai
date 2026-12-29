@@ -16,9 +16,8 @@ from .grouping import SEED, SPLIT_METHOD, SPLITS, GroupKeys, connected_groups, s
 from .privacy import RESIDUAL, duplicate_key, mask_public_text, significant_text
 from .workflow import write_release
 
-SOURCE_URL = "https://huggingface.co/datasets/trannguyenthaituan/vietnamese_sms_dataset"
-SOURCE_REVISION = "a90e2bd"
-SOURCE_SHA256 = "8a29d50a6335c8938b8beef0a3daf57d276e880244394da453bc656f5a4c7847"
+from .sms_source import SOURCE_REVISION, SOURCE_SHA256, SOURCE_URL
+
 SOURCE_LABELS = {"0": "legitimate", "1": "scam"}
 LABEL_SEMANTICS = {"legitimate": "Hợp lệ", "scam": "Rác hoặc lừa đảo (nhãn gộp)"}
 SIMILARITY_THRESHOLD = 0.85
