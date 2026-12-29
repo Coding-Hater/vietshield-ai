@@ -1,0 +1,64 @@
+{
+  "catalog_sha256": "25133de70767de12e2875bc733c7e63529211ca2d85bfa78d2a2babdcbc50822",
+  "counts": {
+    "linked_to_prior": 11,
+    "redundant": 4,
+    "selected": 21
+  },
+  "decisions": {
+    "M01": "linked_to_prior",
+    "M02": "linked_to_prior",
+    "M03": "selected",
+    "M04": "linked_to_prior",
+    "M05": "selected",
+    "M06": "redundant",
+    "M07": "selected",
+    "M08": "selected",
+    "M09": "selected",
+    "M10": "selected",
+    "M11": "redundant",
+    "M12": "selected",
+    "M13": "selected",
+    "M14": "selected",
+    "M15": "linked_to_prior",
+    "M16": "linked_to_prior",
+    "M17": "selected",
+    "M18": "linked_to_prior",
+    "M19": "linked_to_prior",
+    "M20": "selected",
+    "M21": "selected",
+    "M22": "redundant",
+    "M23": "redundant",
+    "M24": "selected",
+    "M25": "selected",
+    "M26": "linked_to_prior",
+    "M27": "selected",
+    "M28": "linked_to_prior",
+    "M29": "linked_to_prior",
+    "M30": "linked_to_prior",
+    "M31": "selected",
+    "M32": "selected",
+    "M33": "selected",
+    "M34": "selected",
+    "M35": "selected",
+    "M36": "selected"
+  },
+  "groups": 21,
+  "labels": {
+    "legitimate": 7,
+    "scam": 14
+  },
+  "prior_rows": {
+    "original": 2991,
+    "spam": 5819,
+    "thormia": 401
+  },
+  "prior_sha256": {
+    "original": "8a29d50a6335c8938b8beef0a3daf57d276e880244394da453bc656f5a4c7847",
+    "spam": "e2f672e32d0791bb4062f4cb761713ab4eb79f01a87ea1b20d659a8b4bebaa45",
+    "thormia": "2404a1e1bbecfb3537ae3adb2e9acfa86c96c69eeebd02d0b7468efc7f7ea282"
+  },
+  "rows_sha256": "45beb177738f7caa5856dd881de2e865f3f435cf396303a1c2add22d4df9a3ba",
+  "transcripts_sha256": "bede20e19bd3fc65f455eac4f98fe22bfc5de09c83de2ea409744829fdff773e",
+  "version": "reported-sms-v1"
+}

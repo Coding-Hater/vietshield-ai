@@ -1,0 +1,254 @@
+[
+  {
+    "id": "M01",
+    "source": "https://dcs.nhandan.vn/cung-ban-luan/canh-giac-voi-chieu-thuc-lua-dao-mao-danh-tin-nhan-cua-cac-ngan-hang-634973.html",
+    "topic": "VCB Digibank trên thiết bị lạ",
+    "label": "scam",
+    "group": "C1"
+  },
+  {
+    "id": "M02",
+    "source": "https://dcs.nhandan.vn/cung-ban-luan/canh-giac-voi-chieu-thuc-lua-dao-mao-danh-tin-nhan-cua-cac-ngan-hang-634973.html",
+    "topic": "Phí quảng cáo TikTok, tin SHB",
+    "label": "scam",
+    "group": "C2"
+  },
+  {
+    "id": "M03",
+    "source": "https://thanhnien.vn/canh-bao-tin-nhan-gia-mao-hack-tai-khoan-zalo-va-ngan-hang-1851073224.htm",
+    "topic": "Giả danh ACB khóa tài khoản",
+    "label": "scam",
+    "group": "C3"
+  },
+  {
+    "id": "M04",
+    "source": "https://kinhtedothi.vn/ung-pho-voi-lua-dao-chiem-doat-tai-san-trong-linh-vuc-ngan-hang",
+    "topic": "Chi tiêu ở nước ngoài",
+    "label": "scam",
+    "group": "C4"
+  },
+  {
+    "id": "M05",
+    "source": "https://nguoinghe.vn/tin-nhan-kem-link-mao-danh-ngan-hang-khong-it-khach-hang-sap-bay-a250719.html",
+    "topic": "Đăng nhập từ thiết bị khác",
+    "label": "scam",
+    "group": "C5"
+  },
+  {
+    "id": "M06",
+    "source": "https://giaoduc.net.vn/lai-no-ro-tin-nhan-lua-dao-tu-tong-dai-19001199-post126703.gd",
+    "topic": "Nhờ gọi lại đầu số tính phí",
+    "label": "scam",
+    "group": "C6"
+  },
+  {
+    "id": "M07",
+    "source": "https://tienphong.vn/khach-hang-viettel-bi-lua-boi-dau-so-199-ao-post536127.tpo",
+    "topic": "Giải nhì xe máy",
+    "label": "scam",
+    "group": "C7"
+  },
+  {
+    "id": "M08",
+    "source": "https://thanhnien.vn/bung-phat-tin-nhan-lua-dao-185421968.htm",
+    "topic": "Quà âm nhạc và yêu cầu soạn tin",
+    "label": "scam",
+    "group": "C8"
+  },
+  {
+    "id": "M09",
+    "source": "https://baohiemxahoi.gov.vn/tintuc/Pages/hoat-dong-he-thong-bao-hiem-xa-hoi.aspx?CateID=0&ItemID=17577&OtItem=date",
+    "topic": "Giả mạo trợ cấp bảo hiểm",
+    "label": "scam",
+    "group": "C9"
+  },
+  {
+    "id": "M10",
+    "source": "https://skhcn.dongnai.gov.vn/vi/news/thong-tin-chi-dao-dieu-hanh/phoi-hop-xu-ly-va-tuyen-truyen-ngan-chan-hanh-vi-gia-mao-co-quan-nha-nuoc-de-lua-dao-qua-tin-nhan-cuoc-goi-1214.html?download=1&id=0#page=1",
+    "topic": "Giả thông báo vi phạm giao thông",
+    "label": "scam",
+    "group": "C10"
+  },
+  {
+    "id": "M11",
+    "source": "https://vietnamnet.vn/lai-ro-tin-nhanlua-qua-tang-am-nhac-i340264.html",
+    "topic": "Lời nhắn kèm bài hát",
+    "label": "scam",
+    "group": "C8"
+  },
+  {
+    "id": "M12",
+    "source": "https://vietnamnet.vn/bat-2-ke-nhan-tin-lua-nap-vcoin-i305978.html",
+    "topic": "Mạo danh VinaPhone, cú pháp nạp",
+    "label": "scam",
+    "group": "C11"
+  },
+  {
+    "id": "M13",
+    "source": "https://baoxaydung.vn/vi-sao-nha-mang-van-34ngo-lo34-tin-nhan-rac-19293829.htm",
+    "topic": "Dụ gọi lại người lạ",
+    "label": "scam",
+    "group": "C12"
+  },
+  {
+    "id": "M14",
+    "source": "https://viettimes.vn/gia-mao-tiktok-tuyen-nhan-vien-viec-nhe-luong-cao-chieu-cu-ma-nhieu-nguoi-van-sap-bay-post158771.html",
+    "topic": "Mạo danh TikTok tuyển dụng",
+    "label": "scam",
+    "group": "C13"
+  },
+  {
+    "id": "M15",
+    "source": "https://vietnamnet.vn/xuat-hien-tin-nhan-mao-danh-co-quan-nha-nuoc-lua-nguoi-dung-i5002148.html",
+    "topic": "Mạo danh Bộ GTVT",
+    "label": "scam",
+    "group": "C14"
+  },
+  {
+    "id": "M16",
+    "source": "https://vietnamnet.vn/xuat-hien-tin-nhan-mao-danh-co-quan-nha-nuoc-lua-nguoi-dung-i5002148.html",
+    "topic": "Mạo danh Bộ TT&TT",
+    "label": "scam",
+    "group": "C14"
+  },
+  {
+    "id": "M17",
+    "source": "https://vietnamnet.vn/canh-giac-voi-chieu-lua-tien-thue-bao-qua-tin-nhan-39577.html",
+    "topic": "Báo tặng tiền điện thoại giả",
+    "label": "scam",
+    "group": "C15"
+  },
+  {
+    "id": "M18",
+    "source": "https://tgs.vn/dong-chay/can-trong-voi-tin-nhan-sms-mao-danh-ngan-hang-dang-quay-tro-lai/",
+    "topic": "Phí dịch vụ tài chính toàn cầu",
+    "label": "scam",
+    "group": "C16"
+  },
+  {
+    "id": "M19",
+    "source": "https://vietnambiz.vn/vietcombank-acb-va-sacombank-canh-bao-tin-nhan-mao-danh-tong-dai-lua-dao-chiem-doat-tien-20210204073127162.htm",
+    "topic": "Đăng nhập vùng bất thường",
+    "label": "scam",
+    "group": "C17"
+  },
+  {
+    "id": "M20",
+    "source": "https://vietnamnet.vn/gia-mao-website-dang-ky-tiem-chung-cua-bo-y-te-de-lua-dao-i291653.html",
+    "topic": "Giả danh Bộ Y tế, hạn nhận trợ cấp",
+    "label": "scam",
+    "group": "C18"
+  },
+  {
+    "id": "M21",
+    "source": "https://tuoitre.vn/phunuonline/cau-cuoc-di-dong-bang-tin-nhan-11060290.htm",
+    "topic": "Dụ gọi lại, tin thứ hai của người nhận",
+    "label": "scam",
+    "group": "C6"
+  },
+  {
+    "id": "M22",
+    "source": "https://tuoitre.vn/phunuonline/cau-cuoc-di-dong-bang-tin-nhan-11060290.htm",
+    "topic": "Tặng ca khúc qua tổng đài",
+    "label": "scam",
+    "group": "C8"
+  },
+  {
+    "id": "M23",
+    "source": "https://tuoitre.vn/canh-giac-voi-chieu-lua-moi-qua-dien-thoai-607715.htm",
+    "topic": "Giả thông báo chuyển tiền, tiền tố 195",
+    "label": "scam",
+    "group": "C15"
+  },
+  {
+    "id": "M24",
+    "source": "https://amp.vov.vn/doi-song/tin-nhan-thong-bao-trung-thuong-cua-tong-dai-6769-la-lua-dao-119264.vov",
+    "topic": "Mạo danh VinaPhone trúng điện thoại",
+    "label": "scam",
+    "group": "C19"
+  },
+  {
+    "id": "M25",
+    "source": "https://vietnamnet.vn/click-nham-mot-duong-link-mat-bay-tien-ty-799076.html",
+    "topic": "Trợ cấp thất nghiệp, trường hợp Thái Nguyên",
+    "label": "scam",
+    "group": "C20"
+  },
+  {
+    "id": "M26",
+    "source": "https://mst.gov.vn/thu-tuong-nhan-tin-huong-dan-dan-phong-chong-dich-197140916.htm",
+    "topic": "Khuyến cáo phòng dịch",
+    "label": "legitimate",
+    "group": "C21"
+  },
+  {
+    "id": "M27",
+    "source": "https://mst.gov.vn/bo-thong-tin-va-truyen-thong-yeu-cau-nha-mang-gui-tin-nhan-tuyen-truyen-noi-dung-thong-diep-cua-thu-tuong-197112710.htm",
+    "topic": "Công điện, bản VinaPhone",
+    "label": "legitimate",
+    "group": "C22"
+  },
+  {
+    "id": "M28",
+    "source": "https://mst.gov.vn/cac-nha-mang-phat-am-thong-bao-tuyen-truyen-ve-bau-cu-197147284.htm",
+    "topic": "Nhắc ngày bầu cử, phần SMS",
+    "label": "legitimate",
+    "group": "C23"
+  },
+  {
+    "id": "M29",
+    "source": "https://www.quangninh.gov.vn/So/soyte/Trang/ChiTietTinTuc.aspx?nid=2981",
+    "topic": "Vận động ủng hộ phòng dịch",
+    "label": "legitimate",
+    "group": "C24"
+  },
+  {
+    "id": "M30",
+    "source": "https://mst.gov.vn/trien-khai-dot-van-dong-nhan-tin-ca-nuoc-chung-tay-vi-nguoi-ngheo-nam-2019-197139513.htm",
+    "topic": "Vận động vì người nghèo",
+    "label": "legitimate",
+    "group": "C24"
+  },
+  {
+    "id": "M31",
+    "source": "https://tuoitre.vn/quang-cao-tu-nha-mang-choan-man-hinh-kieu-nao-chang-co-luc-mat-tien-20190411205308262.htm",
+    "topic": "Xác nhận hủy gói dịch vụ",
+    "label": "legitimate",
+    "group": "C25"
+  },
+  {
+    "id": "M32",
+    "source": "https://thanhnien.vn/vi-giay-to-dien-tu-cho-cong-dan-1851492780.htm",
+    "topic": "Thông báo phê duyệt VNeID",
+    "label": "legitimate",
+    "group": "C26"
+  },
+  {
+    "id": "M33",
+    "source": "https://vietnamnet.vn/tphcm-nhan-tin-xac-nhan-toi-cac-shipper-hang-ngay-760879.html",
+    "topic": "Khuyến cáo cho người giao hàng",
+    "label": "legitimate",
+    "group": "C27"
+  },
+  {
+    "id": "M34",
+    "source": "https://tgs.vn/dong-chay/can-trong-voi-tin-nhan-sms-mao-danh-ngan-hang-dang-quay-tro-lai/",
+    "topic": "Cảnh báo chính thức của ACB",
+    "label": "legitimate",
+    "group": "C28"
+  },
+  {
+    "id": "M35",
+    "source": "https://vtv.vn/xa-hoi/nhan-duoc-tin-nhan-di-tiem-phong-covid-19-nhung-la-tin-gia-20210323030338577.htm",
+    "topic": "Lịch tiêm gửi nhầm do lỗi hệ thống",
+    "label": "legitimate",
+    "group": "C29"
+  },
+  {
+    "id": "M36",
+    "source": "https://dantri.com.vn/thoi-su/loi-ky-thuat-khien-nhieu-nguoi-dan-nhan-tin-nhan-canh-bao-bao-tu-nam-2024-20260624182254195.htm",
+    "topic": "Cảnh báo bão gửi lại do lỗi kỹ thuật",
+    "label": "legitimate",
+    "group": "C30"
+  }
+]
