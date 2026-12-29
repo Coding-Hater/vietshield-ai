@@ -8,7 +8,7 @@ Nghiên cứu và xây dựng hệ thống phát hiện, phân tích và cảnh 
 
 Đồ án nghiên cứu khả năng nhận diện tin nhắn tiếng Việt cần được xác minh trước khi người nhận làm theo yêu cầu của người gửi. Nhóm xây dựng ứng dụng VietShield AI, so sánh hai mô hình phân loại SMS và tích hợp hai công cụ hỗ trợ là nhận dạng chữ từ ảnh và kiểm tra cấu trúc đường dẫn.
 
-Nguồn dữ liệu công khai gộp tin rác với lừa đảo [1]. Sau khi che thông tin định danh, loại mẫu trùng và giữ các tin gần giống trong cùng nhóm, nhóm nghiên cứu thu được 2.263 tin. Hai mô hình dùng chung bản chia. Trên 454 tin kiểm thử, TF-IDF ký tự kết hợp hồi quy logistic đạt macro F1 93,90%. PhoBERT đạt 96,28%. Số tin phân loại sai lần lượt là 23 và 14.
+Nguồn dữ liệu công khai gộp tin rác với lừa đảo [1]. Sau khi che thông tin định danh, loại mẫu trùng và giữ các tin gần giống trong cùng nhóm, nhóm nghiên cứu thu được 2.263 tin. Hai mô hình dùng chung bản chia. Trên 454 tin kiểm thử của v1, TF-IDF ký tự kết hợp hồi quy logistic đạt macro F1 93,90%. PhoBERT đạt 96,28%. Số tin phân loại sai lần lượt là 23 và 14. Trên v2 với ba seed, Macro-F1 trung bình của PhoBERT là 96,04%, độ lệch chuẩn 0,44 điểm phần trăm.
 
 Trên CPU của máy thí nghiệm, mô hình tuyến tính trả kết quả nhanh hơn và cho phép diễn giải trực tiếp đóng góp của đặc trưng. Nhóm chọn mô hình này làm mặc định và cho phép chuyển sang PhoBERT. Bằng chứng thực nghiệm chỉ hỗ trợ kết luận về phân loại nhãn gộp trong bộ SMS đang xét. Cần nhãn xác minh độc lập để ước lượng khả năng phát hiện riêng hành vi lừa đảo.
 
@@ -16,7 +16,7 @@ Từ khóa gồm SMS tiếng Việt, phân loại văn bản, TF-IDF, PhoBERT, c
 
 ### Bố cục
 
-Chương 1 xác định bài toán. Chương 2 trình bày dữ liệu. Chương 3 mô tả phương pháp. Chương 4 giải thích thiết kế hệ thống. Chương 5 so sánh mô hình. Chương 6 phân tích ngưỡng cảnh báo. Chương 7 trình bày kiểm chứng và giới hạn. Phần cuối tập hợp tài liệu tham khảo và thông tin tái lập.
+Chương 1 xác định bài toán. Chương 2 trình bày dữ liệu. Chương 3 mô tả phương pháp. Chương 4 giải thích thiết kế hệ thống. Chương 5 so sánh mô hình. Chương 6 phân tích ngưỡng cảnh báo. Chương 7 trình bày kiểm chứng và giới hạn. Chương 8–9 đánh giá v2 so với mốc v1 của chương 2–6. Phần cuối tập hợp tài liệu tham khảo và thông tin tái lập.
 
 ## 1. Bài toán và câu hỏi nghiên cứu
 
@@ -101,7 +101,7 @@ Khi nhận văn bản, API giới hạn 2.000 ký tự, che định danh và ki�
 
 Với ảnh PNG hoặc JPEG, API giới hạn 5 MiB, 10 triệu điểm ảnh và 8.192 pixel mỗi chiều. PaddleOCR phát hiện vùng chữ rồi nhận dạng từng dòng. Các dòng có điểm dưới 0,5 bị loại. Người dùng đối chiếu và sửa chữ trước khi gửi sang mô hình SMS. Bước trích xuất không tự tạo bản ghi phân tích.
 
-Với URL, hệ thống chỉ kiểm tra cấu trúc chuỗi. Các tín hiệu gồm HTTP, cổng bất thường, địa chỉ IP, tên miền quốc tế, nhiều tầng tên miền, độ dài lớn và thông tin trước dấu @ trong phần máy chủ. Một dấu hiệu thường tạo mức trung bình. Từ hai dấu hiệu hoặc có thông tin trước @ tạo mức cao. Không có tín hiệu tạo mức thấp. Một tên miền tiếng Việt hợp pháp vẫn có thể bị cảnh báo, trong khi địa chỉ ngắn dùng HTTPS vẫn có thể nguy hiểm.
+Với URL, hệ thống chỉ kiểm tra cấu trúc chuỗi. Các tín hiệu gồm HTTP, cổng bất thường, địa chỉ IP, tên miền quốc tế, nhiều tầng tên miền, độ dài lớn và thông tin trước dấu @ trong phần máy chủ. Bản luật v2 bổ sung dịch vụ rút gọn, đuôi miền cần lưu ý và dấu hiệu giả Vietcombank. Một tín hiệu thường cho mức trung bình. Giả thương hiệu, thông tin trước @ hoặc từ hai tín hiệu cho mức cao. Không có tín hiệu tạo mức thấp. Một tên miền tiếng Việt hợp pháp vẫn có thể bị cảnh báo, trong khi địa chỉ ngắn dùng HTTPS vẫn có thể nguy hiểm.
 
 ### 4.3. Quyền kiểm soát của người dùng
 
@@ -109,7 +109,7 @@ Lịch sử mặc định tắt. Khi bật, ứng dụng lưu thời gian, loạ
 
 Khóa ngẫu nhiên trong cookie giới hạn truy cập theo trình duyệt. Ai dùng chung hồ sơ trình duyệt có thể xem cùng lịch sử. Người dùng có thể xóa từng dòng. Truy vấn loại bản ghi quá 30 ngày, tác vụ dọn chạy khi khởi động và mỗi giờ.
 
-## 5. Kết quả và phân tích lỗi
+## 5. Kết quả và phân tích lỗi của v1
 
 ### 5.1. So sánh trên cùng tập kiểm thử
 
@@ -138,7 +138,7 @@ Trên 454 mẫu, đối chứng luôn dự đoán hợp lệ đạt accuracy 70,
 
 Nhóm lấy mẫu có hoàn lại 389 nhóm kiểm thử, giữ toàn bộ tin trong mỗi nhóm và dùng cùng lượt rút cho cả hai mô hình. Với 10.000 lần lặp và seed 42, phân vị 2,5% và 97,5% của chênh lệch macro F1 giữa PhoBERT và baseline là −0,58 và +5,80 điểm phần trăm. Mức tăng quan sát là +2,38 điểm. Khoảng chứa 0 nên chưa đủ căn cứ khẳng định ưu thế ổn định. Phép lấy mẫu lại không bao gồm biến thiên do huấn luyện lại hoặc đổi nguồn dữ liệu [7].
 
-## 6. Từ điểm mô hình đến mức cảnh báo
+## 6. Từ điểm mô hình v1 đến mức cảnh báo
 
 ### 6.1. Chọn ngưỡng bằng tập xác thực
 
@@ -171,7 +171,7 @@ Với đường dẫn, kiểm thử chặn phân giải tên miền và kết n�
 
 ### 7.2. Giới hạn của kết luận
 
-Nhãn rác hoặc lừa đảo không phân biệt quảng cáo, giả mạo, dụ chuyển tiền và những trường hợp khó xác minh. Chưa có hai người gán nhãn độc lập cho toàn bộ dữ liệu. Quy tắc che định danh có thể loại luôn tín hiệu phân biệt hoặc để sót định danh theo ngữ cảnh. Chỉ một bộ dữ liệu, một bản chia và một seed được dùng để so sánh. Những mẫu có cùng ý nghĩa nhưng câu chữ khác vẫn có thể lọt qua cách gom nhóm.
+Nhãn rác hoặc lừa đảo không phân biệt quảng cáo, giả mạo, dụ chuyển tiền và những trường hợp khó xác minh. Chưa có hai người gán nhãn độc lập cho toàn bộ dữ liệu. Quy tắc che định danh có thể loại luôn tín hiệu phân biệt hoặc để sót định danh theo ngữ cảnh. Các lần chạy v2 thay seed huấn luyện nhưng vẫn dùng cùng một nguồn và một bản chia. Những mẫu có cùng ý nghĩa nhưng câu chữ khác vẫn có thể lọt qua cách gom nhóm.
 
 Các số đo SMS không phản ánh mức chính xác của việc nhận dạng chữ, đánh giá URL hay toàn bộ hành trình từ ảnh tới cảnh báo. Hệ thống không xác định trang đích thực tế và không theo chuyển hướng. Các mức cảnh báo của ba luồng không nên cộng thành một điểm chung.
 
@@ -180,6 +180,59 @@ Các số đo SMS không phản ánh mức chính xác của việc nhận dạn
 Đóng góp của đồ án là quy trình có thể kiểm tra từ dữ liệu đã gom nhóm đến hai mô hình thực nghiệm và ứng dụng chạy cục bộ. Nhóm ưu tiên xây dựng bộ kiểm thử mới theo thời gian và chiến dịch. Hai người gán nhãn độc lập, ghi bằng chứng, giữ lớp chưa xác định và giải quyết bất đồng trước khi đánh giá riêng từng loại.
 
 Bước tiếp theo với ảnh là thu thập ảnh có đồng ý sử dụng, chép tay, đo tỷ lệ lỗi ký tự và số dự đoán đổi nhãn do OCR. Với URL, cần tập nhãn riêng và phân chia theo tên miền trước khi so sánh phương pháp học máy với quy tắc hiện có.
+
+## 8. Đánh giá bổ sung trên SMS v2
+
+### 8.1. Giữ nguyên mẫu và bản chia
+
+V2 sửa hai trường hợp che nhầm ranh giới câu và tên đường. Đối chiếu từng dòng với v1 cho thấy chỉ hai tin train thay đổi, giữ nguyên nhãn, nhóm, validation và test. Nhóm huấn luyện lại cả hai mô hình. Với seed 42, baseline giữ 13 cảnh báo nhầm và 10 bỏ sót. PhoBERT có 9 cảnh báo nhầm và 5 bỏ sót. Tổng số lỗi không đổi so với v1 [9].
+
+| Chỉ số v2, seed 42 | Baseline | PhoBERT |
+|---|---:|---:|
+| Accuracy | 94,93% | 96,92% |
+| Macro-F1 | 93,90% | 96,29% |
+| Precision lớp gộp | 90,37% | 93,38% |
+| Recall lớp gộp | 92,42% | 96,21% |
+
+Khoảng bootstrap 95% cho chênh lệch Macro-F1 giữa hai kiến trúc là −0,51 đến +5,80 điểm phần trăm. Chưa đủ bằng chứng để quy thay đổi cho cách che dữ liệu. Từ validation, baseline dùng mốc 0,40 và 0,64. PhoBERT v2 dùng 0,01 và 0,83. Trong 18 tin mức trung bình có điểm không quá 0,50 của PhoBERT, 4 tin mang nhãn dương. Giao diện ưu tiên lời khuyên xác minh thêm.
+
+### 8.2. Độ ổn định qua ba seed
+
+| Seed huấn luyện | Macro-F1 baseline | Macro-F1 PhoBERT |
+|---|---:|---:|
+| 17 | 93,90% | 96,29% |
+| 42 | 93,90% | 96,29% |
+| 73 | 93,90% | 95,53% |
+| Trung bình ± độ lệch chuẩn mẫu | 93,90 ± 0,00% | 96,04 ± 0,44% |
+
+Trong cả ba lần, validation chọn C bằng 10 và epoch 3. Baseline dùng L-BFGS trên dữ liệu cố định. PhoBERT đổi cách khởi tạo và thứ tự minibatch. Ba lần chạy chỉ mô tả một phần biến thiên huấn luyện [10].
+
+## 9. Phân tích chẩn đoán ở seed 42
+
+### 9.1. Nhóm lỗi và hiệu chỉnh
+
+Trong 14 lượt sai của PhoBERT, 7 tin có liên kết đã che, 5 tin còn dấu che khác và 2 tin có tín hiệu xác thực hoặc thanh toán. Nhóm đếm theo tín hiệu đầu tiên phù hợp. Các dấu hiệu này gợi ý hướng rà soát, chưa xác nhận nguyên nhân. Danh sách 37 lượt sai của hai mô hình dùng mã ẩn danh [10].
+
+Trên 454 tin, nhóm chia điểm thành 10 khoảng đều. ECE là trung bình có trọng số của chênh lệch tuyệt đối giữa điểm và tần suất dương trong từng khoảng. Brier là trung bình bình phương sai số so với nhãn 0 hoặc 1.
+
+| Sai số, càng thấp càng tốt | Baseline | PhoBERT |
+|---|---:|---:|
+| ECE | 0,0540 | 0,0243 |
+| Brier | 0,0456 | 0,0285 |
+
+PhoBERT có hai sai số thấp hơn trên nguồn này. Các khoảng ít tin vẫn thiếu độ chính xác. Không dùng test để điều chỉnh điểm hoặc ngưỡng.
+
+### 9.2. Độ bền trên dữ liệu tự tạo
+
+Từng dòng so Macro-F1 trên cùng nhóm tin trước và sau biến đổi. Số trong ngoặc là số tin thay đổi nội dung. Mỗi phép thử độc lập, giữ nguyên nhãn nguồn.
+
+| Biến đổi | Baseline | PhoBERT |
+|---|---:|---:|
+| Không dấu (244) | 93,62% → 83,57% | 98,72% → 83,67% |
+| Teencode (134) | 95,32% → 94,52% | 97,63% → 98,42% |
+| Chèn ký tự (424) | 95,74% → 95,74% | 96,03% → 94,77% |
+
+Bỏ dấu gây giảm lớn nhất cho cả hai mô hình. Với teencode, mỗi mô hình chỉ đổi một nhãn. Những biến thể tự tạo có thể làm đổi nghĩa và chưa đại diện cho cách viết trên thực tế.
 
 ## Tài liệu tham khảo và tái lập
 
@@ -203,6 +256,10 @@ Bước tiếp theo với ảnh là thu thập ảnh có đồng ý sử dụng,
 
 [8] docs/VERIFICATION.md. Biên bản kiểm thử, cách chạy lại và các điều kiện cần xác nhận tại máy bảo vệ.
 
+[9] docs/SMS_V2.md và docs/RECHECK_V2.json. Bản v2 và so sánh theo nhóm.
+
+[10] docs/STUDY.md, docs/STUDY.json và docs/reliability.svg. Ba seed, các lượt sai, biểu đồ độ tin cậy và biến thể tự tạo.
+
 ### Điều kiện tái lập
 
-Bản dữ liệu vs-public-sms-v1 có SHA-256 của dataset.csv là 385792fe9a344a597e8c19412586d495df99d4c01448b18cd50657f3f47a3f31. Cấu hình tham chiếu gồm Python 3.11.9, scikit-learn 1.9.1, PyTorch 2.8.0 và Transformers 4.57.3. Trọng số và dữ liệu không nằm trong Git. Chạy lại suy luận từ trọng số đã lưu giúp kiểm tra báo cáo. Đánh giá độ ổn định khi huấn luyện cần các lần chạy độc lập.
+Bản dữ liệu vs-public-sms-v1 có SHA-256 của dataset.csv là 385792fe9a344a597e8c19412586d495df99d4c01448b18cd50657f3f47a3f31. Cấu hình tham chiếu gồm Python 3.11.9, scikit-learn 1.9.1, PyTorch 2.8.0 và Transformers 4.57.3. Trọng số và dữ liệu không nằm trong Git. Chạy lại suy luận từ trọng số đã lưu giúp kiểm tra báo cáo. Lệnh tái lập v2 nằm trong docs/EXPERIMENTS.md.

@@ -42,6 +42,13 @@ Hàng của ma trận là nhãn thật, cột là dự đoán, thứ tự hợp 
 | Docker Compose | `config --quiet` đạt với cả hai giá trị INSTALL_OCR. Build và chạy container **chưa chạy** vì thiếu pipe `dockerDesktopLinuxEngine` |
 | GitHub Actions | **Chưa chạy** do các commit chỉ ở máy cục bộ |
 
+## Thí nghiệm và báo cáo sau giai đoạn 2–3
+
+- 42 kiểm thử dữ liệu đạt, gồm 39 ca trước và 3 ca mới về hiệu chỉnh, biến thể tự tạo và kiểm tra báo cáo đã công bố.
+- [Sáu lượt huấn luyện](STUDY.md) gồm hai mô hình v2 ở ba seed. Chạy lại chẩn đoán riêng trên CPU và GPU với checkpoint seed 42. Hai thiết bị cho cùng nhóm lỗi, số lần đổi nhãn và chỉ số phân loại trên từng biến thể. ECE và Brier sai khác dưới 0,000001. [STUDY.json](STUDY.json) ghi kết quả GPU. Lần thử GPU khi đang huấn luyện song song gặp lỗi cấp phát bộ nhớ. Khi tái lập hãy chạy lần lượt theo [quy trình](EXPERIMENTS.md).
+- [Báo cáo nguồn](THESIS.md) giữ mốc v1 cho chương 2–6 và bổ sung kết quả v2 tại chương 8–9. Đã xuất lại Word và PDF 11 trang, kiểm tra bố cục và đối chiếu các số thập phân của Markdown trong cả hai tệp.
+- Các giai đoạn này không đổi mã ứng dụng. Kết quả 68 ca backend, 16 ca frontend và 9 bước demo ở trên thuộc giai đoạn 1.
+
 ## Tái lập
 
 Chạy từ gốc repo sau khi chuẩn bị môi trường theo [README](../README.md), [PhoBERT](PHOBERT_REPORT.md) và [OCR](URL_OCR.md). Dữ liệu và trọng số nằm ngoài Git. Cần đúng bản phát hành, cả hai báo cáo metrics và các tệp khớp [snapshot v1](../backend/app/releases_v1.json). Nếu thiếu tệp, dừng đối chiếu và giữ nguyên biên bản đã công bố.
