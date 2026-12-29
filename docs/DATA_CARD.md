@@ -1,0 +1,15 @@
+# Data Card · vs-public-sms-v2
+
+**Nguồn.** [Vietnamese SMS Dataset, revision a90e2bd](https://huggingface.co/datasets/trannguyenthaituan/vietnamese_sms_dataset/tree/a90e2bd), tệp full_dataset.csv, 2.991 dòng. Tran Nguyen Thai Tuan, Le Hoang Khang, Nguyen Minh Tai, Nguyen Van Thang và Mai Hoang Dinh. Nguồn công bố giấy phép CC BY 4.0. Xem [đối chiếu SHA-256 và loại mẫu](BASELINE_REPORT.md).
+
+**Nhãn.** 0 là hợp lệ. 1 gộp rác hoặc lừa đảo, kể cả quảng cáo. Kế thừa nhãn nguồn, chưa có hai người thẩm định độc lập. Không đủ nhãn để đánh giá riêng lừa đảo.
+
+| Tập | Hợp lệ | Rác hoặc lừa đảo | Nhóm |
+|---|---:|---:|---:|
+| Train | 962 | 395 | 1.164 |
+| Validation | 320 | 132 | 389 |
+| Test | 322 | 132 | 389 |
+
+**Biến đổi.** Chuẩn hóa, che định danh, loại trùng và nhãn mâu thuẫn theo quy trình v1. Chia theo nhóm mẫu câu, seed 42. V2 điều chỉnh cách nhận biết ranh giới câu và tên đường, thay đổi hai tin train. Không đổi nhãn hay thành viên các tập. Xem [quy trình v2](SMS_V2.md).
+
+**Quyền riêng tư và thiên lệch.** Không đưa SMS, CSV hay mã dòng lên Git. Chưa rà thủ công toàn bộ định danh còn sót, giữ `colab_allowed=false`. Nhóm gần trùng không bảo đảm tách được mọi chiến dịch. Chưa xác minh mức đại diện cho dân số Việt Nam. [Quy trình bổ sung nguồn và gán nhãn](DATASET.md).

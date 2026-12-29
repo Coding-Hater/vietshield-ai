@@ -8,7 +8,7 @@ Sinh viên A phụ trách dữ liệu và mô hình. Sinh viên B phụ trách �
 | 3–4 | [Quy trình nguồn dữ liệu, gán nhãn, ẩn danh và nhóm mẫu](DATASET.md) | Đã tạo bản chia theo nhóm từ SMS công khai và kiểm tra nhãn gộp. Chưa gán nhãn độc lập để tách riêng lừa đảo. |
 | 5–6 | Baseline TF-IDF và Logistic Regression | Đã chạy baseline cục bộ và lưu [kết quả validation và test](BASELINE_REPORT.md). Rà soát riêng tư toàn bộ bản phát hành trước khi dùng trên Colab. |
 | 7–8 | [MVP văn bản](MVP.md) trên FastAPI và React | Có luồng nhập và phân tích, ba mức rủi ro, giải thích tuyến tính và khuyến nghị. Phản hồi thiếu artifact được kiểm thử riêng. |
-| 9–10 | [PhoBERT và so sánh với baseline](PHOBERT_REPORT.md) | Đã fine-tune PhoBERT cục bộ và đối chiếu trên cùng 454 mẫu test. Macro F1 đạt 96,28% với PhoBERT và 93,90% với baseline. |
+| 9–10 | [PhoBERT và so sánh với baseline](PHOBERT_REPORT.md) | Đã fine-tune PhoBERT cục bộ và đối chiếu trên cùng 454 mẫu test. Số liệu ở tuần này là mốc v1. Xem [đánh giá v2 qua ba seed](STUDY.md). |
 | 11–12 | [URL thụ động và PaddleOCR](URL_OCR.md) | Đã tích hợp FastAPI và React, kiểm thử chặn mạng, đầu vào ảnh và chạy OCR trên CPU. Còn thiếu đánh giá trên ảnh chụp thật có bản chép tay. |
 | 13–14 | [Lịch sử, thống kê và mô hình](WORKSPACE.md) | Đã kiểm thử migration, quyền theo trình duyệt, lưu và xóa, tổng hợp từ PostgreSQL và chuyển PhoBERT ↔ baseline cục bộ. |
 | 15–16 | Hoàn thiện hệ thống và báo cáo | Diễn tập bảo vệ, demo trên máy khác, xác minh khả năng tái lập và ghi giới hạn nghiên cứu. |

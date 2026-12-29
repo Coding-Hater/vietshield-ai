@@ -1,6 +1,6 @@
 # Kịch bản bảo vệ VietShield AI
 
-Dự kiến 12 phút cho hai người, chưa tính hỏi đáp. A phụ trách dữ liệu và mô hình, B vận hành ứng dụng. Dùng một máy chiếu và một cửa sổ trình duyệt riêng. Không mở liên kết trong tin nhắn.
+Dự kiến 12 phút cho hai người, chưa tính hỏi đáp. [Hai thành viên tự điền phân công trước buổi bảo vệ.] Dùng một máy chiếu và một cửa sổ trình duyệt riêng. Không mở liên kết trong tin nhắn.
 
 ## Chuẩn bị từ hôm trước
 
@@ -26,16 +26,16 @@ Trong cửa sổ thứ hai, chạy `npm ci` trong frontend khi còn mạng rồi
 
 | Thời gian | Người | Lời dẫn và thao tác |
 |---|---|---|
-| 0:00–0:50 | A | “Một tin nhắn có thể giống quảng cáo hoặc thông báo ngân hàng. Hệ thống hỗ trợ quyết định khi nào cần dừng lại để xác minh. Nhãn nghiên cứu gộp rác và lừa đảo.” |
-| 0:50–2:10 | A | Mở bảng dữ liệu trong báo cáo. Giải thích vì sao hai tin chỉ khác mã đơn hàng có thể gây rò rỉ. Chỉ ra 2.263 tin trong 1.942 nhóm và 454 mẫu test. |
-| 2:10–3:30 | A | So sánh TF-IDF ký tự và PhoBERT. Nêu cách chọn C, epoch trên validation. Chỉ ra số báo nhầm và bỏ sót trong ma trận thay vì chỉ đọc accuracy. |
-| 3:30–5:00 | B | Mở Phân tích, kiểm tra trạng thái máy chủ, bật lưu. Dán SMS đã rà soát, bấm Phân tích. Đọc nhãn, điểm và khuyến nghị thực tế. Chỉ ra một cụm tăng hoặc giảm điểm nếu có. |
-| 5:00–6:10 | B | Mở Đường dẫn. Nhập chuỗi thử nghiệm dành riêng cho kiểm thử `http://192.0.2.1` vào ô phân tích. Không mở trên thanh địa chỉ. Chỉ ra HTTP và IP trực tiếp. Đối chiếu với `https://example.invalid`. Mức thấp vẫn cần xác minh. |
-| 6:10–7:30 | B | Chọn Ảnh chụp, tải PNG, bấm Trích xuất chữ. Đọc đối chiếu từng chữ có dấu với bản gốc, sửa lỗi rồi bấm Phân tích. Chỉ bước cuối mới tạo lượt lưu. |
-| 7:30–9:00 | B | Vào Mô hình AI, chỉ ra phiên bản, SHA-256, seed và số mẫu. Chọn PhoBERT, chờ Đang chọn. Phân tích lại cùng SMS, đối chiếu phiên bản trả về. Không khẳng định hai mô hình luôn cho nhãn khác nhau. |
-| 9:00–10:15 | B | Mở Thống kê, đổi hôm nay và 7 ngày. Giải thích biểu đồ chỉ đếm lượt lưu. Vào Lịch sử, xóa một dòng có xác nhận. Mở lại Thống kê để kiểm tra tổng giảm một lượt. Khôi phục baseline. |
-| 10:15–11:20 | A | Nêu sự đánh đổi giữa macro F1, độ trễ CPU và khả năng giải thích. Trình bày bất định theo nhóm và giới hạn của nguồn SMS duy nhất. |
-| 11:20–12:00 | A | “Bước tiếp theo là tách nhãn rác và lừa đảo bằng chứng cứ độc lập, kiểm tra theo thời gian và đánh giá OCR trên ảnh thật. Nhóm chưa có bằng chứng để khẳng định hiệu quả với mọi chiến dịch.” |
+| 0:00–0:50 | … | “Một tin nhắn có thể giống quảng cáo hoặc thông báo ngân hàng. Hệ thống hỗ trợ quyết định khi nào cần dừng lại để xác minh. Nhãn nghiên cứu gộp rác và lừa đảo.” |
+| 0:50–2:10 | … | Mở bảng dữ liệu trong báo cáo. Giải thích vì sao hai tin chỉ khác mã đơn hàng có thể gây rò rỉ. Chỉ ra 2.263 tin trong 1.942 nhóm và 454 mẫu test. |
+| 2:10–3:30 | … | Mở [kết quả v2](STUDY.md), phân biệt số đo seed 42 với trung bình ba seed. Nêu cách chọn C, epoch trên validation. Chỉ ra số báo nhầm và bỏ sót trong ma trận thay vì chỉ đọc accuracy. |
+| 3:30–5:00 | … | Mở Phân tích, kiểm tra trạng thái máy chủ, bật lưu. Dán SMS đã rà soát, bấm Phân tích. Đọc mức cảnh báo, mở chi tiết điểm và nêu khuyến nghị thực tế. Chỉ ra một cụm tăng hoặc giảm điểm nếu có. |
+| 5:00–6:10 | … | Mở Đường dẫn. Nhập chuỗi thử nghiệm dành riêng cho kiểm thử `http://192.0.2.1` vào ô phân tích. Không mở trên thanh địa chỉ. Chỉ ra HTTP và IP trực tiếp. Đối chiếu với `https://example.invalid`. Mức thấp vẫn cần xác minh. |
+| 6:10–7:30 | … | Chọn Ảnh chụp, tải PNG, bấm Trích xuất chữ. Đọc đối chiếu từng chữ có dấu với bản gốc, sửa lỗi rồi bấm Phân tích. Chỉ bước cuối mới tạo lượt lưu. |
+| 7:30–9:00 | … | Vào Mô hình AI, chỉ ra phiên bản, SHA-256, seed và số mẫu. Chọn PhoBERT, chờ Đang chọn. Phân tích lại cùng SMS, đối chiếu phiên bản trả về. Không khẳng định hai mô hình luôn cho nhãn khác nhau. |
+| 9:00–10:15 | … | Mở Thống kê, đổi hôm nay và 7 ngày. Giải thích biểu đồ chỉ đếm lượt lưu. Vào Lịch sử, xóa một dòng có xác nhận. Mở lại Thống kê để kiểm tra tổng giảm một lượt. Khôi phục baseline. |
+| 10:15–11:20 | … | Nêu sự đánh đổi giữa macro F1, độ trễ CPU và khả năng giải thích. Minh họa mức giảm khi bỏ dấu bằng số liệu thử tự tạo. Nêu bất định theo nhóm và giới hạn của một nguồn SMS. |
+| 11:20–12:00 | … | “Bước tiếp theo là tách nhãn rác và lừa đảo bằng chứng cứ độc lập, kiểm tra theo thời gian và đánh giá OCR trên ảnh thật. Nhóm chưa có bằng chứng để khẳng định hiệu quả với mọi chiến dịch.” |
 
 ## Phương án dự phòng
 
