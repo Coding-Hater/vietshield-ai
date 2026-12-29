@@ -1,0 +1,85 @@
+{
+  "dataset_sha256": "385792fe9a344a597e8c19412586d495df99d4c01448b18cd50657f3f47a3f31",
+  "seed": 42,
+  "bootstrap_repeats": 10000,
+  "vs-public-sms-v1-baseline": {
+    "validation": {
+      "low": 0.4,
+      "high": 0.64,
+      "below": [
+        312,
+        6
+      ],
+      "middle": [
+        25,
+        15
+      ],
+      "above": [
+        115,
+        111
+      ]
+    },
+    "test": {
+      "accuracy": 0.9493392070484582,
+      "macro_f1": 0.9389881213226057,
+      "positive_precision": 0.9037037037037037,
+      "positive_recall": 0.9242424242424242,
+      "positive_f1": 0.9138576779026217
+    },
+    "confusion_matrix": [
+      [
+        309,
+        13
+      ],
+      [
+        10,
+        122
+      ]
+    ]
+  },
+  "vs-public-sms-v1-phobert": {
+    "validation": {
+      "low": 0.0089,
+      "high": 0.69,
+      "below": [
+        305,
+        6
+      ],
+      "middle": [
+        23,
+        8
+      ],
+      "above": [
+        124,
+        118
+      ]
+    },
+    "test": {
+      "accuracy": 0.9691629955947136,
+      "macro_f1": 0.9627807837350385,
+      "positive_precision": 0.9402985074626866,
+      "positive_recall": 0.9545454545454546,
+      "positive_f1": 0.9473684210526315
+    },
+    "confusion_matrix": [
+      [
+        314,
+        8
+      ],
+      [
+        6,
+        126
+      ]
+    ]
+  },
+  "macro_f1_delta_ci95": [
+    -0.005774560699863351,
+    0.05802570628631261
+  ],
+  "paired_correctness": [
+    6,
+    17,
+    8,
+    423
+  ]
+}
