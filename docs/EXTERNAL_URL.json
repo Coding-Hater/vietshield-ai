@@ -1,0 +1,119 @@
+{
+  "source": "10.17632/b97hxbxtpd.5",
+  "sha256": "4c610431fd275d8348695653eeacdece861dc7dc65ab09a2068d519247988968",
+  "version": "url-rules-v2",
+  "rows": 53116,
+  "excluded": {
+    "other_channel": 4,
+    "bronze": 34119
+  },
+  "columns": [
+    "benign",
+    "phishing"
+  ],
+  "warning_levels": [
+    "medium",
+    "high"
+  ],
+  "by_tier": {
+    "gold": {
+      "risk_counts": {
+        "low": [
+          6064,
+          1410
+        ],
+        "medium": [
+          1836,
+          241
+        ],
+        "high": [
+          5,
+          35
+        ],
+        "rejected": [
+          0,
+          0
+        ]
+      },
+      "matrix": [
+        [
+          6064,
+          1841
+        ],
+        [
+          1410,
+          276
+        ]
+      ],
+      "precision": 0.13037316957959377,
+      "recall": 0.16370106761565836,
+      "false_positive_rate": 0.23289057558507273
+    },
+    "silver": {
+      "risk_counts": {
+        "low": [
+          8428,
+          824
+        ],
+        "medium": [
+          77,
+          70
+        ],
+        "high": [
+          0,
+          3
+        ],
+        "rejected": [
+          0,
+          0
+        ]
+      },
+      "matrix": [
+        [
+          8428,
+          77
+        ],
+        [
+          824,
+          73
+        ]
+      ],
+      "precision": 0.4866666666666667,
+      "recall": 0.08138238573021182,
+      "false_positive_rate": 0.00905349794238683
+    }
+  },
+  "combined": {
+    "risk_counts": {
+      "low": [
+        14492,
+        2234
+      ],
+      "medium": [
+        1913,
+        311
+      ],
+      "high": [
+        5,
+        38
+      ],
+      "rejected": [
+        0,
+        0
+      ]
+    },
+    "matrix": [
+      [
+        14492,
+        1918
+      ],
+      [
+        2234,
+        349
+      ]
+    ],
+    "precision": 0.15394794883105425,
+    "recall": 0.13511420828494,
+    "false_positive_rate": 0.11687995124923826
+  }
+}

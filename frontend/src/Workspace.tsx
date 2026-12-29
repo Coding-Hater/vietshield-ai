@@ -77,7 +77,9 @@ function History() {
       <ul className="divide-y divide-line">
         {data.items.map(row => <li key={row.id} className="flex flex-wrap items-center justify-between gap-4 py-4">
           <div className="min-w-0">
-            <p className="font-semibold">{kinds[row.kind]} · <span className="result-risk" data-risk={row.risk}>{risks[row.risk]}</span></p>
+            <p className="font-semibold">{kinds[row.kind]} · {row.kind === 'url' && row.risk === 'low'
+              ? 'Chưa thấy dấu hiệu · Cần tự xác minh'
+              : <span className="result-risk" data-risk={row.risk}>{risks[row.risk]}</span>}</p>
             {row.score !== null && (row.risk === 'medium'
               ? <p className="text-sm">Cần xác minh thêm</p>
               : <p className="text-sm">{row.label === 'scam' ? 'Nghiêng về rác hoặc lừa đảo' : 'Nghiêng về hợp lệ'} · Điểm nhãn gộp {percent.format(row.score)}</p>
@@ -135,7 +137,7 @@ function Dashboard() {
         <Bars title="Loại đầu vào" values={byKind} total={data.total} />
       </div>
       <Bars title="Ngày có lượt phân tích" values={byDay} total={data.total} />
-      <p className="text-sm text-muted">Mức cảnh báo của URL dựa trên quy tắc. Các lượt cảnh báo cao chưa được xác nhận là lừa đảo.</p>
+      <p className="text-sm text-muted">Với URL, mức thấp chỉ cho biết chưa có quy tắc nào khớp. Các lượt cảnh báo cao chưa được xác nhận là lừa đảo.</p>
     </> : <p>Chưa có lượt phân tích được lưu trong khoảng này.</p>)}
   </>
 }

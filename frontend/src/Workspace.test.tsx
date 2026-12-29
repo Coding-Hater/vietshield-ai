@@ -22,6 +22,9 @@ it('lưu theo lựa chọn và báo lỗi lưu riêng với kết quả URL', as
   click('Kiểm tra URL')
   expect(await screen.findByText(/chưa lưu được/)).toBeTruthy()
   expect(screen.getByText('Kiểm tra nguồn')).toBeTruthy()
+  expect(screen.getByText('Chưa thấy dấu hiệu')).toBeTruthy()
+  expect(screen.getByText(/vẫn có thể dẫn tới trang giả mạo/)).toBeTruthy()
+  expect(screen.queryByText('Thấp')).toBeNull()
   expect(api.mock.calls[0][1].headers['X-Save-History']).toBe('1')
 })
 

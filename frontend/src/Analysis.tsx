@@ -10,7 +10,7 @@ type UrlResult = {
   version: string
   history: string
 }
-const risks = { low: 'Thấp', medium: 'Trung bình', high: 'Cao' }
+const risks = { low: 'Chưa thấy dấu hiệu', medium: 'Trung bình', high: 'Cao' }
 const action = 'bg-accent px-4 py-2 font-semibold text-canvas enabled:hover:brightness-90 disabled:opacity-60'
 
 function useAnalysis<T>(save = false) {
@@ -79,15 +79,15 @@ function UrlAnalysis({ save }: { save: boolean }) {
           <h2 className="font-semibold">Mức cảnh báo theo quy tắc</h2>
           {error && <p role="alert" className="mt-3 text-danger">{error}</p>}
           {result && <>
-            <p className="result-risk mt-2 font-display text-4xl" data-risk={result.risk}>{risks[result.risk]}</p>
+            <p className={`mt-2 font-display text-4xl ${result.risk === 'low' ? 'text-text' : 'result-risk'}`} data-risk={result.risk}>{risks[result.risk]}</p>
             {result.signals.length ? <ul className="my-4 list-disc space-y-2 pl-5">
               {result.signals.map(signal => <li key={signal}>{signal}</li>)}
-            </ul> : <p className="my-4">Chưa thấy dấu hiệu trong bộ quy tắc.</p>}
+            </ul> : <p className="my-4 text-warning">Đường dẫn vẫn có thể dẫn tới trang giả mạo. Hãy kiểm tra qua kênh chính thức trước khi nhập thông tin.</p>}
             <p className="border-t border-line pt-4">{result.recommendation}</p>
             <p className="mt-3 text-xs text-muted">{result.version}</p>
             <SaveStatus value={result.history} />
           </>}
-          <p className="mt-3 text-sm text-muted">Mức thấp vẫn có thể gặp trang lừa đảo. Hệ thống không đánh giá nội dung trang.</p>
+          <p className="mt-3 text-sm text-muted">Chỉ kiểm tra cấu trúc đường dẫn. Hệ thống không mở trang và không xác nhận trang an toàn.</p>
         </section>
       </div>
     </section>
