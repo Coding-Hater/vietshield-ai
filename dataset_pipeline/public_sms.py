@@ -79,9 +79,10 @@ def load_source(source: Path) -> list[dict[str, str]]:
 
 
 def prepare(source: Path, destination: Path) -> dict:
+    # Bảo toàn cách tạo bản v1. Tạo v2 bằng dataset_pipeline.public_sms_v2.
     source_rows = load_source(source)
     source_counts = Counter(SOURCE_LABELS[row["label"]] for row in source_rows)
-    masked = [mask_public_text(row["message"]) for row in source_rows]
+    masked = [mask_public_text(row["message"], legacy=True) for row in source_rows]
     labels = [SOURCE_LABELS[row["label"]] for row in source_rows]
     keys = [duplicate_key(text) for text in masked]
     templates = [template_key(text) for text in masked]
@@ -103,7 +104,7 @@ def prepare(source: Path, destination: Path) -> dict:
     for index, text in enumerate(masked):
         if len(significant_text(text).split()) < 2:
             reasons[index] = "insufficient_text"
-        elif RESIDUAL.search(text) or mask_public_text(text) != text:
+        elif RESIDUAL.search(text) or mask_public_text(text, legacy=True) != text:
             reasons[index] = "residual_identifier_signal"
         elif len(keys_and_labels[keys[index]]) > 1 or len(raw_keys_and_labels[raw_keys[index]]) > 1:
             reasons[index] = "conflicting_exact_label"

@@ -36,7 +36,7 @@ def risk_for_score(score: float, low: float = LOW_BOUNDARY, high: float = HIGH_B
 
 
 def checked_text(text: str) -> str:
-    masked = mask_public_text(text)
+    masked = mask_public_text(text, legacy=True)
     if len(significant_text(masked).split()) < 2:
         raise UnusableMessage("Hãy nhập ít nhất hai từ có nội dung sau khi che thông tin định danh.")
     if RESIDUAL.search(masked):
