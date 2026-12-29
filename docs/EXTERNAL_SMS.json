@@ -1,0 +1,183 @@
+{
+  "source_sha256": "8a29d50a6335c8938b8beef0a3daf57d276e880244394da453bc656f5a4c7847",
+  "dataset_sha256": "bf14d0511fcfe5f32b876205b3cc08f29dd8d7abd34cb4a4c592f1356028d198",
+  "seed": 42,
+  "max_groups_per_source": 500,
+  "matrix_order": [
+    "negative",
+    "positive"
+  ],
+  "sources": {
+    "thormia": {
+      "file": "ext_thormia.jsonl",
+      "sha256": "2404a1e1bbecfb3537ae3adb2e9acfa86c96c69eeebd02d0b7468efc7f7ea282",
+      "rows": 401,
+      "excluded": {
+        "linked_to_original": 21,
+        "same_group": 13,
+        "above_cap": 0
+      },
+      "evaluated": 367,
+      "positives": 166,
+      "vs-public-sms-v2-baseline": {
+        "matrix": [
+          [
+            49,
+            152
+          ],
+          [
+            39,
+            127
+          ]
+        ],
+        "accuracy": 0.47956403269754766,
+        "macro_f1": 0.4549434314373469,
+        "positive_precision": 0.4551971326164875,
+        "positive_recall": 0.7650602409638554,
+        "positive_f1": 0.5707865168539326,
+        "policy": "baseline-v2",
+        "thresholds": [
+          0.4,
+          0.64
+        ],
+        "risk_counts": {
+          "low": [
+            17,
+            26
+          ],
+          "medium": [
+            91,
+            67
+          ],
+          "high": [
+            93,
+            73
+          ]
+        }
+      },
+      "vs-public-sms-v2-phobert": {
+        "matrix": [
+          [
+            191,
+            10
+          ],
+          [
+            74,
+            92
+          ]
+        ],
+        "accuracy": 0.771117166212534,
+        "macro_f1": 0.7531548267247454,
+        "positive_precision": 0.9019607843137255,
+        "positive_recall": 0.5542168674698795,
+        "positive_f1": 0.6865671641791045,
+        "policy": "phobert-v2",
+        "thresholds": [
+          0.01,
+          0.83
+        ],
+        "risk_counts": {
+          "low": [
+            129,
+            37
+          ],
+          "medium": [
+            65,
+            50
+          ],
+          "high": [
+            7,
+            79
+          ]
+        }
+      }
+    },
+    "spam": {
+      "file": "vi_dataset.csv",
+      "sha256": "e2f672e32d0791bb4062f4cb761713ab4eb79f01a87ea1b20d659a8b4bebaa45",
+      "rows": 5819,
+      "excluded": {
+        "preprocessing_rejected": 146,
+        "empty_or_too_long": 449,
+        "uncertain": 250,
+        "same_group": 705,
+        "label_conflict": 209,
+        "above_cap": 3560
+      },
+      "evaluated": 500,
+      "positives": 48,
+      "vs-public-sms-v2-baseline": {
+        "matrix": [
+          [
+            41,
+            411
+          ],
+          [
+            14,
+            34
+          ]
+        ],
+        "accuracy": 0.15,
+        "macro_f1": 0.14983336733999864,
+        "positive_precision": 0.07640449438202247,
+        "positive_recall": 0.7083333333333334,
+        "positive_f1": 0.13793103448275862,
+        "policy": "baseline-v2",
+        "thresholds": [
+          0.4,
+          0.64
+        ],
+        "risk_counts": {
+          "low": [
+            13,
+            6
+          ],
+          "medium": [
+            177,
+            22
+          ],
+          "high": [
+            262,
+            20
+          ]
+        }
+      },
+      "vs-public-sms-v2-phobert": {
+        "matrix": [
+          [
+            408,
+            44
+          ],
+          [
+            37,
+            11
+          ]
+        ],
+        "accuracy": 0.838,
+        "macro_f1": 0.5616456148326135,
+        "positive_precision": 0.2,
+        "positive_recall": 0.22916666666666666,
+        "positive_f1": 0.21359223300970873,
+        "policy": "phobert-v2",
+        "thresholds": [
+          0.01,
+          0.83
+        ],
+        "risk_counts": {
+          "low": [
+            222,
+            23
+          ],
+          "medium": [
+            205,
+            17
+          ],
+          "high": [
+            25,
+            8
+          ]
+        }
+      }
+    }
+  }
+}

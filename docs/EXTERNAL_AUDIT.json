@@ -1,0 +1,82 @@
+{
+  "version": "vs-public-sms-v2-baseline",
+  "intercept": 0.8794988913370271,
+  "test": {
+    "matrix": [
+      [
+        309,
+        13
+      ],
+      [
+        10,
+        122
+      ]
+    ],
+    "negative": {
+      "count": 322,
+      "median_length": 217.5,
+      "with_url_mask": 163,
+      "median_known_ngram_fraction": 0.9683191188398095,
+      "predicted_positive": 13
+    },
+    "positive": {
+      "count": 132,
+      "median_length": 137.5,
+      "with_url_mask": 92,
+      "median_known_ngram_fraction": 0.8817593225487962,
+      "predicted_positive": 122
+    }
+  },
+  "thormia": {
+    "matrix": [
+      [
+        49,
+        152
+      ],
+      [
+        39,
+        127
+      ]
+    ],
+    "negative": {
+      "count": 201,
+      "median_length": 43,
+      "with_url_mask": 2,
+      "median_known_ngram_fraction": 0.7395833333333334,
+      "predicted_positive": 152
+    },
+    "positive": {
+      "count": 166,
+      "median_length": 190.5,
+      "with_url_mask": 49,
+      "median_known_ngram_fraction": 0.8377976190476191,
+      "predicted_positive": 127
+    }
+  },
+  "spam": {
+    "matrix": [
+      [
+        41,
+        411
+      ],
+      [
+        14,
+        34
+      ]
+    ],
+    "negative": {
+      "count": 452,
+      "median_length": 40.0,
+      "with_url_mask": 6,
+      "median_known_ngram_fraction": 0.7412037037037037,
+      "predicted_positive": 411
+    },
+    "positive": {
+      "count": 48,
+      "median_length": 67.5,
+      "with_url_mask": 1,
+      "median_known_ngram_fraction": 0.8149907047490282,
+      "predicted_positive": 34
+    }
+  }
+}
