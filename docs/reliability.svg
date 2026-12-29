@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 465">
+<rect width="860" height="465" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#17344a" font-size="14">
+<text x="30" y="31" font-weight="bold" font-size="20">Độ tin cậy của điểm dự đoán · 454 SMS test · v2, seed 42</text>
+<text x="30" y="57">Trục dọc là tỷ lệ dương thực tế. Vòng tròn lớn hơn tương ứng với nhiều tin hơn.</text>
+<text x="65" y="90" font-weight="bold">TF-IDF   ·   ECE 0.0540   ·   Brier 0.0456</text>
+<path d="M65 105V405 M65 405h300" stroke="#dae3ea"/>
+<text x="65" y="425" text-anchor="middle">0%</text>
+<text x="57" y="410" text-anchor="end">0%</text>
+<path d="M140 105V405 M65 330h300" stroke="#dae3ea"/>
+<text x="140" y="425" text-anchor="middle">25%</text>
+<text x="57" y="335" text-anchor="end">25%</text>
+<path d="M215 105V405 M65 255h300" stroke="#dae3ea"/>
+<text x="215" y="425" text-anchor="middle">50%</text>
+<text x="57" y="260" text-anchor="end">50%</text>
+<path d="M290 105V405 M65 180h300" stroke="#dae3ea"/>
+<text x="290" y="425" text-anchor="middle">75%</text>
+<text x="57" y="185" text-anchor="end">75%</text>
+<path d="M365 105V405 M65 105h300" stroke="#dae3ea"/>
+<text x="365" y="425" text-anchor="middle">100%</text>
+<text x="57" y="110" text-anchor="end">100%</text>
+<path d="M65 405l300 -300" stroke="#536778" stroke-dasharray="6 4"/>
+<text x="215" y="451" text-anchor="middle">Điểm trung bình trong khoảng</text>
+<circle cx="71.70" cy="401.53" r="11.0" fill="#006d75" opacity=".85"><title>259 tin</title></circle>
+<circle cx="108.73" cy="393.46" r="5.5" fill="#006d75" opacity=".85"><title>26 tin</title></circle>
+<circle cx="135.28" cy="341.84" r="5.2" fill="#006d75" opacity=".85"><title>19 tin</title></circle>
+<circle cx="170.98" cy="405.00" r="4.4" fill="#006d75" opacity=".85"><title>8 tin</title></circle>
+<circle cx="198.30" cy="319.29" r="4.3" fill="#006d75" opacity=".85"><title>7 tin</title></circle>
+<circle cx="232.42" cy="238.33" r="5.1" fill="#006d75" opacity=".85"><title>18 tin</title></circle>
+<circle cx="259.26" cy="157.94" r="5.1" fill="#006d75" opacity=".85"><title>17 tin</title></circle>
+<circle cx="294.18" cy="142.50" r="5.0" fill="#006d75" opacity=".85"><title>16 tin</title></circle>
+<circle cx="320.76" cy="105.00" r="6.6" fill="#006d75" opacity=".85"><title>51 tin</title></circle>
+<circle cx="345.01" cy="105.00" r="5.9" fill="#006d75" opacity=".85"><title>33 tin</title></circle>
+<text x="485" y="90" font-weight="bold">PhoBERT   ·   ECE 0.0243   ·   Brier 0.0285</text>
+<path d="M485 105V405 M485 405h300" stroke="#dae3ea"/>
+<text x="485" y="425" text-anchor="middle">0%</text>
+<text x="477" y="410" text-anchor="end">0%</text>
+<path d="M560 105V405 M485 330h300" stroke="#dae3ea"/>
+<text x="560" y="425" text-anchor="middle">25%</text>
+<text x="477" y="335" text-anchor="end">25%</text>
+<path d="M635 105V405 M485 255h300" stroke="#dae3ea"/>
+<text x="635" y="425" text-anchor="middle">50%</text>
+<text x="477" y="260" text-anchor="end">50%</text>
+<path d="M710 105V405 M485 180h300" stroke="#dae3ea"/>
+<text x="710" y="425" text-anchor="middle">75%</text>
+<text x="477" y="185" text-anchor="end">75%</text>
+<path d="M785 105V405 M485 105h300" stroke="#dae3ea"/>
+<text x="785" y="425" text-anchor="middle">100%</text>
+<text x="477" y="110" text-anchor="end">100%</text>
+<path d="M485 405l300 -300" stroke="#536778" stroke-dasharray="6 4"/>
+<text x="635" y="451" text-anchor="middle">Điểm trung bình trong khoảng</text>
+<circle cx="485.78" cy="400.28" r="11.9" fill="#a53d12" opacity=".85"><title>318 tin</title></circle>
+<circle cx="684.82" cy="255.00" r="3.7" fill="#a53d12" opacity=".85"><title>2 tin</title></circle>
+<circle cx="710.38" cy="205.00" r="3.9" fill="#a53d12" opacity=".85"><title>3 tin</title></circle>
+<circle cx="783.35" cy="121.03" r="8.7" fill="#a53d12" opacity=".85"><title>131 tin</title></circle>
+</g></svg>

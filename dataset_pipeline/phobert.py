@@ -111,6 +111,7 @@ def run(
     checkpoint_dir: Path | None = None,
     baseline_model: Path | None = None,
     epochs: int = 3,
+    training_seed: int | None = None,
     batch_size: int = 8,
     token: str | None = None,
 ) -> dict:
@@ -131,7 +132,7 @@ def run(
         get_linear_schedule_with_warmup,
     )
 
-    seed = manifest["seed"]
+    seed = manifest["seed"] if training_seed is None else training_seed
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -333,13 +334,14 @@ def main() -> int:
     parser.add_argument("--checkpoint-dir", type=Path)
     parser.add_argument("--baseline-model", type=Path)
     parser.add_argument("--epochs", type=int, default=3)
+    parser.add_argument("--training-seed", type=int, help="Chỉ đổi seed huấn luyện, giữ bản chia.")
     parser.add_argument("--batch-size", type=int, default=8)
     args = parser.parse_args()
     try:
         report = run(
             args.release, args.baseline_report, args.destination, args.segmenter_cache,
             checkpoint_dir=args.checkpoint_dir, baseline_model=args.baseline_model,
-            epochs=args.epochs, batch_size=args.batch_size,
+            epochs=args.epochs, batch_size=args.batch_size, training_seed=args.training_seed,
         )
     except (ImportError, OSError, ValueError, KeyError, csv.Error, subprocess.CalledProcessError) as error:
         print(f"Lỗi: {error}", file=sys.stderr)

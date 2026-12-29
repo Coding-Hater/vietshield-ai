@@ -27,10 +27,11 @@ def load_release(release: Path) -> tuple[dict, dict]:
     }
 
 
-def train_baseline(release: Path, destination: Path) -> dict:
+def train_baseline(release: Path, destination: Path, *, training_seed: int | None = None) -> dict:
     if destination.exists():
         raise ValueError("Đầu ra baseline đã tồn tại. Chọn thư mục mới.")
     manifest, splits = load_release(release)
+    seed = manifest["seed"] if training_seed is None else training_seed
     train_text, train_labels = splits["train"]
     val_text, val_labels = splits["validation"]
     test_text, test_labels = splits["test"]
@@ -42,7 +43,7 @@ def train_baseline(release: Path, destination: Path) -> dict:
     for c in (0.1, 1.0, 10.0):
         model = Pipeline([
             ("tfidf", TfidfVectorizer(analyzer="char", ngram_range=(3, 5), sublinear_tf=True)),
-            ("classifier", LogisticRegression(C=c, max_iter=1000, random_state=manifest["seed"])),
+            ("classifier", LogisticRegression(C=c, max_iter=1000, random_state=seed)),
         ])
         model.fit(train_text, train_labels)
         score = f1_score(
@@ -60,7 +61,7 @@ def train_baseline(release: Path, destination: Path) -> dict:
         "label_semantics": manifest.get("label_semantics"),
         "split_method": manifest["split_method"],
         "split_label_counts": manifest["split_label_counts"],
-        "seed": manifest["seed"],
+        "seed": seed,
         "python": platform.python_version(),
         "scikit_learn": sklearn.__version__,
         "joblib": joblib.__version__,
@@ -93,9 +94,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(prog="python -m dataset_pipeline.baseline")
     parser.add_argument("release", type=Path)
     parser.add_argument("destination", type=Path)
+    parser.add_argument("--training-seed", type=int)
     args = parser.parse_args()
     try:
-        report = train_baseline(args.release, args.destination)
+        report = train_baseline(args.release, args.destination, training_seed=args.training_seed)
     except (OSError, ValueError, KeyError, csv.Error) as error:
         print(f"Lỗi: {error}", file=sys.stderr)
         return 1
