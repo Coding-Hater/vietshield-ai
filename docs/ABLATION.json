@@ -1,0 +1,36 @@
+{
+  "dataset_sha256": "bf14d0511fcfe5f32b876205b3cc08f29dd8d7abd34cb4a4c592f1356028d198",
+  "split": "validation",
+  "train": 1357,
+  "validation": 452,
+  "changed_pairs": 240,
+  "seed": 42,
+  "C": 10,
+  "word": {
+    "ngram": [
+      1,
+      2
+    ],
+    "clean_macro_f1": 0.9233434282253179,
+    "paired_clean_macro_f1": 0.942595352431418,
+    "paired_plain_macro_f1": 0.7007808569741245
+  },
+  "char": {
+    "ngram": [
+      3,
+      5
+    ],
+    "clean_macro_f1": 0.9434404104324199,
+    "paired_clean_macro_f1": 0.9380485286525555,
+    "paired_plain_macro_f1": 0.8225100437728607
+  },
+  "char_augmented": {
+    "ngram": [
+      3,
+      5
+    ],
+    "clean_macro_f1": 0.9383330466298501,
+    "paired_clean_macro_f1": 0.9380485286525555,
+    "paired_plain_macro_f1": 0.9331836151376232
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "dataset_sha256": "bf14d0511fcfe5f32b876205b3cc08f29dd8d7abd34cb4a4c592f1356028d198",
+  "split": "test",
+  "columns": [
+    "legitimate",
+    "scam"
+  ],
+  "vs-public-sms-v2-baseline": {
+    "policy": "baseline-v2",
+    "thresholds": [
+      0.4,
+      0.64
+    ],
+    "counts": {
+      "low": [
+        304,
+        8
+      ],
+      "medium": [
+        14,
+        18
+      ],
+      "high": [
+        4,
+        106
+      ]
+    }
+  },
+  "vs-public-sms-v2-phobert": {
+    "policy": "phobert-v2",
+    "thresholds": [
+      0.01,
+      0.83
+    ],
+    "counts": {
+      "low": [
+        302,
+        4
+      ],
+      "medium": [
+        13,
+        4
+      ],
+      "high": [
+        7,
+        124
+      ]
+    }
+  }
+}
