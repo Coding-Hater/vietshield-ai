@@ -65,6 +65,10 @@ We froze both v2 models, removed groups linked to any of the original 2,991 mess
 
 **Generalization is limited.** At the fixed binary cutoff, PhoBERT missed 74 of 166 source-labelled scams on thormia. The baseline flagged 411 of 452 legitimate messages in the spam sample. The sources use different definitions. Their collection methods and labels have yet to be independently verified. These results do not establish effectiveness in the field.
 
+### Can training on more sources help?
+
+The [v3 adaptation study](docs/ADAPTATION.md) set aside the 500 groups above, added 2,134 other ham/spam groups to training and used two validation sets to select checkpoints. On **712 fresh groups from the same ham/spam source**, Macro-F1 rose from **14.83% to 85.49%** for TF-IDF and from **60.02% to 87.46%** for PhoBERT. Both v3 models missed 22 of 71 spam messages. The TF-IDF comparison includes one message the v2 API would reject. V3 remains offline. Transfer to an unseen fraud source is still unverified.
+
 **URL safety limitation.** On 18,993 eligible PhishVN records the rules flagged only 349 of 2,583 phishing URLs (13.51%). An unflagged link can still be dangerous. OCR has yet to be evaluated on consented SMS screenshots with human transcripts. [Offline checks](docs/EXTERNAL.md#url)
 
 ## Run the tests

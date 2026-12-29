@@ -55,6 +55,10 @@ Giữ nguyên hai mô hình v2, loại nhóm trùng hoặc gần trùng với ng
 
 **Khả năng chuyển nguồn còn hạn chế.** PhoBERT bỏ sót 74/166 tin được nguồn thormia gán nhãn lừa đảo ở mốc 0,5. Hai nguồn ngoài chưa được thẩm định độc lập về nguồn gốc và nhãn. Không dùng kết quả nội bộ để dự báo độ chính xác thực địa.
 
+### Học thêm từ nguồn ham/spam
+
+[Thử nghiệm v3](docs/ADAPTATION.md) giữ riêng 500 nhóm trên, học thêm từ 2.134 nhóm khác và chọn mô hình bằng hai tập validation. Trên **712 nhóm xác nhận mới** cùng nguồn ham/spam, Macro-F1 của TF-IDF tăng từ **14,83% lên 85,49%**, PhoBERT từ **60,02% lên 87,46%**. Cả hai bản v3 bỏ sót 22/71 tin spam. Phép đo TF-IDF gồm một tin API v2 sẽ từ chối. V3 chỉ chạy ngoại tuyến. Khả năng phát hiện lừa đảo trên nguồn chưa gặp vẫn cần kiểm chứng.
+
 **Giới hạn URL.** Luật thụ động chỉ cảnh báo 349/2.583 URL phishing (13,51%) trên [PhishVN](docs/EXTERNAL.md#url). Chưa thấy dấu hiệu vẫn có thể gặp trang giả mạo. OCR chưa được đánh giá trên ảnh SMS thực tế có bản chép tay.
 
 [Phân tích lỗi, hiệu chỉnh và độ bền](docs/STUDY.md) · [Model Card](docs/MODEL_CARD.md) · [Data Card](docs/DATA_CARD.md) · [Kiểm chứng](docs/VERIFICATION.md)

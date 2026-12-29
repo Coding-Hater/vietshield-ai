@@ -1,0 +1,140 @@
+{
+  "bootstrap_repeats": 10000,
+  "cutoff": 0.5,
+  "linear": {
+    "choice": "balanced",
+    "common_support": {
+      "delta_ci95": [
+        0.650920902710437,
+        0.758090285540563
+      ],
+      "macro_f1_delta": 0.7063045623393567,
+      "positives": 71,
+      "rows": 711,
+      "selected": {
+        "accuracy": 0.9507735583684951,
+        "macro_f1": 0.854844636805357,
+        "matrix": [
+          [
+            627,
+            13
+          ],
+          [
+            22,
+            49
+          ]
+        ],
+        "positive_f1": 0.7368421052631579,
+        "positive_precision": 0.7903225806451613,
+        "positive_recall": 0.6901408450704225
+      },
+      "v2": {
+        "accuracy": 0.1490857946554149,
+        "macro_f1": 0.14854007446600037,
+        "matrix": [
+          [
+            62,
+            578
+          ],
+          [
+            27,
+            44
+          ]
+        ],
+        "positive_f1": 0.12698412698412698,
+        "positive_precision": 0.0707395498392283,
+        "positive_recall": 0.6197183098591549
+      }
+    },
+    "delta_ci95": [
+      0.6502691978793973,
+      0.7586199259873035
+    ],
+    "macro_f1_delta": 0.7065335859896853,
+    "selected": {
+      "accuracy": 0.9508426966292135,
+      "macro_f1": 0.8548656692078764,
+      "matrix": [
+        [
+          628,
+          13
+        ],
+        [
+          22,
+          49
+        ]
+      ],
+      "positive_f1": 0.7368421052631579,
+      "positive_precision": 0.7903225806451613,
+      "positive_recall": 0.6901408450704225
+    },
+    "v2": {
+      "accuracy": 0.14887640449438203,
+      "macro_f1": 0.14833208321819114,
+      "matrix": [
+        [
+          62,
+          579
+        ],
+        [
+          27,
+          44
+        ]
+      ],
+      "positive_f1": 0.12680115273775217,
+      "positive_precision": 0.07062600321027288,
+      "positive_recall": 0.6197183098591549
+    },
+    "zero_vectors": {
+      "selected": 0,
+      "v2": 1
+    }
+  },
+  "manifest_sha256": "1ab0ee97c8a41c15a2d99002d3f952b837745efc277296866422964ac487f2b0",
+  "phobert": {
+    "choice": "epoch_2",
+    "delta_ci95": [
+      0.21708543566999192,
+      0.33236777573224213
+    ],
+    "macro_f1_delta": 0.27442253339283096,
+    "selected": {
+      "accuracy": 0.9592696629213483,
+      "macro_f1": 0.8746471263181539,
+      "matrix": [
+        [
+          634,
+          7
+        ],
+        [
+          22,
+          49
+        ]
+      ],
+      "positive_f1": 0.7716535433070866,
+      "positive_precision": 0.875,
+      "positive_recall": 0.6901408450704225
+    },
+    "v2": {
+      "accuracy": 0.8609550561797753,
+      "macro_f1": 0.6002245929253229,
+      "matrix": [
+        [
+          594,
+          47
+        ],
+        [
+          52,
+          19
+        ]
+      ],
+      "positive_f1": 0.2773722627737226,
+      "positive_precision": 0.2878787878787879,
+      "positive_recall": 0.2676056338028169
+    }
+  },
+  "positives": 71,
+  "rows": 712,
+  "seed": 42,
+  "selection_sha256": "b47abe04454cf2ad6c540c5254e18a21fa3fe0228aa224598b82159e92ac6a69"
+}

@@ -66,3 +66,49 @@ def test_validation_decisions_and_ngram_diagnostics(tmp_path):
             assert 0 <= sample["median_known_ngram_fraction"] <= 1
             assert sample["count"] == sum(values)
             assert sample["predicted_positive"] == values[1]
+
+
+def test_confirmation_links_to_locked_selection_and_same_holdout():
+    split, choice, final = report("SPLIT"), report("SELECTION"), report("CONFIRMATION")
+    part = split["partitions"]["confirmation"]
+    assert final["selection_sha256"] == digest(encode(choice))
+    assert final["manifest_sha256"] == digest(encode(split))
+    assert final["seed"] == SEED
+    assert final["bootstrap_repeats"] == 10_000
+    assert final["cutoff"] == choice["cutoff"] == .5
+    assert final["rows"] == part["groups"]
+    assert final["positives"] == part["labels"]["scam"]
+    for family in ("linear", "phobert"):
+        result = final[family]
+        assert result["choice"] == choice[family]["selected"]
+        for version in ("v2", "selected"):
+            assert_metrics(result[version], part)
+        delta = result["selected"]["macro_f1"] - result["v2"]["macro_f1"]
+        assert result["macro_f1_delta"] == pytest.approx(delta)
+        low, high = result["delta_ci95"]
+        assert -1 <= low <= high <= 1
+    linear = final["linear"]
+    common = linear["common_support"]
+    missing = list(linear["zero_vectors"].values())
+    assert max(missing) <= final["rows"] - common["rows"] <= sum(missing)
+    assert 0 <= final["positives"] - common["positives"] <= final["rows"] - common["rows"]
+    for key in ("v2", "selected"):
+        assert_metrics(common[key], {
+            "rows": common["rows"],
+            "labels": {"scam": common["positives"], "legitimate": common["rows"] - common["positives"]},
+        })
+        for full_row, shared_row in zip(linear[key]["matrix"], common[key]["matrix"], strict=True):
+            assert all(a >= b for a, b in zip(full_row, shared_row, strict=True))
+    difference = common["selected"]["macro_f1"] - common["v2"]["macro_f1"]
+    assert common["macro_f1_delta"] == pytest.approx(difference)
+
+
+def test_both_readmes_show_the_locked_holdout_comparison():
+    final = report("CONFIRMATION")
+    for name, decimal in (("README.md", ","), ("README.en.md", ".")):
+        content = (adapt.ROOT / name).read_text("utf8")
+        assert "(docs/ADAPTATION.md)" in content
+        for family in ("linear", "phobert"):
+            for version in ("v2", "selected"):
+                f1 = final[family][version]["macro_f1"]
+                assert format(f1, ".2%").replace(".", decimal) in content

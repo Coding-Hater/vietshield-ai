@@ -6,6 +6,8 @@
 
 **Câu hỏi nghiên cứu.** Khi giữ nguyên mô hình phân loại rác hoặc lừa đảo, kết quả thay đổi ra sao trên các nguồn khác? Mục đích là kiểm tra mức độ chuyển giao. Không dùng các mẫu này để fit, chọn checkpoint, hiệu chỉnh điểm hoặc chỉnh ngưỡng.
 
+Ở [thí nghiệm v3 tiếp theo](ADAPTATION.md), toàn bộ thormia và 500 nhóm ham/spam đã đo ở đây vẫn được giữ riêng. V3 học từ các nhóm ham/spam khác cùng nguồn. So sánh v3 với v2 trên cùng tập xác nhận mới, tránh lấy hiệu giữa hai bảng có mẫu khác nhau.
+
 ### Nguồn và điều kiện sử dụng
 
 | Tập | Phạm vi sử dụng | Điều cần lưu ý |

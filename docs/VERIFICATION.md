@@ -100,3 +100,12 @@ Windows, Python 3.11.9, Node.js 24, PostgreSQL 18 tạm. Kiểm thử cục bộ
 | Tải API | [Hai mức đồng thời trên tập validation](VALIDATION_LATENCY.json), chạy trong tiến trình và tắt lưu lịch sử |
 
 Không huấn luyện lại, thay trọng số hay chỉnh ngưỡng trong đợt này. Các lệnh đo chỉ in số liệu tổng hợp. Đối chiếu dữ liệu ngoài và mô hình cần tệp được cấp phép tại máy. CI kiểm tra số liệu công bố và logic bằng các ca kỹ thuật, không tải dữ liệu ngoài.
+
+## Thích nghi SMS v3
+
+Chạy cục bộ trên Windows, Python 3.11.9, scikit-learn 1.9.1, RTX 4050 Laptop GPU, PyTorch 2.8.0+cu128 và Transformers 4.57.3. [Báo cáo và lệnh tái lập](ADAPTATION.md).
+
+- Chốt [giao thức](V3_PROTOCOL.md) trước khi huấn luyện. [Bản chia](V3_SPLIT.json) tách 2.134 / 712 / 712 nhóm bổ sung. Không chấm lại test v2.
+- Khóa [lựa chọn trên validation](V3_SELECTION.json) ở commit `c8ee856`. Tái dựng đúng mã băm hệ số TF-IDF, đối chiếu ma trận [phân tích độ phủ](V3_AUDIT.json) và xác minh mã băm các tệp PhoBERT.
+- Lần xác nhận đầu dừng trước khi tính điểm do vector 0. Commit `72bd1f8` bổ sung cách báo cáo độ phủ. [Kết quả](V3_CONFIRMATION.json) dùng cùng lựa chọn, gồm 712 nhóm và phép đo bổ sung TF-IDF trên 711 nhóm cùng có đặc trưng.
+- Chạy `python -m pytest -q dataset_pipeline/tests` tại gốc repo, **70 kiểm thử đạt**. Các kiểm thử kiểm tra tính nhất quán của số liệu và chuỗi mã băm bản chia → lựa chọn → kết quả. CI không huấn luyện lại hay tải trọng số.

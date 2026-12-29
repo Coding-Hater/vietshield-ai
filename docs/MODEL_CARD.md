@@ -2,6 +2,8 @@
 
 Xem thêm [đánh giá ngoài nguồn](EXTERNAL.md#sms). So sánh trong từng nguồn vì nhãn spam và nhãn scam có phạm vi khác nhau.
 
+[Thử nghiệm thích nghi v3](ADAPTATION.md) giữ hai bản v2 làm đối chứng. V3 chỉ chạy ngoại tuyến ở mốc phân loại 0,5. Các ngưỡng cảnh báo dưới đây chỉ áp dụng cho v2.
+
 **Mục đích.** Hỗ trợ người nhận quyết định có nên xác minh tin nhắn. Không dùng để tự động chặn giao dịch, kết luận hành vi phạm tội hoặc xác thực danh tính.
 
 | Thành phần | Baseline | PhoBERT-base |
