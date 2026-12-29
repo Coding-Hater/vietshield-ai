@@ -2,7 +2,17 @@ import { useEffect, useState } from 'react'
 import Workspace from './Workspace'
 
 type DatabaseStatus = 'connected' | 'not_configured' | 'unavailable' | 'unknown'
-type SystemStatus = { api: boolean; database: DatabaseStatus }
+type SystemStatus = { api: boolean; database: DatabaseStatus; sms: string | null }
+
+async function fetchSms(signal: AbortSignal): Promise<string | null> {
+  const response = await fetch('/api/v1/ready/sms', { signal, cache: 'no-store' })
+  const data = await response.json()
+  if (response.status === 503 && data.status === 'not_ready') return null
+  const version = /^vs-public-sms-(v[12])-(baseline|phobert)$/.exec(data.model_version)
+  if (!response.ok || data.status !== 'ready' || !version) throw new Error()
+  const name = version[2] === 'baseline' ? 'TF-IDF' : 'PhoBERT'
+  return name + ' ' + version[1] + (data.source === 'refit' ? ' · huấn luyện tại chỗ' : '')
+}
 
 const databaseLabels: Record<DatabaseStatus, string> = {
   connected: 'Đã kết nối',
@@ -35,6 +45,11 @@ export default function App() {
   const [status, setStatus] = useState<SystemStatus | null>(null)
   const [attempt, setAttempt] = useState(0)
 
+  function refresh() {
+    setStatus(null)
+    setAttempt(previous => previous + 1)
+  }
+
   useEffect(() => {
     const controller = new AbortController()
     const timeout = window.setTimeout(() => controller.abort(), 8000)
@@ -42,14 +57,16 @@ export default function App() {
 
     async function checkStatus() {
       try {
-        const [api, database] = await Promise.allSettled([
+        const [api, database, sms] = await Promise.allSettled([
           fetchHealth(controller.signal),
           fetchReadiness(controller.signal),
+          fetchSms(controller.signal),
         ])
         if (active) {
           setStatus({
             api: api.status === 'fulfilled' && api.value,
             database: database.status === 'fulfilled' ? database.value : 'unknown',
+            sms: sms.status === 'fulfilled' ? sms.value : '',
           })
         }
       } finally {
@@ -68,14 +85,21 @@ export default function App() {
   return (
     <div className="mx-auto max-w-5xl px-6 sm:px-10">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line py-6">
-        <span className="font-display text-xl font-bold tracking-tight">VietShield AI</span>
+        <span className="flex items-center gap-2 font-display text-xl font-bold tracking-tight">
+          <img src="/shield.svg" width="32" height="32" alt="" /> VietShield AI
+        </span>
+        <span role="status" className={`order-last flex w-full items-center gap-2 text-sm font-medium sm:order-none sm:ml-auto sm:w-auto ${status?.sms ? 'text-accent' : 'text-muted'}`}>
+          <span aria-hidden="true" className="size-2 rounded-full bg-current" />
+          SMS · {status ? status.sms ?? 'Chưa nạp mô hình' : 'Đang kiểm tra…'}
+          {status?.sms === '' && 'Chưa rõ trạng thái'}
+        </span>
         <a href="/docs" className="text-sm font-semibold text-accent underline-offset-4 hover:underline">
           Tài liệu API ↗
         </a>
       </header>
 
-      <main className="space-y-10 py-10 sm:py-14">
-        <Workspace />
+      <main className="space-y-10 py-7">
+        <Workspace onModelChange={refresh} />
         <details className="max-w-md border-t border-line pt-4" open>
           <summary className="mb-4 cursor-pointer font-semibold">Trạng thái hệ thống</summary>
           <dl className="space-y-3" aria-live="polite" aria-busy={status === null}>
@@ -96,10 +120,7 @@ export default function App() {
             type="button"
             className="mt-5 bg-accent px-4 py-2 text-sm font-bold text-canvas enabled:hover:brightness-90 disabled:opacity-60"
             disabled={!status}
-            onClick={() => {
-              setStatus(null)
-              setAttempt((previous) => previous + 1)
-            }}
+            onClick={refresh}
           >
             Kiểm tra lại
           </button>

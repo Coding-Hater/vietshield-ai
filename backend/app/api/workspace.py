@@ -60,6 +60,21 @@ def configured(model):
     return model.configured() if isinstance(model, PhoBERT) else model is not None
 
 
+@router.get("/ready/sms")
+def sms_readiness(request: Request, response: Response):
+    state = request.app.state
+    version = selected(request)
+    model = resolve_model(state, version)
+    ready = model.ready() if isinstance(model, PhoBERT) else model is not None
+    if not ready:
+        response.status_code = 503
+    return {
+        "status": "ready" if ready else "not_ready",
+        "model_version": version if version in RELEASES else None,
+        "source": ("refit" if getattr(state, "refit", False) else "artifact") if ready else None,
+    }
+
+
 @router.get("/models")
 def models(request: Request):
     state = request.app.state
@@ -69,7 +84,7 @@ def models(request: Request):
             reports = {row.version: row.report for row in db.execute(text(
                 "SELECT version, report FROM model_versions ORDER BY version"
             ))}
-    return {"selected": selected(request), "items": [
+    return {"selected": selected(request), "refit": state.refit, "items": [
         {"version": version, **report, "configured": configured(resolve_model(state, version))}
         for version, report in reports.items() if report == RELEASES.get(version)
     ]}

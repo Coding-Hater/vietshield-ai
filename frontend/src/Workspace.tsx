@@ -140,8 +140,10 @@ function Dashboard() {
   </>
 }
 
-function Models() {
-  const { data, status, refresh } = useData<{ items: Report[]; selected: string }>('models')
+type ModelEvents = { onModelChange?: () => void }
+
+function Models({ onModelChange }: ModelEvents) {
+  const { data, status, refresh } = useData<{ items: Report[]; selected: string; refit: boolean }>('models')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   async function choose(version: string) {
@@ -152,6 +154,7 @@ function Models() {
         method: 'POST', headers: { 'X-VietShield': '1' },
       })
       if (!response.ok) throw new Error()
+      onModelChange?.()
       refresh()
     } catch { setError('Không thể nạp mô hình. Hãy kiểm tra môi trường và trọng số.') }
     finally { setBusy(false) }
@@ -159,6 +162,7 @@ function Models() {
   return <>
     <p className="max-w-2xl text-muted">Chọn mô hình cho tin nhắn và chữ từ ảnh trong phiên trình duyệt này. Kết quả test dùng cùng bản chia theo nhóm với nhãn gộp rác hoặc lừa đảo.</p>
     {status}
+    {data?.refit && <p className="text-accent">Demo huấn luyện lại TF-IDF v2 trong bộ nhớ. Số đo và mã băm bên dưới thuộc bản nghiên cứu đã lưu.</p>}
     {busy && <p role="status">Đang xác minh và nạp mô hình…</p>}
     {error && <p role="alert">{error}</p>}
     <div className="grid gap-5 md:grid-cols-2">
@@ -185,7 +189,7 @@ function Models() {
   </>
 }
 
-export default function Workspace() {
+export default function Workspace({ onModelChange }: ModelEvents) {
   const [section, setSection] = useState<keyof typeof sections>('analyze')
   const [save, setSave] = useState(false)
   return <div className="space-y-6">
@@ -204,7 +208,7 @@ export default function Workspace() {
       <Analysis save={save} />
     </> : <>
       <h1 className="font-display text-4xl font-bold">{sections[section]}</h1>
-      {section === 'history' ? <History /> : section === 'dashboard' ? <Dashboard /> : <Models />}
+      {section === 'history' ? <History /> : section === 'dashboard' ? <Dashboard /> : <Models onModelChange={onModelChange} />}
     </>}
   </div>
 }

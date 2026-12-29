@@ -31,6 +31,11 @@ class PhoBERT:
         self.lock = Lock()
         self.process = None
         self.python = os.getenv("VIETSHIELD_PHOBERT_PYTHON")
+        self._initialized = False
+
+    def ready(self):
+        process = self.process
+        return self._initialized and process is not None and process.poll() is None
 
     def configured(self):
         return bool(self.python and Path(self.python).is_file() and all(
@@ -38,6 +43,7 @@ class PhoBERT:
         ))
 
     def stop(self):
+        self._initialized = False
         if self.process:
             self.process.kill()
             self.process.wait()
@@ -70,6 +76,7 @@ class PhoBERT:
                     )
                     if self.read() != b"ready":
                         raise RuntimeError
+                    self._initialized = True
                 if text is None:
                     return
                 self.process.stdin.write(json.dumps(text).encode("ascii") + b"\n")

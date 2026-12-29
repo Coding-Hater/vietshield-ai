@@ -49,6 +49,25 @@ def test_without_postgres(monkeypatch):
         assert client.post(f"{MODELS}/{MODEL_VERSION}/select").status_code == 403
 
 
+def test_sms_readiness_does_not_load_or_echo(monkeypatch, tmp_path):
+    monkeypatch.delenv("POSTGRES_PASSWORD", raising=False)
+    for key in ("VIETSHIELD_MODEL_PATH", "VIETSHIELD_MODEL_V2_PATH"):
+        monkeypatch.setenv(key, str(tmp_path / "missing"))
+    with TestClient(app) as client:
+        path = BASE + "/ready/sms"
+        assert client.get(BASE + "/health").status_code == 200
+        assert client.get(path).status_code == 503
+        client.cookies.set("vs_model", PHOBERT_V2)
+        result = client.get(path)
+        assert result.status_code == 503
+        assert result.headers["cache-control"] == "no-store"
+        assert app.state.models[PHOBERT_V2].process is None
+        client.cookies.set("vs_model", "unknown")
+        assert client.get(path).json() == {
+            "status": "not_ready", "model_version": None, "source": None
+        }
+
+
 def test_reject_modified_artifacts(tmp_path):
     (tmp_path / "config.json").write_text("{}")
     with pytest.raises(ValueError):
@@ -115,6 +134,9 @@ def test_switch_verified_models():
             result = client.post(f"{MODELS}/{version}/select", headers=SWITCH)
             assert result.status_code == 200, result.text
             assert client.get(MODELS).json()["selected"] == version
+            assert client.get(BASE + "/ready/sms").json() == {
+                "status": "ready", "model_version": version, "source": "artifact"
+            }
             prediction = client.post(BASE + "/messages/analyze", json={"text": "Phân tích tin nhắn"},
                                      headers={**SAVE, "X-Input-Kind": source})
             assert prediction.status_code == 200
