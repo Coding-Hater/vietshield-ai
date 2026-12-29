@@ -73,3 +73,11 @@ $env:OCR_TEST_FONT = 'C:\Windows\Fonts\arial.ttf'
 ```
 
 Đọc số ca bị bỏ qua khi máy thiếu mô hình hoặc biến môi trường. Kiểm tra OCR dùng ảnh chữ dựng trong test, chỉ xác nhận đường chạy. Chưa có tập ảnh thật để đo CER. Phân tích URL chỉ kiểm tra chuỗi và chưa có số đo trên bộ URL gán nhãn. Không dùng kết quả kiểm thử phần mềm để suy ra độ chính xác phát hiện lừa đảo ngoài thực tế.
+
+## Bản demo huấn luyện tại chỗ và đánh giá ngưỡng v2
+
+- Windows, Python 3.11.9 và Node.js 24. Pytest dữ liệu 46 đạt, backend 69 đạt gồm PostgreSQL 18 tạm, OCR và chuyển mô hình. Alembic upgrade head và check đạt. Vitest 16 đạt. TypeScript và Vite build thành công. `backend/check_demo.py` đạt 9/9.
+- Bản sao nguồn ban đầu không chứa môi trường, dữ liệu hay trọng số. Đã tải CSV đúng SHA-256, dựng v2 và fit lại. Lần chạy đầu trùng cổng 8080. Sau khi sửa cổng mặc định và chạy lại trên bản sao này, giao diện trả HTTP 200, SMS báo nguồn `refit`, [200 lượt đo](LATENCY.json) hoàn tất. URL thử nghiệm IP dùng riêng cho tài liệu trả mức cao.
+- Đã chạy [thử nghiệm validation và kiểm tra chính sách cảnh báo](DECISIONS.md). Chưa chạy đánh giá trên nguồn SMS độc lập vì chưa có dữ liệu đủ điều kiện.
+- Docker Compose config đạt khi bật và tắt OCR. Build cục bộ thất bại ở bước Docker ghi vào `containerd/metadata` với lỗi `read-only file system`. Chưa chạy kiểm tra container qua nginx ở bản này. GitHub Actions chưa chạy cho các commit cục bộ.
+- [Ghi hình Chrome 2 phút 07 giây](demo/vietshield.webm) với API thật, máy chủ cục bộ và PostgreSQL tạm. Có một lần nạp PhoBERT trả 503 khi thử song song với bộ kiểm thử, chưa xác định nguyên nhân. Phiên ghi thành công đã nạp trước PhoBERT và OCR. PaddleOCR đọc “nhắn” thành “nhăn” trên ảnh tiêu đề, đã sửa tay trước khi gửi. Kiểm tra chuyển mô hình, bốn lượt lưu, xóa một lượt và tổng còn ba. Playwright không ghi nhận yêu cầu ngoài máy từ trang trong phiên ghi. Đây là kiểm thử giao diện với nội dung minh họa.

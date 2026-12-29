@@ -15,3 +15,11 @@
 3. **Dùng gì để kiểm tra số liệu công bố?** Đối chiếu SHA-256, các tệp RECHECK, sáu báo cáo huấn luyện và STUDY.json. Khi thiếu trọng số, chỉ có thể kiểm tra tính nhất quán của tệp công khai.
 4. **Có thể kết luận hệ thống phát hiện riêng lừa đảo không?** Không. Nhãn gộp cả quảng cáo. Đánh giá riêng cần bộ nhãn chi tiết đã thẩm định.
 5. **Có nên đưa trọng số vào Git cho nhà tuyển dụng chạy ngay?** Dự án giữ trọng số ngoài Git. Có thể xem quy trình huấn luyện, danh mục và kết quả đã đo. Khi có quyền sử dụng trọng số, xác minh mã băm trước khi nạp.
+
+## Phỏng vấn kỹ thuật về bản demo
+
+1. **Không có trọng số trên Git thì demo lấy mô hình ở đâu?** Lệnh `python demo.py --download` kiểm mã băm của CSV, dựng lại bản chia v2 và fit TF-IDF với Logistic Regression trên train. Cấu hình giống bản tham chiếu, nhưng cần phân biệt mô hình trong RAM với tệp joblib đã đối chiếu SHA-256.
+2. **Vì sao PhoBERT có F1 phân loại cao hơn mà cảnh báo từ mức trung bình lại kém chính xác hơn?** Hai phép đo dùng mốc khác nhau. Khi tính cả vùng trung bình, PhoBERT báo nhầm 20 lần và bỏ sót 4, baseline báo nhầm 18 và bỏ sót 8. Cần cân nhắc chi phí của hai kiểu lỗi.
+3. **Vì sao nhân đôi dữ liệu rồi đặt trọng số 0,5?** Giữ tổng trọng số huấn luyện cho mỗi SMS để giảm ảnh hưởng lên mức phạt tương đối của Logistic Regression. Từ điển và IDF vẫn thay đổi.
+4. **Vì sao API chạy mà mô hình chưa sẵn sàng?** Tiến trình FastAPI có thể phản hồi dù thiếu trọng số. Kiểm tra riêng mô hình của phiên bằng `/api/v1/ready/sms`. Kiểm tra này không thay thế việc thử một yêu cầu suy luận.
+5. **Tại sao tám luồng cho thông lượng cao hơn nhưng p95 cũng tăng?** Các yêu cầu có thể chờ đến lượt xử lý và cạnh tranh CPU. Cần đo lại trên máy riêng với độ dài tin đa dạng trước khi đặt cam kết độ trễ.
