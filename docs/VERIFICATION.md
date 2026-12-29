@@ -17,7 +17,7 @@
 
 ### Đối chiếu trọng số
 
-[RECHECK.json](RECHECK.json) là stdout JSON của [recheck.py](../dataset_pipeline/recheck.py) cho v1. Hai lần chạy đã cho cùng nội dung JSON. Đã kiểm tra SHA-256 của CSV, các tệp mô hình và bộ tách từ. Ma trận trên 454 mẫu test khớp báo cáo huấn luyện. Nhãn dương gộp **rác hoặc lừa đảo**.
+[RECHECK.json](RECHECK.json) là stdout JSON của [recheck.py](../dataset_pipeline/recheck.py) cho v1. Hai lần đối chiếu ban đầu cho cùng kết quả. Lần chạy sau khi mở rộng script bổ sung số tin ở mức trung bình có nhãn kỹ thuật `legitimate` và giữ nguyên toàn bộ trường cũ. Đã kiểm tra SHA-256 của CSV, các tệp mô hình và bộ tách từ. Ma trận trên 454 mẫu test khớp báo cáo huấn luyện. Nhãn dương gộp **rác hoặc lừa đảo**.
 
 | Mô hình v1 | TN / FP / FN / TP | Accuracy | Macro-F1 |
 |---|---|---:|---:|
@@ -26,13 +26,31 @@
 
 Hàng của ma trận là nhãn thật, cột là dự đoán, thứ tự hợp lệ rồi rác hoặc lừa đảo. `paired_correctness` lần lượt đếm cả hai sai, chỉ PhoBERT đúng, chỉ baseline đúng, cả hai đúng. Khoảng bootstrap 95% cho chênh lệch Macro-F1 (PhoBERT trừ baseline) là **−0,58 đến +5,80 điểm phần trăm**. Lấy lại mẫu 10.000 lần theo nhóm, seed 42, giữ cặp dự đoán trên từng SMS. Khoảng chứa 0 nên chưa thể khẳng định ưu thế ổn định.
 
-### Tái lập
+## Kiểm chứng sau sửa ở giai đoạn 1
+
+Đã tái tạo dữ liệu v2 từ nguồn gốc, huấn luyện lại cả hai mô hình và chạy [đối chiếu v2](RECHECK_V2.json). Xem [thiết kế so sánh](SMS_V2.md) và [phân tích ngưỡng validation](MVP.md). Hai tệp JSON công bố khớp đầu ra của hai lần chạy với `--version v1` và `--version v2`. Mỗi cặp đếm trong `validation` ghi tổng số tin rồi số tin dương theo nhãn nguồn.
+
+| Hạng mục | Kết quả cục bộ |
+|---|---|
+| Kiểm thử dữ liệu và báo cáo | 39 đạt, có đối chiếu dữ liệu và trọng số v2 thật |
+| Pytest backend | 68 đạt, không bỏ qua ca nào. Hai cảnh báo từ thư viện về OpenTelemetry sắp ngừng hỗ trợ một module và thiếu ccache trong Paddle |
+| PostgreSQL 18 tạm và Alembic | Nâng lên 0003, hạ về base rồi nâng lại. Không có thay đổi lược đồ còn thiếu. Kiểm thử chuyển bốn mô hình và lưu đúng mã ngưỡng đạt |
+| Vitest và build | 16 đạt, TypeScript và Vite thành công |
+| `backend/check_demo.py` | 9/9 đạt gồm FastAPI, PostgreSQL, danh mục, URL, baseline v1 và v2, PhoBERT v1 và v2, PaddleOCR |
+| Chrome, bản build với API và PostgreSQL tạm | Đạt trên cửa sổ 390 px và 1.300 px. Đã kiểm tra SMS, chi tiết điểm, lưu lịch sử, bốn ca URL, danh mục bốn mô hình và chuyển từ baseline v2 về v1. Không ghi nhận yêu cầu của trang ra ngoài loopback |
+| Liên kết nội bộ | Không phát hiện đường dẫn hỏng trong README và 13 tài liệu Markdown của docs |
+| Docker Compose | `config --quiet` đạt với cả hai giá trị INSTALL_OCR. Build và chạy container **chưa chạy** vì thiếu pipe `dockerDesktopLinuxEngine` |
+| GitHub Actions | **Chưa chạy** do các commit chỉ ở máy cục bộ |
+
+## Tái lập
 
 Chạy từ gốc repo sau khi chuẩn bị môi trường theo [README](../README.md), [PhoBERT](PHOBERT_REPORT.md) và [OCR](URL_OCR.md). Dữ liệu và trọng số nằm ngoài Git. Cần đúng bản phát hành, cả hai báo cáo metrics và các tệp khớp [snapshot v1](../backend/app/releases_v1.json). Nếu thiếu tệp, dừng đối chiếu và giữ nguyên biên bản đã công bố.
 
 ```powershell
 $env:VIETSHIELD_PHOBERT_PYTHON = (Resolve-Path artifacts/.phobert-env/Scripts/python.exe).Path
-.\backend\.venv\Scripts\python -m dataset_pipeline.recheck
+.\backend\.venv\Scripts\python -m dataset_pipeline.recheck --version v1
+# Đối chiếu thêm v2 và kiểm tra đủ bốn mô hình cần cả hai bộ artifact.
+.\backend\.venv\Scripts\python -m dataset_pipeline.recheck --version v2
 python -m pytest -q dataset_pipeline/tests
 cd frontend
 npm test
