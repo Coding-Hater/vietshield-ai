@@ -1,0 +1,29 @@
+{
+  "environment": "FastAPI TestClient, in-process, history off",
+  "os": "Windows",
+  "python": "3.11.9",
+  "model": "vs-public-sms-v2-baseline",
+  "dataset_sha256": "bf14d0511fcfe5f32b876205b3cc08f29dd8d7abd34cb4a4c592f1356028d198",
+  "split": "validation",
+  "size": 452,
+  "runs": [
+    {
+      "clients": 1,
+      "status": {
+        "200": 452
+      },
+      "success_per_second": 60.94,
+      "p50_ms": 14.46,
+      "p95_ms": 28.28
+    },
+    {
+      "clients": 8,
+      "status": {
+        "200": 452
+      },
+      "success_per_second": 78.92,
+      "p50_ms": 94.03,
+      "p95_ms": 158.08
+    }
+  ]
+}

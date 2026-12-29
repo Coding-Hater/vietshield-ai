@@ -1,0 +1,15 @@
+{
+  "scope": "ui_titles_only",
+  "models": [
+    "PP-OCRv5_mobile_det",
+    "latin_PP-OCRv5_mobile_rec"
+  ],
+  "samples": 6,
+  "unreadable": 0,
+  "characters": 82,
+  "words": 20,
+  "character_edits": 12,
+  "word_edits": 12,
+  "cer": 0.14634146341463414,
+  "wer": 0.6
+}
