@@ -109,3 +109,9 @@ Chạy cục bộ trên Windows, Python 3.11.9, scikit-learn 1.9.1, RTX 4050 Lap
 - Khóa [lựa chọn trên validation](V3_SELECTION.json) ở commit `c8ee856`. Tái dựng đúng mã băm hệ số TF-IDF, đối chiếu ma trận [phân tích độ phủ](V3_AUDIT.json) và xác minh mã băm các tệp PhoBERT.
 - Lần xác nhận đầu dừng trước khi tính điểm do vector 0. Commit `72bd1f8` bổ sung cách báo cáo độ phủ. [Kết quả](V3_CONFIRMATION.json) dùng cùng lựa chọn, gồm 712 nhóm và phép đo bổ sung TF-IDF trên 711 nhóm cùng có đặc trưng.
 - Chạy `python -m pytest -q dataset_pipeline/tests` tại gốc repo, **70 kiểm thử đạt**. Các kiểm thử kiểm tra tính nhất quán của số liệu và chuỗi mã băm bản chia → lựa chọn → kết quả. CI không huấn luyện lại hay tải trọng số.
+
+## So sánh nhiều seed trên nguồn SMS khác
+
+Chạy thêm seed 17 và 73 trên cùng máy với v3. Giữ nguyên seed 42 và cách chọn ứng viên. [Khóa đánh giá](MULTISEED_LOCK.json) lưu ở `4da90b7` trước khi chấm [21 nhóm](REPORTED_SMS.md). Chỉ đối chiếu độ trùng với các tập cũ, không tối ưu trên test. [Bảng theo seed](MULTISEED.md) và [JSON kết quả](MULTISEED_RESULTS.json) bao gồm độ lệch chuẩn mẫu và khoảng bootstrap ghép cặp theo nhóm.
+
+Pytest dữ liệu cục bộ đạt **80/80**. Kiểm tra logic lọc trùng, mã băm, lựa chọn trên validation, số liệu từ ma trận, thống kê từng cặp và hai README. Các kiểm thử không thay thế việc thẩm định nhãn hoặc đo trên dữ liệu thực địa được thu thập có sự đồng ý.

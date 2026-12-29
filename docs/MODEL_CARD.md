@@ -4,6 +4,8 @@ Xem thêm [đánh giá ngoài nguồn](EXTERNAL.md#sms). So sánh trong từng n
 
 [Thử nghiệm thích nghi v3](ADAPTATION.md) giữ hai bản v2 làm đối chứng. V3 chỉ chạy ngoại tuyến ở mốc phân loại 0,5. Các ngưỡng cảnh báo dưới đây chỉ áp dụng cho v2.
 
+[So sánh ba seed trên 21 nhóm SMS từ nguồn khác](MULTISEED.md) đo cả biến thiên khi huấn luyện và độ nhạy với mẫu đánh giá. Tập nhỏ và khác phân bố ứng dụng, chưa đủ căn cứ chuyển mô hình phục vụ.
+
 **Mục đích.** Hỗ trợ người nhận quyết định có nên xác minh tin nhắn. Không dùng để tự động chặn giao dịch, kết luận hành vi phạm tội hoặc xác thực danh tính.
 
 | Thành phần | Baseline | PhoBERT-base |

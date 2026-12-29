@@ -4,6 +4,8 @@ Các [nguồn đánh giá bổ sung](EXTERNAL.md#sms) được xử lý riêng, 
 
 [Bản chia v3](ADAPTATION.md) giữ nguyên v2 và bổ sung 3.558 nhóm ham/spam chưa chấm. Trong đó 2.134 nhóm dùng để học, 712 để chọn ứng viên và 712 để xác nhận. Dữ liệu bổ sung có nhãn và điều kiện sử dụng riêng.
 
+[reported-sms-v1](REPORTED_SMS.md) là tập đánh giá riêng gồm 14 tin lừa đảo theo nguồn và 7 tin đối chứng sau lọc. Không dùng mẫu này để huấn luyện hoặc chọn tham số. Bản chép từ nguồn công khai có thể đã được biên tập. Không có thẩm định độc lập của hai người.
+
 **Nguồn.** [Vietnamese SMS Dataset, revision a90e2bd](https://huggingface.co/datasets/trannguyenthaituan/vietnamese_sms_dataset/tree/a90e2bd), tệp full_dataset.csv, 2.991 dòng. Tran Nguyen Thai Tuan, Le Hoang Khang, Nguyen Minh Tai, Nguyen Van Thang và Mai Hoang Dinh. Nguồn công bố giấy phép CC BY 4.0. Xem [đối chiếu SHA-256 và loại mẫu](BASELINE_REPORT.md).
 
 **Nhãn.** 0 là hợp lệ. 1 gộp rác hoặc lừa đảo, kể cả quảng cáo. Kế thừa nhãn nguồn, chưa có hai người thẩm định độc lập. Không đủ nhãn để đánh giá riêng lừa đảo.

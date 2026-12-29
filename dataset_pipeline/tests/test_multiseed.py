@@ -148,3 +148,34 @@ def test_published_validation_selections(tmp_path):
         old = summary[family]["old_dev"]
         assert old["v3"]["mean"] >= old["v2"]["mean"] - adapt.MAX_DROP
         assert 0 <= summary[family]["dev"]["v3"]["mean"] <= 1
+
+
+def test_paired_report_metrics_and_bilingual_summary(tmp_path):
+    lock, selections, split = load_published_locks(tmp_path)
+    result = ms.public_json(ms.DOCS / "MULTISEED_RESULTS.json")
+    assert digest(encode(lock)) == result["lock_sha256"]
+    assert ms.validation_summary(selections) == result["validation_macro_f1"]
+    assert result["groups"] == split["groups"]
+    assert result["positive"] == split["labels"]["scam"]
+    for kind in ms.FAMILIES:
+        comparisons = result[kind]
+        assert ms.summarize(comparisons["pairs"]) == comparisons["summary"]
+        low, high = comparisons["mean_macro_f1_delta_ci95"]
+        assert -1 <= low <= high <= 1
+        for pair in comparisons["pairs"].values():
+            for score in pair.values():
+                (tn, fp), (fn, tp) = score["matrix"]
+                assert tn + fp == split["labels"]["legitimate"]
+                assert fn + tp == result["positive"]
+                assert score["accuracy"] == pytest.approx((tn + tp) / result["groups"])
+                assert score["positive_recall"] == pytest.approx(tp / (tp + fn))
+                assert score["positive_precision"] == pytest.approx(tp / (tp + fp) if tp + fp else 0)
+                assert score["positive_f1"] == pytest.approx(2 * tp / (2 * tp + fp + fn))
+                assert score["macro_f1"] == pytest.approx(
+                    tn / (2 * tn + fp + fn) + tp / (2 * tp + fp + fn))
+        for name, decimal in (("README.md", ","), ("README.en.md", ".")):
+            content = (adapt.ROOT / name).read_text("utf8")
+            assert "(docs/MULTISEED.md)" in content
+            for version in ("v2", "v3"):
+                avg = comparisons["summary"]["macro_f1"][version]["mean"]
+                assert format(avg, ".2%").replace(".", decimal) in content

@@ -60,14 +60,25 @@ We froze both v2 models, removed groups linked to any of the original 2,991 mess
 
 | External source | Source-defined positive class | TF-IDF Macro-F1 | PhoBERT Macro-F1 |
 |---|---|---:|---:|
-| VI Fraud Bench · thormia | Scam (166/367) | 45.49% | 75.32% |
+| VI Fraud Bench · thormia (upstream describes AI-generated data) | Scam (166/367) | 45.49% | 75.32% |
 | Vietnamese SMS Spam Detection | Spam (48/500) | 14.98% | 56.16% |
 
 **Generalization is limited.** At the fixed binary cutoff, PhoBERT missed 74 of 166 source-labelled scams on thormia. The baseline flagged 411 of 452 legitimate messages in the spam sample. The sources use different definitions. Their collection methods and labels have yet to be independently verified. These results do not establish effectiveness in the field.
 
 ### Can training on more sources help?
 
-The [v3 adaptation study](docs/ADAPTATION.md) set aside the 500 groups above, added 2,134 other ham/spam groups to training and used two validation sets to select checkpoints. On **712 fresh groups from the same ham/spam source**, Macro-F1 rose from **14.83% to 85.49%** for TF-IDF and from **60.02% to 87.46%** for PhoBERT. Both v3 models missed 22 of 71 spam messages. The TF-IDF comparison includes one message the v2 API would reject. V3 remains offline. Transfer to an unseen fraud source is still unverified.
+The [v3 adaptation study](docs/ADAPTATION.md) set aside the 500 groups above, added 2,134 other ham/spam groups to training and used two validation sets to select checkpoints. On **712 fresh groups from the same ham/spam source**, Macro-F1 rose from **14.83% to 85.49%** for TF-IDF and from **60.02% to 87.46%** for PhoBERT. Both v3 models missed 22 of 71 spam messages. The TF-IDF comparison includes one message the v2 API would reject. V3 remains offline.
+
+### Transfer to publicly reported scam messages
+
+The [three-seed study](docs/MULTISEED.md) used 21 previously unseen groups from [public reports](docs/REPORTED_SMS.md), with 14 reported scams and 7 controls. The models and threshold were locked before scoring.
+
+| Mean Macro-F1 | v2 | v3 | Change in percentage points | 95% paired bootstrap interval |
+|---|---:|---:|---:|---:|
+| TF-IDF | 65.41% | 55.53% | −9.88 | −37.59 to +16.84 |
+| PhoBERT | 68.65% | 75.99% | +7.33 | −5.55 to +21.68 |
+
+PhoBERT v3 detected 11 of 14 scams at each seed. TF-IDF v3 missed one more scam and added one false alarm. Both intervals include zero. This small sample may contain editorial changes and lacks independent label review. The application still serves v2.
 
 **URL safety limitation.** On 18,993 eligible PhishVN records the rules flagged only 349 of 2,583 phishing URLs (13.51%). An unflagged link can still be dangerous. OCR has yet to be evaluated on consented SMS screenshots with human transcripts. [Offline checks](docs/EXTERNAL.md#url)
 

@@ -1,5 +1,7 @@
 # Thích nghi với nguồn SMS mới · v3
 
+Báo cáo này giữ nguyên kết quả seed 42 trên nguồn ham/spam. [Nghiên cứu tiếp theo](MULTISEED.md) kiểm tra ba seed trên một mẫu SMS lừa đảo và đối chứng từ tài liệu công khai.
+
 **Kết quả chính.** Sau khi học thêm 2.134 nhóm ham/spam, hai mô hình đều báo nhầm ít hơn trên những nhóm chưa gặp của cùng nguồn. PhoBERT phát hiện thêm 30 tin spam và báo nhầm ít hơn 40 tin. Cả hai mô hình v3 vẫn bỏ sót 22 trong 71 tin spam. Đây là thí nghiệm ngoại tuyến. Ứng dụng vẫn dùng v2.
 
 [Giao thức trước huấn luyện](https://github.com/Coding-Hater/vietshield-ai/blob/ccccafee642d54887ba96bbc331904704e7d6415/docs/V3_PROTOCOL.md) · [Lựa chọn trước khi chấm](https://github.com/Coding-Hater/vietshield-ai/commit/c8ee8560db248f7f8b44cc9521d7ca81b4c9378d) · [Bổ sung về độ phủ](V3_PROTOCOL.md) · [Kết quả gốc](V3_CONFIRMATION.json)

@@ -50,14 +50,25 @@ Giữ nguyên hai mô hình v2, loại nhóm trùng hoặc gần trùng với ng
 
 | Tập ngoài | Nhãn dương theo nguồn | Macro-F1 TF-IDF | Macro-F1 PhoBERT |
 |---|---|---:|---:|
-| VI Fraud Bench · thormia | Lừa đảo (166/367) | 45,49% | 75,32% |
+| VI Fraud Bench · thormia (nguồn gốc mô tả do AI tạo) | Lừa đảo (166/367) | 45,49% | 75,32% |
 | Vietnamese SMS Spam Detection | Spam (48/500) | 14,98% | 56,16% |
 
 **Khả năng chuyển nguồn còn hạn chế.** PhoBERT bỏ sót 74/166 tin được nguồn thormia gán nhãn lừa đảo ở mốc 0,5. Hai nguồn ngoài chưa được thẩm định độc lập về nguồn gốc và nhãn. Không dùng kết quả nội bộ để dự báo độ chính xác thực địa.
 
 ### Học thêm từ nguồn ham/spam
 
-[Thử nghiệm v3](docs/ADAPTATION.md) giữ riêng 500 nhóm trên, học thêm từ 2.134 nhóm khác và chọn mô hình bằng hai tập validation. Trên **712 nhóm xác nhận mới** cùng nguồn ham/spam, Macro-F1 của TF-IDF tăng từ **14,83% lên 85,49%**, PhoBERT từ **60,02% lên 87,46%**. Cả hai bản v3 bỏ sót 22/71 tin spam. Phép đo TF-IDF gồm một tin API v2 sẽ từ chối. V3 chỉ chạy ngoại tuyến. Khả năng phát hiện lừa đảo trên nguồn chưa gặp vẫn cần kiểm chứng.
+[Thử nghiệm v3](docs/ADAPTATION.md) giữ riêng 500 nhóm trên, học thêm từ 2.134 nhóm khác và chọn mô hình bằng hai tập validation. Trên **712 nhóm xác nhận mới** cùng nguồn ham/spam, Macro-F1 của TF-IDF tăng từ **14,83% lên 85,49%**, PhoBERT từ **60,02% lên 87,46%**. Cả hai bản v3 bỏ sót 22/71 tin spam. Phép đo TF-IDF gồm một tin API v2 sẽ từ chối. V3 chỉ chạy ngoại tuyến.
+
+### Thử trên SMS lừa đảo từ nguồn khác
+
+[So sánh ba seed](docs/MULTISEED.md) trên 21 nhóm chưa dùng để học hoặc chọn mô hình, gồm 14 tin lừa đảo theo nguồn và 7 tin đối chứng [trích từ tài liệu công khai](docs/REPORTED_SMS.md).
+
+| Macro-F1 trung bình | v2 | v3 | Chênh lệch, điểm phần trăm | Khoảng bootstrap 95% |
+|---|---:|---:|---:|---:|
+| TF-IDF | 65,41% | 55,53% | −9,88 | −37,59 đến +16,84 |
+| PhoBERT | 68,65% | 75,99% | +7,33 | −5,55 đến +21,68 |
+
+PhoBERT v3 phát hiện 11/14 tin lừa đảo ở mỗi seed. TF-IDF v3 bỏ sót thêm một tin và báo nhầm thêm một tin. Cả hai khoảng đều chứa 0. Mẫu nhỏ, có thể đã qua biên tập và chưa được thẩm định nhãn độc lập. Ứng dụng giữ v2.
 
 **Giới hạn URL.** Luật thụ động chỉ cảnh báo 349/2.583 URL phishing (13,51%) trên [PhishVN](docs/EXTERNAL.md#url). Chưa thấy dấu hiệu vẫn có thể gặp trang giả mạo. OCR chưa được đánh giá trên ảnh SMS thực tế có bản chép tay.
 

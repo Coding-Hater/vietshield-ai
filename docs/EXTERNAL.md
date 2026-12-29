@@ -8,6 +8,8 @@
 
 Ở [thí nghiệm v3 tiếp theo](ADAPTATION.md), toàn bộ thormia và 500 nhóm ham/spam đã đo ở đây vẫn được giữ riêng. V3 học từ các nhóm ham/spam khác cùng nguồn. So sánh v3 với v2 trên cùng tập xác nhận mới, tránh lấy hiệu giữa hai bảng có mẫu khác nhau.
 
+**Cập nhật về nguồn thormia.** [Kho gốc Thormia](https://github.com/Thormia/Vietnamese-Scam-Message-Detection) mô tả dữ liệu do AI tạo. Chưa đối chiếu được từng dòng với bản đóng gói VI Fraud Bench. Giữ kết quả dưới đây để truy vết phép đo cũ, không coi đây là bằng chứng trên SMS thực. [Đợt đánh giá nhiều seed](MULTISEED.md) loại toàn bộ nguồn này và dùng các trích dẫn có nguồn riêng.
+
 ### Nguồn và điều kiện sử dụng
 
 | Tập | Phạm vi sử dụng | Điều cần lưu ý |
