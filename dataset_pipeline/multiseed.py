@@ -124,11 +124,8 @@ def compare(rows, predictions):
             "mean_macro_f1_delta_ci95": paired_interval(rows, predictions)}
 
 
-def evaluate(expected, output=OUTPUT):
-    if output.exists():
-        raise ValueError("Đã có báo cáo đánh giá.")
-    selections = check_selections()
-    lock = verify_lock(expected, selections)
+def predict_pairs(selections, manifest_sha, folder):
+    """Dùng cùng đường suy luận cho mọi đợt đã kiểm tra khóa."""
     import torch
 
     torch.set_num_threads(4)
@@ -139,7 +136,7 @@ def evaluate(expected, output=OUTPUT):
         chosen = adapt.selected_checkpoint(run_dir(seed), item["phobert"], original)
         models[seed] = (adapt.restore_linear(item), (original, chosen))
 
-    rows = read_holdout(lock["evaluation_manifest_sha256"])
+    rows = read_holdout(manifest_sha, folder)
     loader = encoder.loader(rows)
     linear, pho, zeros = {}, {}, {}
     for seed, (classifiers, checkpoints) in models.items():
@@ -148,6 +145,15 @@ def evaluate(expected, output=OUTPUT):
         zeros[str(seed)] = {version: int((~valid).sum())
                             for version, (_, valid) in zip(("v2", "v3"), batch, strict=True)}
         pho[seed] = [encoder.predict(encoder.load(path), loader) for path in checkpoints]
+    return rows, linear, pho, zeros
+
+
+def evaluate(expected, output=OUTPUT):
+    if output.exists():
+        raise ValueError("Đã có báo cáo đánh giá.")
+    selections = check_selections()
+    lock = verify_lock(expected, selections)
+    rows, linear, pho, zeros = predict_pairs(selections, lock["evaluation_manifest_sha256"], RELEASE)
     result = {"lock_sha256": expected, "groups": len(rows),
               "positive": sum(r["label"] == LABELS[1] for r in rows),
               "validation_macro_f1": validation_summary(selections),
