@@ -14,7 +14,9 @@ from . import field_sms as sms
 ROOT = Path(__file__).resolve().parents[1] / "data/private/field"
 STATE = "study.vsms.json"
 OUTPUT = "candidates.vsms.json"
-DERIVED = (OUTPUT, "a.vsms.json", "b.vsms.json", "a.answers.vsms.json", "b.answers.vsms.json")
+LOCK = "evaluation-lock.vsms.json"
+RESULT = "evaluation-result.vsms.json"
+DERIVED = (OUTPUT, LOCK, RESULT, "a.vsms.json", "b.vsms.json", "a.answers.vsms.json", "b.answers.vsms.json")
 
 
 def read(path):
@@ -170,7 +172,7 @@ def resolve_all(folder, study):
         persist(folder, study)
 
 
-def run(folder, action):
+def run(folder, action, expected=None):
     study = load_study(folder)
     if date.today().isoformat() >= study["until"]:
         clean(folder, (*DERIVED, STATE))
@@ -184,6 +186,10 @@ def run(folder, action):
         print("Đã xóa tại máy và hủy lượt. Thu hồi các bản sao trước khi phát phiếu mới.")
         return
     sms.active(study)
+    if action in ("lock", "evaluate"):
+        from .field_eval import execute
+        execute(folder, study, action, expected)
+        return
     if action == "status":
         if "final_sha256" in study:
             expected = study["final_sha256"]
@@ -249,11 +255,15 @@ def main(argv=None):
         ("review", "Duyệt riêng tư"), ("assign", "Phát hai phiếu độc lập"),
         ("pair", "Ghép hai tệp trả lời"), ("resolve", "Đối chiếu bằng chứng và phân xử"),
         ("export", "Chốt ứng viên đánh giá cục bộ"),
+        ("lock", "Lọc trùng và khóa tập cùng cấu hình mô hình"),
+        ("evaluate", "Chấm một lần theo SHA-256 đã ghi trước"),
     ):
         cmd = commands.add_parser(action, help=help_text)
         cmd.add_argument("wave", help="Mã đợt, chữ thường ASCII, số và dấu gạch ngang")
         if action == "init":
             cmd.add_argument("--days", type=int, default=30)
+        if action == "evaluate":
+            cmd.add_argument("sha256")
     commands.add_parser("label", help="Gán nhãn một phiếu trên máy riêng").add_argument("packet", type=Path)
     args = parser.parse_args(argv)
     try:
@@ -272,7 +282,7 @@ def main(argv=None):
                 print("Đã tạo đợt. Hạn sử dụng đến trước ngày", study["until"])
             else:
                 with exclusive(folder):
-                    run(folder, args.action)
+                    run(folder, args.action, getattr(args, "sha256", None))
     except (EOFError, KeyboardInterrupt):
         print("Dừng thao tác. Các bước đã lưu trước đó vẫn được giữ.", file=sys.stderr)
         return 1

@@ -94,7 +94,34 @@ Với bất đồng hoặc một trong hai người chọn `uncertain`, đối c
 
 **Đầu ra riêng.** `candidates.vsms.json` lưu các hàng `text,label,group_id`, số liệu tổng hợp, băm nội dung và hạn sử dụng. Gom theo chiến dịch, khóa trùng sau che, mẫu bỏ dấu và Jaccard bộ ba ký tự từ 0,85 trên mẫu dài ít nhất 24 ký tự. Dừng khi cùng nhóm có nhãn mâu thuẫn. Mỗi nhóm giữ một đại diện theo thứ tự băm cố định. `status` kiểm tra lại bản xuất với hồ sơ.
 
-Đầu ra luôn có `prior_overlap_checked=false`. Chưa xác nhận độc lập với các bộ đã dùng. Trước khi chấm cần đối chiếu đủ nguồn cũ và các đợt trước theo [quy trình lọc trùng](SMS_EXTENSION_PROTOCOL.md), xử lý mẫu trùng chiến dịch và khóa riêng tập đánh giá. Không chuyển ứng viên vào tập train, validation, Colab, bản demo hay notebook. Chỉ công bố số tổng hợp sau khi rà nguy cơ nhận diện ở nhóm nhỏ.
+Đầu ra luôn có `prior_overlap_checked=false` vì đây mới là ứng viên. Không chuyển ứng viên vào tập train, validation, Colab, bản demo hay notebook. Chỉ công bố số tổng hợp sau khi rà nguy cơ nhận diện ở nhóm nhỏ.
+
+### Đối chiếu nguồn và chấm đợt thực địa đầu tiên
+
+Chạy trên máy có đủ dữ liệu riêng và [môi trường ba seed](MULTISEED.md). Lệnh đầu kiểm tra nguồn, lựa chọn mô hình và tái dựng TF-IDF trên train cũ. Hai lệnh cuối chỉ dùng sau khi hoàn tất `export`. Tất cả chạy tại gốc repo.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:OMP_NUM_THREADS = '1'
+$env:PYTHONUTF8 = '1'
+$env:HF_HUB_OFFLINE = '1'
+$env:TRANSFORMERS_OFFLINE = '1'
+$py = 'artifacts/.phobert-env/Scripts/python.exe'
+& $py -m dataset_pipeline.field_eval
+if ($LASTEXITCODE) { throw 'Thiếu nguồn hoặc mô hình' }
+& $py -m dataset_pipeline.field lock dot-a
+if ($LASTEXITCODE) { throw 'Chưa khóa được' }
+$sha = Read-Host 'Nhập SHA-256 vừa ghi riêng trong sổ nghiên cứu'
+& $py -m dataset_pipeline.field evaluate dot-a $sha
+```
+
+[Mã kiểm tra](../dataset_pipeline/field_eval.py) đọc 2.991 dòng gốc, 5.819 dòng ham/spam, 401 dòng Thormia, toàn bộ 36 và 23 bản chép hai đợt công khai kể cả tin bị loại. Gói cục bộ `scamshield-vn-vietnamese-scam-and-phishing-detection/source.zip` bổ sung 25 bản ghi message được đánh dấu tạo sinh, chỉ để chặn trùng. Không dùng bất kỳ dòng tham chiếu nào làm mẫu thực địa. Không truy cập đường dẫn trong tin. Thiếu nguồn hoặc sai mã băm thì dừng.
+
+Rà sự việc trùng thủ công trước khi phát phiếu. Bước khóa đối chiếu mọi thành viên đủ căn cứ, kể cả các tin đã gộp lúc xuất. Áp dụng [khóa mẫu, bỏ dấu và Jaccard 0,85 / 0,65](SMS_EXTENSION_PROTOCOL.md). Nếu một tin chạm nguồn cũ hoặc nhóm mâu thuẫn nhãn, bỏ toàn bộ nhóm liên thông. Mỗi nhóm còn lại lấy một đại diện theo băm với seed 42. Cần đủ hai lớp để so sánh. Phạm vi hiện tại là đợt thực địa đầu tiên. Khi có đợt tiếp theo, phải bổ sung đối chiếu với các đợt thực địa đã dùng trong phạm vi quyền còn hiệu lực trước khi tuyên bố độc lập.
+
+`evaluation-lock.vsms.json` lưu băm hồ sơ, nguồn, tập sau lọc, cấu hình và số lượng, không chép thêm nội dung. Giữ SHA-256 do lệnh in ra trước khi chấm. Nếu gián đoạn sau bước khóa, chỉ chạy lại bước đánh giá với mã đã ghi. Không ghi đè khóa hoặc báo cáo. Khi rút lại hoặc dọn hồ sơ hết hạn, cả khóa và báo cáo tại máy cũng bị xóa.
+
+`evaluation-result.vsms.json` lưu ma trận, thống kê theo seed và khoảng bootstrap ghép cặp trên nhóm mới. Giữ [khóa mô hình](MULTISEED_LOCK.json), seed 17, 42, 73 và mốc 0,5. Không chọn lại theo test, không gộp kết quả với bài báo. Chỉ báo cáo sau khi có dữ liệu và xác nhận còn quyền sử dụng.
 
 ## 6. Rút lại, hết hạn và xử lý sự cố
 

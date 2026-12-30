@@ -126,6 +126,11 @@ def compare(rows, predictions):
 
 def predict_pairs(selections, manifest_sha, folder):
     """Dùng cùng đường suy luận cho mọi đợt đã kiểm tra khóa."""
+    return predict_checked(selections, lambda: read_holdout(manifest_sha, folder))
+
+
+def predict_checked(selections, load_checked_rows):
+    """Chỉ lấy nội dung từ nguồn đã đối chiếu khóa sau khi kiểm tra mô hình."""
     import torch
 
     torch.set_num_threads(4)
@@ -136,7 +141,7 @@ def predict_pairs(selections, manifest_sha, folder):
         chosen = adapt.selected_checkpoint(run_dir(seed), item["phobert"], original)
         models[seed] = (adapt.restore_linear(item), (original, chosen))
 
-    rows = read_holdout(manifest_sha, folder)
+    rows = load_checked_rows()
     loader = encoder.loader(rows)
     linear, pho, zeros = {}, {}, {}
     for seed, (classifiers, checkpoints) in models.items():

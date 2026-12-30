@@ -251,8 +251,8 @@ def adjudicate(study, key, label, evidence):
     study["decisions"][key] = {"label": label, "evidence": evidence}
 
 
-def candidates(study):
-    """Chỉ tạo ứng viên đánh giá nội bộ. Chưa chứng nhận độc lập với tập cũ."""
+def eligible_groups(study):
+    """Giữ toàn bộ thành viên để có thể chặn trùng bắc cầu ở bước khóa."""
     from .adapt_data import plain_template
     from .public_sms import similar_pairs
 
@@ -277,6 +277,15 @@ def candidates(study):
     groups = {}
     for key, group in zip(keys, membership, strict=True):
         groups.setdefault(group, []).append(key)
+    return groups
+
+
+def candidates(study):
+    """Chỉ tạo ứng viên đánh giá nội bộ. Chưa chứng nhận độc lập với tập cũ."""
+    groups = eligible_groups(study)
+    records, decisions = study["records"], study["decisions"]
+    pairs = study["paired"]["votes"]
+    count = sum(map(len, groups.values()))
     rows, sectors = [], Counter()
     for group, members in groups.items():
         if len({decisions[k]["label"] for k in members}) > 1:
@@ -290,6 +299,6 @@ def candidates(study):
             "purpose": "local_evaluation_candidates", "colab_allowed": False, "training_allowed": False,
             "prior_overlap_checked": False, "agreement": agreement(pairs),
             "privacy_excluded": study["privacy_excluded"], "withdrawals": study["withdrawals"],
-            "excluded_after_review": len(pairs) - len(keys), "redundant": len(keys) - len(rows),
+            "excluded_after_review": len(pairs) - count, "redundant": count - len(rows),
             "sectors": dict(sectors), "labels": dict(Counter(r["label"] for r in rows)),
             "rows_sha256": fingerprint(rows), "rows": rows}

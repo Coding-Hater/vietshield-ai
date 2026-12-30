@@ -127,3 +127,7 @@ Pytest dữ liệu cục bộ đạt **80/80**. Kiểm tra logic lọc trùng, m
 - Trước thay đổi, 94 kiểm thử dữ liệu đạt. Sau khi thêm [19 ca kiểm thử](../dataset_pipeline/tests/test_field_sms.py), chạy `python -m pytest -q dataset_pipeline/tests` trên máy, **113/113 đạt**.
 - Đã thử `init`, `status` và từ chối `collect` tại terminal Windows trong thư mục tạm. Hủy trước khi đọc SMS, kiểm tra sổ vẫn rỗng. Các bước từ duyệt đến thu hồi sau xuất được kiểm thử tự động bằng token kỹ thuật, không phải tin nghiên cứu.
 - [Quy trình thực địa](FIELD_SMS.md) chưa chạy với người tham gia và hai người gán nhãn thực. Chưa có số liệu đồng thuận, mẫu thực địa hay kết quả mô hình trên nguồn này.
+
+### Chuẩn bị đối chiếu thực địa
+
+Đã chạy `python -m dataset_pipeline.field_eval` trong môi trường mô hình, đọc và xác minh 9.295 bản ghi tham chiếu, kiểm tra lựa chọn ba seed và tái dựng TF-IDF. Lệnh khóa từ chối đợt trống đúng dự kiến. Pytest dữ liệu đạt 117/117, gồm [kiểm tra liên kết bắc cầu, thiếu nguồn, sai khóa và bản xuất bị sửa](../dataset_pipeline/tests/test_field_eval.py). Chưa chạy đối chiếu tin người tham gia, khóa tập thật hoặc suy luận v2/v3 do chưa có tin đủ điều kiện.
