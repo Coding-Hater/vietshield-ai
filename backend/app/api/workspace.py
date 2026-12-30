@@ -71,7 +71,8 @@ def sms_readiness(request: Request, response: Response):
     return {
         "status": "ready" if ready else "not_ready",
         "model_version": version if version in RELEASES else None,
-        "source": ("refit" if getattr(state, "refit", False) else "artifact") if ready else None,
+        "source": ("refit" if getattr(state, "refit", False) and version == state.default_version
+                   else "artifact") if ready else None,
     }
 
 

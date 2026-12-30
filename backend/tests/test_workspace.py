@@ -130,7 +130,8 @@ def test_switch_verified_models():
         assert {item["version"] for item in catalog["items"] if item["configured"]} == set(RELEASES)
         assert catalog["selected"] == BASELINE_V2
         for version, source in [(PHOBERT_V2, "image"), (BASELINE_V2, "message"),
-                                (PHOBERT, "image"), (MODEL_VERSION, "message")]:
+                                (PHOBERT, "image"), (MODEL_VERSION, "message"),
+                                ("vs-public-sms-v4-bilingual", "message")]:
             result = client.post(f"{MODELS}/{version}/select", headers=SWITCH)
             assert result.status_code == 200, result.text
             assert client.get(MODELS).json()["selected"] == version

@@ -1,6 +1,6 @@
 # TF-IDF v4 song ngữ Việt – Anh
 
-**Thử nghiệm ngoại tuyến trên validation.** Đợt SMS cá nhân đã đóng khi chưa nhận tin nào. Nguồn bổ sung là [SMS Spam Collection, Tiago Almeida và José María Gómez Hidalgo, UCI, 2011](https://archive.ics.uci.edu/dataset/228/sms+spam+collection), [DOI 10.24432/C5CC84](https://doi.org/10.24432/C5CC84), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). UCI mô tả nhiều nguồn gồm phản ánh tại Grumbletext, SMS tình nguyện tại NUS, luận án của Caroline Tagg và SMS Spam Corpus. Dữ liệu đã cũ, thiên về hội thoại của sinh viên Singapore và các tin spam được báo cáo. Chưa đo hiệu quả với lừa đảo tiếng Anh hiện nay, tin pha hai ngôn ngữ hoặc ngôn ngữ khác.
+**Đã chấm test UCI một lần và tích hợp dưới dạng tùy chọn.** Đợt SMS cá nhân đã đóng khi chưa nhận tin nào. Nguồn bổ sung là [SMS Spam Collection, Tiago Almeida và José María Gómez Hidalgo, UCI, 2011](https://archive.ics.uci.edu/dataset/228/sms+spam+collection), [DOI 10.24432/C5CC84](https://doi.org/10.24432/C5CC84), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). UCI mô tả nhiều nguồn gồm phản ánh tại Grumbletext, SMS tình nguyện tại NUS, luận án của Caroline Tagg và SMS Spam Corpus. Dữ liệu đã cũ, thiên về hội thoại của sinh viên Singapore và các tin spam được báo cáo. Chưa đo hiệu quả với lừa đảo tiếng Anh hiện nay, tin pha hai ngôn ngữ hoặc ngôn ngữ khác.
 
 [Giao thức đã lưu trước khi chạy](BILINGUAL_PROTOCOL.md) ở commit `27a2a41` · [Chỉ số và mã băm](BILINGUAL.json) · [Mã thực nghiệm](../dataset_pipeline/bilingual.py)
 
@@ -35,9 +35,26 @@ Chọn `word_lr` theo trung bình đều ba nguồn sau khi kiểm tra mức gi�
 - Việt ham/spam còn 14/21 ca bỏ sót ở nhóm tối đa 60 ký tự. Số bỏ sót không giảm dù Macro-F1 tăng. Cải thiện đến từ giảm hai báo nhầm trên tin ngắn.
 - Với UCI, báo nhầm trên tin ngắn giảm từ 14 xuống 4. Cả 10 tin spam còn bỏ sót đều dài hơn 60 ký tự. Không có vector rỗng trên ba validation. Phân nhóm độ dài mang tính mô tả, chưa chứng minh nguyên nhân và không dùng để đặt ngưỡng.
 
-Không chấm test, không thay phiên bản phục vụ. Cả ba validation đã tham gia chọn mô hình. Chênh lệch nhỏ ở tiếng Việt chưa chứng minh cải thiện tổng quát hóa.
+Giai đoạn chọn cấu hình chỉ dùng validation. Cả ba validation đã tham gia chọn mô hình. Chênh lệch nhỏ ở tiếng Việt chưa chứng minh cải thiện tổng quát hóa.
 
-## Chạy lại tại máy nghiên cứu
+## Test UCI đã khóa
+
+Commit `1fdc892` lưu [cấu hình và tiêu chí](V4_LOCK.json) cùng [mã chấm một lần](../dataset_pipeline/v4_test_once.py) trước khi đo. Hai mô hình dùng ngưỡng 0,5 và seed 42. Tập test gồm 883 nhóm tin thường và 84 nhóm spam, tách nhóm với train và validation nhưng cùng nguồn UCI. V4 đã học từ phần train UCI, v3 chỉ học tiếng Việt. So sánh này đo tác động chung của thay đổi dữ liệu và mô hình.
+
+| Phiên bản | Macro-F1 | Precision spam | Recall spam | F1 spam | Báo nhầm | Bỏ sót |
+|---|---:|---:|---:|---:|---:|---:|
+| v3 | 87,63% | 71,72% | 84,52% | 77,60% | 28 | 13 |
+| v4 | 96,32% | 96,20% | 90,48% | 93,25% | 3 | 8 |
+
+Macro-F1 tăng 8,69 điểm phần trăm. Khoảng tin cậy 95% của chênh lệch là +5,60 đến +11,84 điểm. Bootstrap lấy mẫu lại 10.000 lần trong từng lớp, giữ cặp dự đoán v3 và v4 của cùng nhóm. Khoảng này chỉ phản ánh biến động do lấy mẫu với hai mô hình cố định. Cận dưới dương và recall không giảm nên v4 đạt điều kiện cho phép người dùng chọn. Không dùng test để điều chỉnh ngưỡng hoặc cấu hình. Kiểm thử tự động đọc [báo cáo tổng hợp](V4_TEST.json) và kiểm tra ma trận, không chạy lại phép đo.
+
+## Dùng v4 trong ứng dụng
+
+Đặt trọng số tin cậy tại `artifacts/bilingual-v4/model.joblib` rồi chạy `docker compose up --build --wait` theo hướng dẫn cấu hình trong README. Compose gắn thư mục chỉ đọc và chạy migration 0004. Nếu chạy riêng backend với PostgreSQL, chạy `python -m alembic upgrade head` từ thư mục backend trước khi khởi động. FastAPI chỉ nạp v4 khi SHA-256 khớp. Git không chứa trọng số.
+
+Trong **Mô hình AI**, chọn **TF-IDF v4 · Việt – Anh** rồi **Chọn phiên bản**. Lựa chọn áp dụng cho trình duyệt hiện tại. Mặc định vẫn là v2. Các mức cảnh báo dùng lại ngưỡng 0,40 và 0,64 của v2, chưa được đánh giá riêng cho tiếng Anh. Bảng trên chỉ đo phân loại nhị phân.
+
+## Chạy lại validation tại máy nghiên cứu
 
 Cần môi trường Python 3.11 với scikit-learn 1.9.1, bản chia v3 và các [nguồn đối chiếu riêng](FIELD_SMS.md). Chạy trong thư mục gốc với thư mục đầu ra mới. Không thay đổi khóa hay ghi đè kết quả đã có.
 

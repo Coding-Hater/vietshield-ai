@@ -14,6 +14,7 @@ from app.text_preprocessing import RESIDUAL, mask_public_text, significant_text
 
 MODEL_VERSION = "vs-public-sms-v1-baseline"
 BASELINE_V2 = "vs-public-sms-v2-baseline"
+BILINGUAL = "vs-public-sms-v4-bilingual"
 MODEL_SHA256 = "96759b002e71a3f70a0586b3315209a40d0ee99528d87a93e01e5b9f705507c9"
 DEFAULT_MODEL_PATH = (
     Path(__file__).resolve().parents[2] / "artifacts" / MODEL_VERSION / "text_baseline.joblib"
@@ -51,7 +52,8 @@ class MessageModel:
         self.legacy = legacy
         if tuple(pipeline.classes_) != LABELS:
             raise ValueError("Unexpected model classes")
-        self.vectorizer = pipeline.named_steps["tfidf"]
+        self.bilingual = "features" in pipeline.named_steps
+        self.vectorizer = pipeline.named_steps["features" if self.bilingual else "tfidf"]
         self.classifier = pipeline.named_steps["classifier"]
         self.feature_names = self.vectorizer.get_feature_names_out()
 
@@ -71,7 +73,11 @@ class MessageModel:
         # Use both signs so the user can see evidence in either direction.
         increasing = sorted((item for item in weighted if item[1] > 0), key=lambda item: -item[1])[:3]
         decreasing = sorted((item for item in weighted if item[1] < 0), key=lambda item: item[1])[:3]
-        return label, score, increasing + decreasing
+        top = increasing + decreasing
+        if self.bilingual:
+            top = [(name.replace("char__", "Ký tự · ", 1) if name.startswith("char__")
+                    else name.replace("word__", "Từ · ", 1), value) for name, value in top]
+        return label, score, top
 
 
 def load_message_model(version: str = MODEL_VERSION) -> MessageModel | None:
@@ -84,6 +90,11 @@ def load_message_model(version: str = MODEL_VERSION) -> MessageModel | None:
         path = Path(os.getenv("VIETSHIELD_MODEL_V2_PATH") or default)
         releases = json.loads(Path(__file__).with_name("releases_v2.json").read_text("utf8"))
         expected = releases[BASELINE_V2]["files"][name]
+    elif version == BILINGUAL:
+        name = "bilingual-v4/model.joblib"
+        path = Path(os.getenv("VIETSHIELD_MODEL_V4_PATH") or DEFAULT_MODEL_PATH.parents[1] / name)
+        releases = json.loads(Path(__file__).with_name("releases_v4.json").read_text("utf8"))
+        expected = releases[version]["files"][name]
     else:
         raise ValueError("Unknown baseline version")
     try:

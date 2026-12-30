@@ -4,11 +4,11 @@ import subprocess
 from pathlib import Path
 from threading import Lock, Timer
 
-from app.message_model import BASELINE_V2, MODEL_VERSION, LOW_BOUNDARY, HIGH_BOUNDARY, checked_text
+from app.message_model import BASELINE_V2, BILINGUAL, MODEL_VERSION, LOW_BOUNDARY, HIGH_BOUNDARY, checked_text
 from app.phobert_worker import VERSION as PHOBERT, VERSION_V2 as PHOBERT_V2
 
 RELEASES = {}
-for snapshot in ("releases_v1.json", "releases_v2.json"):
+for snapshot in ("releases_v1.json", "releases_v2.json", "releases_v4.json"):
     RELEASES.update(json.loads(Path(__file__).with_name(snapshot).read_text("utf8")))
 ROOT = Path(__file__).resolve().parents[2] / "artifacts"
 
@@ -19,6 +19,8 @@ def risk_settings(version):
         MODEL_VERSION: ("baseline-v1", (LOW_BOUNDARY, HIGH_BOUNDARY)),
         PHOBERT: ("phobert-v1", (0.0089, 0.69)),
         BASELINE_V2: ("baseline-v2", (0.40, 0.64)),
+        # Kế thừa chính sách v2, chưa hiệu chỉnh riêng cho v4.
+        BILINGUAL: ("bilingual-v4-inherited", (LOW_BOUNDARY, HIGH_BOUNDARY)),
         PHOBERT_V2: ("phobert-v2", (0.01, 0.83)),
     }[version]
 

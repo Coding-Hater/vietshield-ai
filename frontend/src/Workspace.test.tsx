@@ -69,6 +69,22 @@ it('lịch sử dùng cùng lời khuyên cho SMS rủi ro trung bình', async (
   expect(screen.queryByText(/Nghiêng về hợp lệ/)).toBeNull()
 })
 
+it('ghi rõ phạm vi test tiếng Anh khi chọn v4', async () => {
+  const version = 'vs-public-sms-v4-bilingual'
+  const items = [{ name: 'TF-IDF v4 · Việt – Anh', version, configured: true, positive: {} }]
+  const api = vi.fn().mockResolvedValueOnce(Response.json({ items, selected: 'v2' }))
+    .mockResolvedValueOnce(Response.json({ selected: version }))
+    .mockResolvedValueOnce(Response.json({ items, selected: version }))
+  vi.stubGlobal('fetch', api)
+  render(<Workspace />)
+  click('Mô hình AI')
+  expect(await screen.findByText(/spam tiếng Anh trên UCI/)).toBeTruthy()
+  expect(screen.getByText('Recall spam')).toBeTruthy()
+  fireEvent.click(screen.getByText('Chọn phiên bản'))
+  expect(await screen.findByText('Đang chọn')).toBeTruthy()
+  expect(api.mock.calls[1][0]).toBe('/api/v1/models/' + version + '/select')
+})
+
 it('chỉ cập nhật lựa chọn mô hình sau khi API xác nhận', async () => {
   const items = [{ name: 'PhoBERT', version: 'v2', configured: true, positive: {} }]
   const api = vi.fn().mockResolvedValueOnce(Response.json({ items, selected: 'v1' }))

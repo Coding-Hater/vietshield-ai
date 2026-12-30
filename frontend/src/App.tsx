@@ -8,6 +8,9 @@ async function fetchSms(signal: AbortSignal): Promise<string | null> {
   const response = await fetch('/api/v1/ready/sms', { signal, cache: 'no-store' })
   const data = await response.json()
   if (response.status === 503 && data.status === 'not_ready') return null
+  if (response.ok && data.status === 'ready' && data.model_version === 'vs-public-sms-v4-bilingual') {
+    return 'TF-IDF v4 · Việt – Anh'
+  }
   const version = /^vs-public-sms-(v[12])-(baseline|phobert)$/.exec(data.model_version)
   if (!response.ok || data.status !== 'ready' || !version) throw new Error()
   const name = version[2] === 'baseline' ? 'TF-IDF' : 'PhoBERT'

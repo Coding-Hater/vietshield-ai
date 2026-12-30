@@ -51,7 +51,7 @@ function Result({ analysis }: { analysis: Analysis }) {
           <p className="mt-2 text-sm text-muted">PhoBERT xét ngữ cảnh trong tối đa 128 token. Phần cuối tin dài có thể bị cắt. Chưa có giải thích từng cụm từ.</p>
         ) : <>
         <p className="mt-1 text-sm leading-relaxed text-muted">
-          Các cụm ký tự dưới đây làm tăng hoặc giảm điểm cho nhãn gộp trong mô hình.
+          Các cụm ký tự hoặc từ dưới đây làm tăng hoặc giảm điểm cho nhãn gộp trong mô hình.
         </p>
         {analysis.contributions.length > 0 ? (
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
@@ -87,7 +87,9 @@ function Result({ analysis }: { analysis: Analysis }) {
           <p className="mt-2">Nhãn kỹ thuật ở mốc 50% là <strong>{analysis.label}</strong>.</p>
           <p className="mt-2">Thấp khi điểm dưới {formatScore.format(analysis.thresholds[0])}.
             Cao từ {formatScore.format(analysis.thresholds[1])}. Các điểm còn lại ở mức trung bình.</p>
-          <p>Bộ ngưỡng {analysis.risk_policy} ưu tiên giảm bỏ sót nên có thể đề nghị xác minh cả khi điểm dưới 50%.</p>
+          {analysis.model_version.endsWith('-bilingual')
+            ? <p>V4 dùng lại ngưỡng cảnh báo v2. Ba mức này chưa được kiểm chứng riêng cho tiếng Anh.</p>
+            : <p>Bộ ngưỡng {analysis.risk_policy} ưu tiên giảm bỏ sót nên có thể đề nghị xác minh cả khi điểm dưới 50%.</p>}
         </details>
       )}
       <SaveStatus value={analysis.history} />
@@ -176,7 +178,7 @@ export default function MessageAnalysis({ initialText = '', save = false }: { in
         </h1>
       )}
       <p className="mt-3 max-w-xl text-pretty leading-relaxed text-muted">
-        Kiểm tra tin nhắn tiếng Việt bằng mô hình phân loại với nhãn gộp “rác hoặc lừa đảo”.
+        Kiểm tra tin nhắn tiếng Việt với nhãn gộp “rác hoặc lừa đảo”. Với tin tiếng Anh, chọn TF-IDF v4 trong Mô hình AI để kiểm tra spam.
       </p>
 
       <div className="mt-8 grid items-start gap-5 md:grid-cols-[1fr_1.15fr]">

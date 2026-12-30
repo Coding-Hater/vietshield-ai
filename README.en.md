@@ -82,7 +82,7 @@ PhoBERT v3 improved on the first wave and declined on the second. Both 95% paire
 
 ### Vietnamese and English experiment
 
-[TF-IDF v4 and error analysis](docs/BILINGUAL.md) adds the UCI SMS Spam Collection (CC BY 4.0). Validation Macro-F1 rose from 93.72% to 94.04% on the original Vietnamese source, 87.98% to 88.68% on Vietnamese ham/spam and 87.12% to 94.73% on English UCI spam. These validation sets informed selection. Test evaluation and deployment of v4 remain pending. [Personal SMS intake](docs/FIELD_SMS.md) closed without submissions.
+[TF-IDF v4 and error analysis](docs/BILINGUAL.md) adds the UCI SMS Spam Collection (CC BY 4.0). Validation Macro-F1 rose from 93.72% to 94.04% on the original Vietnamese source, 87.98% to 88.68% on Vietnamese ham/spam and 87.12% to 94.73% on English UCI spam. These validation sets informed selection. On [967 held-out UCI groups](docs/V4_TEST.json), Macro-F1 rose from 87.63% to 96.32%. This measures English spam within the same source. Vietnamese fraud detection remains unverified for v4 on new test data. With verified local weights, select v4 under **Mô hình AI**. The default remains v2. [Personal SMS intake](docs/FIELD_SMS.md) closed without submissions.
 
 **URL safety limitation.** On 18,993 eligible PhishVN records the rules flagged only 349 of 2,583 phishing URLs (13.51%). An unflagged link can still be dangerous. OCR has yet to be evaluated on consented SMS screenshots with human transcripts. [Offline checks](docs/EXTERNAL.md#url)
 

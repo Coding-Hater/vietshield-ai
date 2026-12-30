@@ -13,7 +13,7 @@ from app.api.messages import router as messages_router
 from app.api.ocr import router as ocr_router
 from app.api.urls import router as urls_router
 from app.database import create_database_engine, database_url
-from app.message_model import BASELINE_V2, MODEL_VERSION, MessageModel, load_message_model
+from app.message_model import BASELINE_V2, BILINGUAL, MODEL_VERSION, MessageModel, load_message_model
 from app.api.workspace import router as workspace_router
 from app.history import purge
 from app.registry import PHOBERT, PHOBERT_V2, RELEASES, PhoBERT
@@ -44,6 +44,7 @@ async def lifespan(app: FastAPI):
     app.state.models = {
         MODEL_VERSION: None if source else load_message_model(),
         BASELINE_V2: baseline,
+        BILINGUAL: load_message_model(BILINGUAL),
         PHOBERT: PhoBERT(),
         PHOBERT_V2: PhoBERT(PHOBERT_V2),
     }

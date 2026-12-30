@@ -162,7 +162,7 @@ function Models({ onModelChange }: ModelEvents) {
     finally { setBusy(false) }
   }
   return <>
-    <p className="max-w-2xl text-muted">Chọn mô hình cho tin nhắn và chữ từ ảnh trong phiên trình duyệt này. Kết quả test dùng cùng bản chia theo nhóm với nhãn gộp rác hoặc lừa đảo.</p>
+    <p className="max-w-2xl text-muted">Chọn mô hình cho tin nhắn và chữ từ ảnh trong phiên trình duyệt này. V4 dùng tập test tiếng Anh riêng. Chỉ so sánh điểm trên cùng tập test.</p>
     {status}
     {data?.refit && <p className="text-accent">Demo huấn luyện lại TF-IDF v2 trong bộ nhớ. Số đo và mã băm bên dưới thuộc bản nghiên cứu đã lưu.</p>}
     {busy && <p role="status">Đang xác minh và nạp mô hình…</p>}
@@ -170,6 +170,9 @@ function Models({ onModelChange }: ModelEvents) {
     <div className="grid gap-5 md:grid-cols-2">
       {data?.items.map(item => <article className={panel} key={item.version}>
         <h2 className="text-xl font-semibold">{item.name}</h2>
+        {item.version.endsWith('-bilingual') && <p className="mt-2 text-sm text-muted">
+          Thử nghiệm Việt – Anh. Điểm dưới đây đo spam tiếng Anh trên UCI, chưa đo riêng lừa đảo. V4 dùng lại ngưỡng cảnh báo v2.
+        </p>}
         <p className="my-2 wrap-anywhere text-sm text-muted">{item.version}</p>
         <button disabled={busy || !item.configured || item.version === data.selected} className={button + ' text-accent'}
           onClick={() => void choose(item.version)}>
@@ -178,7 +181,7 @@ function Models({ onModelChange }: ModelEvents) {
         <dl className="my-5 divide-y divide-line">
           {Object.entries({ 'Macro F1': item.macro_f1, Accuracy: item.accuracy, 'Precision nhãn gộp': item.positive.precision,
             'Recall nhãn gộp': item.positive.recall, 'F1 nhãn gộp': item.positive['f1-score'] }).map(([name, value]) =>
-            <div key={name} className="flex justify-between py-2"><dt>{name}</dt><dd>{percent.format(value)}</dd></div>)}
+            <div key={name} className="flex justify-between py-2"><dt>{item.version.endsWith('-bilingual') ? name.replace('nhãn gộp', 'spam') : name}</dt><dd>{percent.format(value)}</dd></div>)}
         </dl>
         <p className="text-sm">{item.dataset} · {item.test_size} mẫu test · seed {item.seed}</p>
         <details className="mt-4 text-sm"><summary className="cursor-pointer">Cấu hình và SHA-256</summary>

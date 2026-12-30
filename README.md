@@ -72,7 +72,7 @@ PhoBERT v3 cải thiện ở đợt đầu nhưng giảm ở đợt mới. Cả 
 
 ### Thử nghiệm song ngữ Việt – Anh
 
-[TF-IDF v4 và phân tích lỗi](docs/BILINGUAL.md) dùng thêm SMS Spam Collection của UCI (CC BY 4.0). Macro-F1 validation của v3 → v4 đạt 93,72% → 94,04% trên Việt gốc, 87,98% → 88,68% trên Việt ham/spam và 87,12% → 94,73% trên Anh UCI. Nhãn Anh là spam. Chưa chấm test hoặc triển khai v4 vào ứng dụng. [Thu thập cá nhân](docs/FIELD_SMS.md) đã dừng khi chưa nhận tin nào.
+[TF-IDF v4 và phân tích lỗi](docs/BILINGUAL.md) dùng thêm SMS Spam Collection của UCI (CC BY 4.0). Macro-F1 validation của v3 → v4 đạt 93,72% → 94,04% trên Việt gốc, 87,98% → 88,68% trên Việt ham/spam và 87,12% → 94,73% trên Anh UCI. Nhãn Anh là spam. Trên [967 nhóm test UCI giữ riêng](docs/V4_TEST.json), Macro-F1 tăng từ 87,63% lên 96,32%. Có thể chọn v4 trong **Mô hình AI** khi có trọng số đã xác minh. Mặc định vẫn là v2. Kết quả này chưa chứng minh hiệu quả với lừa đảo tiếng Việt. [Thu thập cá nhân](docs/FIELD_SMS.md) đã dừng khi chưa nhận tin nào.
 
 **Giới hạn URL.** Luật thụ động chỉ cảnh báo 349/2.583 URL phishing (13,51%) trên [PhishVN](docs/EXTERNAL.md#url). Chưa thấy dấu hiệu vẫn có thể gặp trang giả mạo. OCR chưa được đánh giá trên ảnh SMS thực tế có bản chép tay.
 

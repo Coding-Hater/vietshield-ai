@@ -1,0 +1,27 @@
+{
+  "vs-public-sms-v4-bilingual": {
+    "name": "TF-IDF v4 · Việt – Anh",
+    "dataset": "UCI 228 · English SMS spam",
+    "dataset_sha256": "319475f9e02b13917d129c47379e683211bd42f6e939fa3e0a25f9e3226ce8c9",
+    "seed": 42,
+    "configuration": {
+      "analyzer": "char 3–5 + word 1–2",
+      "classifier": "LogisticRegression",
+      "C": 10,
+      "class_weight": "balanced",
+      "sublinear_tf": true
+    },
+    "accuracy": 0.9886246122026887,
+    "macro_f1": 0.9631520786495447,
+    "test_size": 967,
+    "positive": {
+      "precision": 0.9620253164556962,
+      "recall": 0.9047619047619048,
+      "f1-score": 0.9325153374233128,
+      "support": 84
+    },
+    "files": {
+      "bilingual-v4/model.joblib": "f078aa16fb5867e14c8c75cdf146db05f10e8802a05c2e519fc104f44e7f20b0"
+    }
+  }
+}
