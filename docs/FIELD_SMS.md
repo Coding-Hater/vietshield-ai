@@ -1,5 +1,7 @@
 # Thu thập SMS tự nguyện tại máy
 
+**Đã dừng thu thập cá nhân.** Đợt `dot-a` đã đóng khi còn rỗng bằng `python -m dataset_pipeline.field close dot-a`. Không mở lại đợt. Các bước dưới đây là tài liệu của quy trình lưu trữ. Nghiên cứu hiện dùng [nguồn công khai](BILINGUAL.md).
+
 Luồng này tạo **ứng viên đánh giá ngoài nguồn**. Chưa có người tham gia hay kết quả gán nhãn thực địa trong repo. Không nhập tin từ lịch sử phân tích, ảnh, cuộc gọi, ứng dụng chat, bài báo hoặc tin tự soạn. Không chuyển tin, đường dẫn, mã rút lại hay hồ sơ riêng qua GitHub, Colab, chat hoặc dịch vụ lưu trữ trực tuyến.
 
 [Phiếu thông tin cho người tham gia](SMS_PARTICIPANT.md) · [Mã xử lý](../dataset_pipeline/field_sms.py) · [Giao diện dòng lệnh](../dataset_pipeline/field.py) · [Kiểm thử](../dataset_pipeline/tests/test_field_sms.py)

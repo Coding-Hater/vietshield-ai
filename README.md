@@ -70,7 +70,9 @@ Giữ nguyên hai mô hình v2, loại nhóm trùng hoặc gần trùng với ng
 
 PhoBERT v3 cải thiện ở đợt đầu nhưng giảm ở đợt mới. Cả hai khoảng bootstrap 95% cho chênh lệch trên nhóm mới đều chứa 0. Mẫu nhỏ, chỉ 9/20 nhóm mới được nguồn ghi rõ là SMS và chưa có hai người thẩm định nhãn độc lập. Ứng dụng giữ v2.
 
-[Thu SMS tự nguyện tại máy](docs/FIELD_SMS.md) · [Phiếu thông tin cho người nhận](docs/SMS_PARTICIPANT.md). Công cụ hỗ trợ duyệt riêng tư, hai phiếu gán nhãn độc lập, phân xử và rút lại. Chưa thu dữ liệu thực địa qua luồng này.
+### Thử nghiệm song ngữ Việt – Anh
+
+[TF-IDF v4 và phân tích lỗi](docs/BILINGUAL.md) dùng thêm SMS Spam Collection của UCI (CC BY 4.0). Macro-F1 validation của v3 → v4 đạt 93,72% → 94,04% trên Việt gốc, 87,98% → 88,68% trên Việt ham/spam và 87,12% → 94,73% trên Anh UCI. Nhãn Anh là spam. Chưa chấm test hoặc triển khai v4 vào ứng dụng. [Thu thập cá nhân](docs/FIELD_SMS.md) đã dừng khi chưa nhận tin nào.
 
 **Giới hạn URL.** Luật thụ động chỉ cảnh báo 349/2.583 URL phishing (13,51%) trên [PhishVN](docs/EXTERNAL.md#url). Chưa thấy dấu hiệu vẫn có thể gặp trang giả mạo. OCR chưa được đánh giá trên ảnh SMS thực tế có bản chép tay.
 

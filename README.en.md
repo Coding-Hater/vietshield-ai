@@ -80,7 +80,9 @@ The independent evaluation now covers **41 groups** from public reports. The [se
 
 PhoBERT v3 improved on the first wave and declined on the second. Both 95% paired bootstrap intervals for the change on new groups include zero. The sample is small, only 9 of the new reports explicitly identify SMS as the channel, and labels lack independent review. The application still serves v2.
 
-The [offline field study workflow](docs/FIELD_SMS.md) supports voluntary consent, masking, separate annotation packets, adjudication and withdrawal. No participant messages have been collected through this workflow yet.
+### Vietnamese and English experiment
+
+[TF-IDF v4 and error analysis](docs/BILINGUAL.md) adds the UCI SMS Spam Collection (CC BY 4.0). Validation Macro-F1 rose from 93.72% to 94.04% on the original Vietnamese source, 87.98% to 88.68% on Vietnamese ham/spam and 87.12% to 94.73% on English UCI spam. These validation sets informed selection. Test evaluation and deployment of v4 remain pending. [Personal SMS intake](docs/FIELD_SMS.md) closed without submissions.
 
 **URL safety limitation.** On 18,993 eligible PhishVN records the rules flagged only 349 of 2,583 phishing URLs (13.51%). An unflagged link can still be dangerous. OCR has yet to be evaluated on consented SMS screenshots with human transcripts. [Offline checks](docs/EXTERNAL.md#url)
 

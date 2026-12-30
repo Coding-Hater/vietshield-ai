@@ -186,6 +186,11 @@ def run(folder, action, expected=None):
         print("Đã xóa tại máy và hủy lượt. Thu hồi các bản sao trước khi phát phiếu mới.")
         return
     sms.active(study)
+    if action == "close":
+        study["closed"] = True
+        persist(folder, study)
+        print("Đã dừng nhận SMS. Vẫn có thể rút lại tin đã đóng góp.")
+        return
     if action in ("lock", "evaluate"):
         from .field_eval import execute
         execute(folder, study, action, expected)
@@ -251,6 +256,7 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="action", required=True)
     for action, help_text in (
         ("init", "Tạo đợt"), ("status", "Xem tiến độ hoặc dọn hồ sơ hết hạn"),
+        ("close", "Dừng thu thập, không mở lại đợt"),
         ("collect", "Người nhận đóng góp một SMS"), ("withdraw", "Rút lại bằng mã riêng"),
         ("review", "Duyệt riêng tư"), ("assign", "Phát hai phiếu độc lập"),
         ("pair", "Ghép hai tệp trả lời"), ("resolve", "Đối chiếu bằng chứng và phân xử"),

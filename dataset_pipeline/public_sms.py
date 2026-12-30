@@ -40,7 +40,8 @@ def template_key(text: str) -> str:
     return " ".join(re.findall(r"[^\W\d_]+", text.casefold()))
 
 
-def similar_pairs(templates: list[str]) -> list[tuple[int, int]]:
+def similar_pairs(templates: list[str], *, threshold=SIMILARITY_THRESHOLD,
+                  query_count=None) -> list[tuple[int, int]]:
     """Sparse Jaccard over distinct character trigrams, with an exact upper triangle."""
     active = [(index, f" {text} ") for index, text in enumerate(templates) if len(text) >= 24]
     if not active:
@@ -49,15 +50,13 @@ def similar_pairs(templates: list[str]) -> list[tuple[int, int]]:
     matrix = CountVectorizer(analyzer="char", ngram_range=(3, 3), binary=True).fit_transform(texts)
     lengths = matrix.getnnz(axis=1)
     pairs = []
-    for start in range(0, len(texts), 256):
-        intersection = (matrix[start:start + 256] @ matrix.T).tocoo()
-        for row, column, common in zip(intersection.row, intersection.col, intersection.data, strict=True):
-            left = start + row
-            if left >= column:
-                continue
-            union_size = lengths[left] + lengths[column] - common
-            if common / union_size >= SIMILARITY_THRESHOLD:
-                pairs.append((indices[left], indices[column]))
+    limit = len(texts) if query_count is None else sum(i < query_count for i in indices)
+    for start in range(0, limit, 128):
+        intersection = (matrix[start:min(start + 128, limit)] @ matrix.T).tocoo()
+        left, right, common = start + intersection.row, intersection.col, intersection.data
+        union = lengths[left] + lengths[right] - common
+        keep = (left < right) & (common / union >= threshold)
+        pairs.extend((indices[i], indices[j]) for i, j in zip(left[keep], right[keep], strict=True))
     return pairs
 
 

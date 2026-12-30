@@ -1,5 +1,7 @@
 # Data Card · vs-public-sms-v2
 
+[Thử nghiệm v4](BILINGUAL.md) bổ sung SMS Spam Collection của UCI theo CC BY 4.0 cho nhánh song ngữ, tách biệt với bản chia Việt. Thu thập cá nhân đã dừng.
+
 Các [nguồn đánh giá bổ sung](EXTERNAL.md#sms) được xử lý riêng, không bổ sung vào tập huấn luyện, validation hay test v2.
 
 [SMS tự nguyện](FIELD_SMS.md) có quy trình thu thập tại máy, duyệt riêng tư, hai lượt nhãn độc lập, kiểm tra bằng chứng và rút lại. Chưa thu thập mẫu thực địa qua quy trình này. Không gộp với các mẫu trích từ báo chí. Chỉ có quyền đánh giá tại máy, không huấn luyện hay chuyển lên Colab.
