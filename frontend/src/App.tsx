@@ -1,3 +1,4 @@
+import { Icon } from './Tools'
 import { useEffect, useState } from 'react'
 import Workspace from './Workspace'
 
@@ -88,50 +89,28 @@ export default function App() {
     }
   }, [attempt])
 
-  return (
-    <div className="mx-auto max-w-5xl px-6 sm:px-10">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line py-6">
-        <span className="flex items-center gap-2 font-display text-xl font-bold tracking-tight">
-          <img src="/shield.svg" width="32" height="32" alt="" /> VietShield AI
-        </span>
-        <span role="status" className={`order-last flex w-full items-center gap-2 text-sm font-medium sm:order-none sm:ml-auto sm:w-auto ${status?.sms ? 'text-accent' : 'text-muted'}`}>
-          <span aria-hidden="true" className="size-2 rounded-full bg-current" />
-          SMS · {status ? status.sms ?? 'Chưa nạp mô hình' : 'Đang kiểm tra…'}
-          {status?.sms === '' && 'Chưa rõ trạng thái'}
-        </span>
-        <a href="/docs" className="text-sm font-semibold text-accent underline-offset-4 hover:underline">
-          Tài liệu API ↗
-        </a>
-      </header>
-
-      <main className="space-y-10 py-7">
-        <Workspace demo={status?.sms === demoName} onModelChange={refresh} bilingual={status?.sms === bilingualName} />
-        <details className="max-w-md border-t border-line pt-4" open>
-          <summary className="mb-4 cursor-pointer font-semibold">Trạng thái hệ thống</summary>
-          <dl className="space-y-3" aria-live="polite" aria-busy={status === null}>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-line pb-3">
-              <dt className="font-semibold">FastAPI</dt>
-              <dd className={status?.api ? 'text-accent' : 'text-muted'}>
-                {status ? (status.api ? 'Đang hoạt động' : 'Không phản hồi') : 'Đang kiểm tra…'}
-              </dd>
-            </div>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-line pb-3">
-              <dt className="font-semibold">PostgreSQL</dt>
-              <dd className={status?.database === 'connected' ? 'text-accent' : 'text-muted'}>
-                {status ? databaseLabels[status.database] : 'Đang kiểm tra…'}
-              </dd>
-            </div>
-          </dl>
-          <button
-            type="button"
-            className="mt-5 bg-accent px-4 py-2 text-sm font-bold text-canvas enabled:hover:brightness-90 disabled:opacity-60"
-            disabled={!status}
-            onClick={refresh}
-          >
-            Kiểm tra lại
-          </button>
-        </details>
-      </main>
+  const demo = status?.sms === demoName
+  const system = <details className="system"
+    onKeyDown={event => { if (event.key === 'Escape') event.currentTarget.open = false }}
+    onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false
+    }}>
+    <summary>
+      <span className={status?.sms ? 'online' : 'offline'} />
+      <span role="status">
+        <span className="wide-status">SMS · {status ? status.sms || 'Chưa nạp mô hình' : 'Đang kiểm tra…'}</span>
+        <span className="short-status" aria-hidden="true">{status?.sms?.split(' ')[0] || 'Hệ thống'}</span>
+      </span>
+      <Icon name="down" />
+    </summary>
+    <div className="system-info">
+      <h2>Trạng thái hệ thống</h2>
+      <dl>
+        <div><dt>FastAPI</dt><dd>{status ? (status.api ? 'Đang hoạt động' : 'Không phản hồi') : 'Đang kiểm tra…'}</dd></div>
+        <div><dt>PostgreSQL</dt><dd>{status ? databaseLabels[status.database] : 'Đang kiểm tra…'}</dd></div>
+      </dl>
+      <button type="button" disabled={!status} onClick={refresh}>Kiểm tra lại</button>
     </div>
-  )
+  </details>
+  return <Workspace system={system} demo={demo} onModelChange={refresh} bilingual={status?.sms === bilingualName} />
 }

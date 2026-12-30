@@ -5,6 +5,28 @@ import MessageAnalysis from './MessageAnalysis'
 afterEach(() => {
   cleanup()
   vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+})
+
+it('điền tin minh họa mà không tự phân tích', () => {
+  const api = vi.fn()
+  vi.stubGlobal('fetch', api)
+  render(<MessageAnalysis />)
+  fireEvent.click(screen.getByRole('button', { name: /Gia hạn gói cước/ }))
+  const input = screen.getByLabelText<HTMLTextAreaElement>('Nội dung tin nhắn')
+  expect(input.value).toContain('Gói cước')
+  expect(document.activeElement).toBe(input)
+  expect(api).not.toHaveBeenCalled()
+})
+
+it('không tự đọc clipboard và có hướng dẫn khi bị từ chối', async () => {
+  const readText = vi.fn().mockRejectedValue(new Error('denied'))
+  vi.stubGlobal('navigator', { clipboard: { readText } })
+  render(<MessageAnalysis />)
+  expect(readText).not.toHaveBeenCalled()
+  fireEvent.click(screen.getByRole('button', { name: 'Dán' }))
+  expect(await screen.findByText('Dán trực tiếp vào ô nhập.')).toBeTruthy()
+  expect(readText).toHaveBeenCalledTimes(1)
 })
 
 it('gửi tin nhắn và hiển thị nhãn gộp, mức rủi ro, giải thích và khuyến nghị từ API', async () => {

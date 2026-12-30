@@ -1,3 +1,4 @@
+import { Icon, Paste, Samples } from './Tools'
 import { useEffect, useRef, useState } from 'react'
 import MessageAnalysis, { SaveStatus } from './MessageAnalysis'
 
@@ -11,7 +12,7 @@ type UrlResult = {
   history: string
 }
 const risks = { low: 'Chưa thấy dấu hiệu', medium: 'Trung bình', high: 'Cao' }
-const action = 'bg-accent px-4 py-2 font-semibold text-canvas enabled:hover:brightness-90 disabled:opacity-60'
+const action = 'primary'
 
 function useAnalysis<T>(save = false) {
   const [result, setResult] = useState<T | null>(null)
@@ -57,25 +58,33 @@ function UrlAnalysis({ save }: { save: boolean }) {
   const [url, setUrl] = useState('')
   const { result, pending, error, send, reset } = useAnalysis<UrlResult>(save)
   return (
-    <section>
-      <h1 className="font-display text-4xl font-bold sm:text-5xl">Kiểm tra đường dẫn</h1>
-      <p className="mt-3 max-w-xl text-muted">Chỉ kiểm tra cấu trúc URL. VietShield không mở trang, tra DNS hay theo chuyển hướng.</p>
-      <div className="mt-8 grid items-start gap-5 md:grid-cols-2">
-        <form className="min-w-0 border border-line bg-panel p-5" onSubmit={event => {
+    <section className="desk">
+      <div>
+        <form className="editor" onSubmit={event => {
           event.preventDefault()
           if (url.trim()) void send('/urls/analyze', JSON.stringify({ url: url.trim() }))
         }}>
-          <label className="block font-semibold" htmlFor="url-input">Đường dẫn HTTP, HTTPS hoặc tên miền</label>
+          <label className="sr-only" htmlFor="url-input">Đường dẫn HTTP, HTTPS hoặc tên miền</label>
           <textarea id="url-input" rows={5} spellCheck={false} autoComplete="off" autoCapitalize="off"
-            className="my-4 block w-full break-all border border-line bg-canvas p-3"
-            placeholder="Dán đường dẫn hoặc tên miền…" value={url} disabled={pending}
+            placeholder="Dán đường dẫn hoặc tên miền tại đây…" value={url} disabled={pending}
             onChange={event => { setUrl(event.target.value); reset() }} />
-          <button className={action} disabled={pending || !url.trim() || [...url].length > 4096}>
-            {pending ? 'Đang kiểm tra…' : 'Kiểm tra URL'}
-          </button>
+          <div className="editor-row">
+            {url ? <button type="button" disabled={pending} onClick={()=>{setUrl('');reset()}}><Icon name="clear"/>Xóa</button>
+              : <Paste disabled={pending} onPaste={value=>{setUrl(value);reset()}} />}
+            <span>{[...url].length} / 4.096</span>
+          </div>
+          <div className="actions">
+            <span><Icon name="lock" />Không mở trang đích</span>
+            <button className={action} disabled={pending || !url.trim() || [...url].length > 4096}>
+              {pending ? 'Đang kiểm tra…' : 'Kiểm tra URL'}<Icon name="arrow" />
+            </button>
+          </div>
           {[...url].length > 4096 && <p role="alert">Giới hạn 4.096 ký tự.</p>}
         </form>
-        <section aria-live="polite" className="result-panel border border-l-4 border-line bg-panel p-5" data-risk={result?.risk}>
+      </div>
+      {!result && !error && !pending ? <Samples kind="url" onPick={value=>{setUrl(value); document.getElementById('url-input')?.focus()}} /> :
+        <section aria-live="polite" className="result-panel" data-risk={result?.risk}>
+          {pending && <p role="status">Đang kiểm tra cấu trúc…</p>}
           <h2 className="font-semibold">Mức cảnh báo theo quy tắc</h2>
           {error && <p role="alert" className="mt-3 text-danger">{error}</p>}
           {result && <>
@@ -87,9 +96,7 @@ function UrlAnalysis({ save }: { save: boolean }) {
             <p className="mt-3 text-xs text-muted">{result.version}</p>
             <SaveStatus value={result.history} />
           </>}
-          <p className="mt-3 text-sm text-muted">Chỉ kiểm tra cấu trúc đường dẫn. Hệ thống không mở trang và không xác nhận trang an toàn.</p>
-        </section>
-      </div>
+        </section>}
     </section>
   )
 }
@@ -99,9 +106,7 @@ function Screenshot({ save, bilingual }: { save: boolean; bilingual?: boolean })
   const [file, setFile] = useState<File | null>(null)
   return (
     <section>
-      <h1 className="font-display text-4xl font-bold sm:text-5xl">Đọc ảnh chụp tin nhắn</h1>
-      <p className="mt-3 max-w-xl text-muted">Cắt sát tin nhắn và che thông tin riêng tư trước khi gửi. Máy chủ xử lý ảnh trong bộ nhớ bằng PaddleOCR.</p>
-      <div className="my-6 border border-line bg-panel p-5">
+      <div className="upload">
         <label htmlFor="image-input" className="font-semibold">Ảnh PNG hoặc JPEG · tối đa 5 MiB và 10 triệu điểm ảnh</label>
         <div className="mt-4 flex flex-wrap items-center gap-4">
           <input id="image-input" type="file" accept="image/png,image/jpeg" disabled={pending}
@@ -126,18 +131,32 @@ function Screenshot({ save, bilingual }: { save: boolean; bilingual?: boolean })
   )
 }
 
-export default function Analysis({ save = false, bilingual, demo = false }: { save?: boolean; bilingual?: boolean; demo?: boolean }) {
+export default function Analysis({ save = false, onSave, bilingual, demo = false }: {
+  save?: boolean; onSave?: (value: boolean) => void; bilingual?: boolean; demo?: boolean
+}) {
   const [mode, setMode] = useState<Mode>('message')
-  return (
-    <div>
-      <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Loại đầu vào">
+  const titles = { message: 'Phân tích tin nhắn', url: 'Kiểm tra đường dẫn', image: 'Đọc ảnh chụp tin nhắn' }
+  return <>
+    <div className="heading">
+      <h1>{titles[mode]}</h1>
+      <p>{mode === 'message' ? 'Kiểm tra dấu hiệu tin rác hoặc lừa đảo trước khi làm theo yêu cầu của người gửi.'
+        : mode === 'url' ? 'Chỉ phân tích cấu trúc. VietShield không mở liên kết, tra DNS hay theo chuyển hướng.'
+        : 'Cắt sát tin nhắn và che thông tin riêng tư trước khi tải ảnh lên.'}</p>
+    </div>
+    <div className="toolbar">
+      <div className="modes" role="group" aria-label="Loại đầu vào">
         {(Object.keys(modes) as Mode[]).filter(key => !demo || key !== 'image').map(key =>
-          <button key={key} aria-pressed={mode === key} onClick={() => setMode(key)}
-            className="border border-line px-3 py-2 text-sm font-semibold aria-pressed:border-accent aria-pressed:text-accent hover:bg-panel">
-            {modes[key]}
+          <button key={key} aria-pressed={mode === key} onClick={() => setMode(key)}>
+            <Icon name={key} />{modes[key]}
           </button>)}
       </div>
-      {mode === 'message' ? <MessageAnalysis demo={demo} save={save} bilingual={bilingual} /> : mode === 'url' ? <UrlAnalysis save={save} /> : <Screenshot save={save} bilingual={bilingual} />}
+      {!demo && onSave && <label className="save">
+        <input type="checkbox" checked={save} onChange={event=>onSave(event.target.checked)} />
+        Lưu kết quả 30 ngày
+      </label>}
     </div>
-  )
+    {mode === 'message' ? <MessageAnalysis save={save} bilingual={bilingual} /> : mode === 'url' ? <UrlAnalysis save={save} /> : <Screenshot save={save} bilingual={bilingual} />}
+    <p className="privacy"><Icon name="info" />{demo ? 'Bản demo không lưu lịch sử. Hãy che số tài khoản, mật khẩu và mã OTP trước khi gửi.' :
+      'Khi bật lưu, lịch sử chỉ hiển thị trong trình duyệt này. Máy chủ không lưu nội dung tin nhắn, đường dẫn hay ảnh.'}</p>
+  </>
 }

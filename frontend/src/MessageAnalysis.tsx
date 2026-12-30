@@ -1,3 +1,4 @@
+import { Icon, Paste, Samples } from './Tools'
 import { type FormEvent, useEffect, useRef, useState } from 'react'
 
 const MAX_MESSAGE_LENGTH = 2000
@@ -42,11 +43,15 @@ function Result({ analysis }: { analysis: Analysis }) {
       <p className="mt-3 font-semibold">
         {analysis.risk === 'medium' ? 'Cần xác minh thêm' : analysis.label_text}
       </p>
-      <p className="mt-2 text-sm text-muted">
-        Mô hình nhận diện chung tin {analysis.positive_class}. Mức cảnh báo giúp bạn quyết định cách xử lý.
-      </p>
-      <section className="mt-6 border-t border-line pt-5" aria-labelledby="explanation-title">
-        <h3 id="explanation-title" className="font-semibold">Vì sao có kết quả này?</h3>
+
+      <section className="mt-4 mb-5" aria-labelledby="recommendations-title">
+        <h3 id="recommendations-title" className="font-semibold">Bạn nên làm gì?</h3>
+        <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed">
+          {analysis.recommendations.map((action) => <li key={action}>{action}</li>)}
+        </ul>
+      </section>
+      <details>
+        <summary>Vì sao có kết quả này?</summary>
         {analysis.model_version.endsWith('-phobert') ? (
           <p className="mt-2 text-sm text-muted">PhoBERT xét ngữ cảnh trong tối đa 128 token. Phần cuối tin dài có thể bị cắt. Chưa có giải thích từng cụm từ.</p>
         ) : <>
@@ -70,15 +75,8 @@ function Result({ analysis }: { analysis: Analysis }) {
           <p className="mt-2 text-sm text-muted">Không có cụm ký tự có đóng góp đáng kể.</p>
         )}
         </>}
-      </section>
+      </details>
 
-      <section className="mt-6 border-t border-line pt-5" aria-labelledby="recommendations-title">
-        <h3 id="recommendations-title" className="font-semibold">Bạn nên làm gì?</h3>
-        <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed">
-          {analysis.recommendations.map((action) => <li key={action}>{action}</li>)}
-        </ul>
-      </section>
-      <p className="mt-6 wrap-anywhere text-xs text-muted">Phiên bản mô hình {analysis.model_version}</p>
       {analysis.thresholds && (
         <details className="mt-3 text-sm text-muted">
           <summary className="cursor-pointer">Điểm mô hình và cách xác định mức cảnh báo</summary>
@@ -94,6 +92,7 @@ function Result({ analysis }: { analysis: Analysis }) {
             : <p>Bộ ngưỡng {analysis.risk_policy} ưu tiên giảm bỏ sót nên có thể đề nghị xác minh cả khi điểm dưới 50%.</p>}
         </details>
       )}
+      <p className="mt-2 wrap-anywhere text-xs text-muted">Phiên bản mô hình {analysis.model_version}</p>
       <SaveStatus value={analysis.history} />
     </>
   )
@@ -110,10 +109,10 @@ async function errorMessage(response: Response): Promise<string> {
   return 'Không thể phân tích tin nhắn. Hãy thử lại.'
 }
 
-export default function MessageAnalysis({ initialText = '', save = false, bilingual = false, demo = false }: {
-  initialText?: string; save?: boolean; bilingual?: boolean; demo?: boolean
+export default function MessageAnalysis({ initialText = '', save = false, bilingual = false }: {
+  initialText?: string; save?: boolean; bilingual?: boolean
 }) {
-  const [language, setLanguage] = useState('vi')
+  const [language, setLanguage] = useState<'vi' | 'en'>('vi')
   const [text, setText] = useState(initialText)
   const [analysis, setAnalysis] = useState<Analysis | null>(null)
   const [pending, setPending] = useState(false)
@@ -168,89 +167,67 @@ export default function MessageAnalysis({ initialText = '', save = false, biling
     }
   }
 
-  return (
-    <section aria-labelledby="analysis-title">
-      {initialText ? (
-        <>
-          <h2 id="analysis-title" className="font-display text-3xl">Rà soát và sửa chữ trước khi phân tích</h2>
-          <p className="mt-2 text-warning" role="status">
-            OCR có thể bỏ sót chữ có dấu hoặc đọc sai số. Hãy đối chiếu với ảnh và chỉ giữ phần tin nhắn cần kiểm tra.
-          </p>
-        </>
-      ) : (
-        <h1 id="analysis-title" className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
-          Phân tích tin nhắn
-        </h1>
-      )}
-      <p className="mt-3 max-w-xl text-pretty leading-relaxed text-muted">
-        Kiểm tra tin nhắn tiếng Việt với nhãn gộp “rác hoặc lừa đảo”.{!demo && ' Với tin tiếng Anh, chọn TF-IDF v4 trong Mô hình AI để kiểm tra spam.'}
-      </p>
+  function edit(value: string) {
+    setText(value)
+    setAnalysis(null)
+    setError('')
+  }
 
-      <div className="mt-8 grid items-start gap-5 md:grid-cols-[1fr_1.15fr]">
-        <form onSubmit={submit} className="min-w-0 border border-line bg-panel p-5 sm:p-6">
-          {bilingual && <label className="mb-4 block text-sm font-semibold">
+  const resultBox = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if ((analysis || error) && window.matchMedia?.('(max-width: 800px)').matches) {
+      resultBox.current?.scrollIntoView({ block: 'nearest' })
+    }
+  }, [analysis, error])
+
+  return <>
+    {initialText && <div className="mb-5">
+      <h2 className="text-xl font-semibold">Rà soát và sửa chữ trước khi phân tích</h2>
+      <p className="mt-2 text-warning" role="status">OCR có thể bỏ sót chữ có dấu hoặc đọc sai số. Hãy đối chiếu với ảnh và chỉ giữ phần tin nhắn cần kiểm tra.</p>
+    </div>}
+    <div className="desk">
+      <div>
+        <form className="editor" onSubmit={submit}>
+          {bilingual && <label className="language">
             Ngôn ngữ tin nhắn
-            <select value={language} disabled={pending} className="mt-2 block w-full border border-line bg-canvas p-3"
-              onChange={event => { setLanguage(event.target.value); setAnalysis(null); setError('') }}>
+            <select value={language} disabled={pending} onChange={event => {
+              setLanguage(event.target.value === 'en' ? 'en' : 'vi')
+              edit(text)
+            }}>
               <option value="vi">Tiếng Việt</option>
               <option value="en">Tiếng Anh (spam)</option>
             </select>
           </label>}
-          <label htmlFor="message" className="block font-semibold">Nội dung tin nhắn</label>
-          <textarea
-            id="message"
-            autoComplete="off"
-            spellCheck={false}
-            aria-describedby="message-count"
-            aria-invalid={length > MAX_MESSAGE_LENGTH}
-            rows={8}
-            value={text}
-            disabled={pending}
-            onChange={(event) => {
-              setText(event.target.value)
-              setAnalysis(null)
-              setError('')
-            }}
-            className="mt-3 block w-full resize-y border border-line bg-canvas p-3 leading-relaxed text-text placeholder:text-muted"
-            placeholder="Dán hoặc nhập nội dung tin nhắn…"
+          <label htmlFor="message" className="sr-only">Nội dung tin nhắn</label>
+          <textarea id="message" autoComplete="off" spellCheck={false} aria-describedby="message-count"
+            aria-invalid={length > MAX_MESSAGE_LENGTH} rows={6} disabled={pending} value={text}
+            onChange={event => edit(event.target.value)}
+            placeholder="Nhập hoặc dán tin nhắn cần kiểm tra…"
           />
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <button
-              type="submit"
-              className="bg-accent px-4 py-2 font-semibold text-canvas enabled:hover:brightness-90 disabled:opacity-60"
-              disabled={pending || !text.trim() || length > MAX_MESSAGE_LENGTH}
-            >
-              {pending ? 'Đang phân tích…' : 'Phân tích'}
+          <div className="editor-row">
+            {text ? <button type="button" disabled={pending} onClick={() => edit('')}>
+              <Icon name="clear" />Xóa nội dung
+            </button> : <Paste disabled={pending} onPaste={edit} />}
+            <span id="message-count" className={length > MAX_MESSAGE_LENGTH ? 'text-danger' : ''}>{length} / 2.000 ký tự</span>
+          </div>
+          <div className="actions">
+            <span><Icon name="lock" />Không lưu nội dung</span>
+            <button type="submit" className="primary" disabled={pending || !text.trim() || length > MAX_MESSAGE_LENGTH}>
+              {pending ? 'Đang phân tích…' : 'Phân tích'}<Icon name="arrow"/>
             </button>
-            <button type="button" disabled={pending || !text}
-              className="text-sm text-muted underline underline-offset-4 disabled:opacity-50"
-              onClick={() => { setText(''); setAnalysis(null); setError('') }}>
-              Xóa nội dung
-            </button>
-            <p id="message-count" className="text-sm tabular-nums text-muted">
-              {length} / 2.000 ký tự
-            </p>
           </div>
         </form>
-
-        <section
-          className="result-panel min-w-0 border border-line border-l-4 bg-panel p-5 sm:p-6"
-          data-risk={analysis?.risk}
-          aria-labelledby="result-title"
-          aria-busy={pending}
-          aria-live="polite"
-        >
-          <h2 id="result-title" className="mb-4 text-sm font-semibold text-muted">Kết quả phân tích</h2>
-          {analysis && <Result analysis={analysis} />}
-          {error && <p role="alert">{error}</p>}
-          {pending && <p role="status">Đang lấy kết quả từ mô hình…</p>}
-          {!analysis && !error && !pending && (
-            <p className="leading-relaxed text-muted">
-              Kết quả hiển thị mức cảnh báo, điểm mô hình và cách xác minh tin nhắn. Baseline còn giải thích các cụm ký tự ảnh hưởng đến điểm.
-            </p>
-          )}
-        </section>
       </div>
-    </section>
-  )
+      {!analysis && !pending && !error && !initialText && <Samples kind={language} onPick={value=>{
+        edit(value)
+        document.getElementById('message')?.focus()
+      }} />}
+      <section ref={resultBox} className="result-panel" hidden={!analysis && !pending && !error}
+        data-risk={analysis?.risk} aria-label="Kết quả phân tích" aria-busy={pending} aria-live="polite">
+        {analysis && <Result analysis={analysis} />}
+        {error && <p role="alert">{error}</p>}
+        {pending && <p role="status">Đang lấy kết quả từ mô hình…</p>}
+      </section>
+    </div>
+  </>
 }

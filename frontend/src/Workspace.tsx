@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import Analysis from './Analysis'
 
 const sections = { analyze: 'Phân tích', history: 'Lịch sử', dashboard: 'Thống kê', models: 'Mô hình AI' }
@@ -142,7 +142,7 @@ function Dashboard() {
   </>
 }
 
-type ModelEvents = { onModelChange?: () => void }
+type ModelEvents = { onModelChange?: () => void; system?: ReactNode }
 
 function Models({ onModelChange }: ModelEvents) {
   const { data, status, refresh } = useData<{ items: Report[]; selected: string; refit: boolean }>('models')
@@ -194,32 +194,33 @@ function Models({ onModelChange }: ModelEvents) {
   </>
 }
 
-export default function Workspace({ onModelChange, bilingual, demo = false }: ModelEvents & { demo?: boolean; bilingual?: boolean }) {
+export default function Workspace({ system, onModelChange, bilingual, demo = false }: ModelEvents & { demo?: boolean; bilingual?: boolean }) {
   const [section, setSection] = useState<keyof typeof sections>('analyze')
   const [save, setSave] = useState(false)
-  if (demo) return <div className="space-y-6">
-    <p className="border-l-2 border-accent pl-3 text-sm text-muted">
-      Bản demo cục bộ · Tin nhắn tiếng Việt và URL. Không lưu lịch sử.
-    </p>
-    <Analysis demo />
-  </div>
-  return <div className="space-y-6">
-    <nav aria-label="Chức năng" className="flex flex-wrap gap-x-6 gap-y-2 border-b border-line">
-      {(Object.keys(sections) as Array<keyof typeof sections>).map(key =>
-        <button key={key} aria-current={section === key ? 'page' : undefined} onClick={() => setSection(key)}
-          className="border-b-2 border-transparent pb-3 font-semibold aria-current:border-accent aria-current:text-accent">
-          {sections[key]}
-        </button>)}
-    </nav>
-    {section === 'analyze' ? <>
-      <label className="flex items-start gap-3 text-sm text-muted">
-        <input type="checkbox" checked={save} onChange={event => setSave(event.target.checked)} className="mt-1 accent-accent" />
-        Lưu kết quả trong 30 ngày cho trình duyệt này. Không lưu nội dung, URL hay ảnh.
-      </label>
-      <Analysis save={save} bilingual={bilingual} />
-    </> : <>
-      <h1 className="font-display text-4xl font-bold">{sections[section]}</h1>
-      {section === 'history' ? <History /> : section === 'dashboard' ? <Dashboard /> : <Models onModelChange={onModelChange} />}
-    </>}
+  const active = demo ? 'analyze' : section
+  return <div className="site">
+    <header className="mast">
+      <div className="wrap">
+        <div className="brand"><img src="/shield.svg" width="35" height="35" alt="" />VietShield <span>AI</span></div>
+        {!demo && <nav aria-label="Chức năng">
+          {(Object.keys(sections) as Array<keyof typeof sections>).map(key =>
+            <button key={key} aria-current={section === key ? 'page' : undefined} onClick={() => setSection(key)}>
+              {sections[key]}
+            </button>)}
+        </nav>}
+        {system}
+      </div>
+    </header>
+    <main className="wrap">
+      {active === 'analyze' ? <Analysis save={!demo && save} onSave={setSave} bilingual={bilingual} demo={demo} /> :
+        <div className="space-y-6 records">
+          <h1>{sections[active]}</h1>
+          {active === 'history' ? <History /> : active === 'dashboard' ? <Dashboard /> : <Models onModelChange={onModelChange} />}
+        </div>}
+    </main>
+    <footer className="wrap">
+      <span>VietShield AI 1.0.0{demo ? ' · Bản demo cục bộ' : ''}</span>
+      <a href="/docs" target="_blank" rel="noreferrer">Tài liệu API ↗</a>
+    </footer>
   </div>
 }
