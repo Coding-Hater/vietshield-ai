@@ -1,0 +1,1202 @@
+{
+  "candidate": "stop_c5",
+  "candidate_sha256": "09685026228c3e21299ab1dc15f1897dcc283e341a4ef62ae9b3b01a8c73826e",
+  "cutoff": 0.5,
+  "seed": 42,
+  "sklearn": "1.9.1",
+  "sources": {
+    "digit_normalized": 289,
+    "email": 50000,
+    "hashes": {
+      "sample_300.csv": "145f70c4b0fa86bc78176083f24afd0a765a9f183325de687b26633b32a62f80",
+      "vi-email-v1.zip": "36929cb58bc557145f0532ae6d29ed20ed8c0c7992f06d2abdf49935a14e407f",
+      "vi-lex-LICENSE": "27403c9741017239dc227eab9d6118c7c0569b199b42a853bd4ffbca898b1007",
+      "vi-lex-stopwords-vi.txt": "5ccac2cedf1fe2448c1d1068be7fff1b801c6d75268e6fd7f1d1cb7cf9f0eb16"
+    },
+    "matched_prior": 214,
+    "single_words": 253,
+    "unique_email": 3027,
+    "unlabelled": 300
+  },
+  "v4_lock": "283d33459eec56fb48921e56e2ad31c7f2f26830be98ea92d69ac416d1047261",
+  "validation": {
+    "stop_c1": {
+      "dev": {
+        "accuracy": 0.9550561797752809,
+        "errors": {
+          "marked_long": {
+            "fn": 7,
+            "fp": 2,
+            "negative": 176,
+            "positive": 36
+          },
+          "marked_short": {
+            "fn": 13,
+            "fp": 10,
+            "negative": 450,
+            "positive": 33
+          },
+          "unmarked_short": {
+            "negative": 15,
+            "positive": 2
+          }
+        },
+        "macro_f1": 0.8681939141501793,
+        "matrix": [
+          [
+            629,
+            12
+          ],
+          [
+            20,
+            51
+          ]
+        ],
+        "positive_f1": 0.7611940298507462,
+        "positive_precision": 0.8095238095238095,
+        "positive_recall": 0.7183098591549296,
+        "zero_vectors": 0
+      },
+      "en_dev": {
+        "accuracy": 0.983453981385729,
+        "errors": {
+          "marked_long": {
+            "negative": 11
+          },
+          "marked_short": {
+            "negative": 15
+          },
+          "unmarked_long": {
+            "fn": 8,
+            "fp": 3,
+            "negative": 373,
+            "positive": 79
+          },
+          "unmarked_short": {
+            "fp": 5,
+            "negative": 483,
+            "positive": 6
+          }
+        },
+        "macro_f1": 0.948406029078298,
+        "matrix": [
+          [
+            874,
+            8
+          ],
+          [
+            8,
+            77
+          ]
+        ],
+        "positive_f1": 0.9058823529411765,
+        "positive_precision": 0.9058823529411765,
+        "positive_recall": 0.9058823529411765,
+        "zero_vectors": 0
+      },
+      "old_dev": {
+        "accuracy": 0.9336283185840708,
+        "errors": {
+          "marked_long": {
+            "fn": 2,
+            "fp": 14,
+            "negative": 140,
+            "positive": 84
+          },
+          "marked_short": {
+            "fp": 1,
+            "negative": 8,
+            "positive": 7
+          },
+          "unmarked_long": {
+            "fn": 2,
+            "fp": 11,
+            "negative": 165,
+            "positive": 35
+          },
+          "unmarked_short": {
+            "negative": 7,
+            "positive": 6
+          }
+        },
+        "macro_f1": 0.9232806028922533,
+        "matrix": [
+          [
+            294,
+            26
+          ],
+          [
+            4,
+            128
+          ]
+        ],
+        "positive_f1": 0.8951048951048951,
+        "positive_precision": 0.8311688311688312,
+        "positive_recall": 0.9696969696969697,
+        "zero_vectors": 0
+      },
+      "without_original": {
+        "accuracy": 0.40486725663716816,
+        "errors": {
+          "marked_long": {
+            "fn": 45,
+            "fp": 118,
+            "negative": 140,
+            "positive": 84
+          },
+          "marked_short": {
+            "fn": 3,
+            "fp": 1,
+            "negative": 8,
+            "positive": 7
+          },
+          "unmarked_long": {
+            "fn": 23,
+            "fp": 74,
+            "negative": 165,
+            "positive": 35
+          },
+          "unmarked_short": {
+            "fn": 5,
+            "negative": 7,
+            "positive": 6
+          }
+        },
+        "macro_f1": 0.3898114552124579,
+        "matrix": [
+          [
+            127,
+            193
+          ],
+          [
+            76,
+            56
+          ]
+        ],
+        "positive_f1": 0.29396325459317585,
+        "positive_precision": 0.2248995983935743,
+        "positive_recall": 0.42424242424242425,
+        "zero_vectors": 0
+      },
+      "without_spam": {
+        "accuracy": 0.8426966292134831,
+        "errors": {
+          "marked_long": {
+            "fn": 6,
+            "fp": 50,
+            "negative": 176,
+            "positive": 36
+          },
+          "marked_short": {
+            "fn": 16,
+            "fp": 38,
+            "negative": 450,
+            "positive": 33
+          },
+          "unmarked_short": {
+            "fn": 2,
+            "negative": 15,
+            "positive": 2
+          }
+        },
+        "macro_f1": 0.6821783283115723,
+        "matrix": [
+          [
+            553,
+            88
+          ],
+          [
+            24,
+            47
+          ]
+        ],
+        "positive_f1": 0.4563106796116505,
+        "positive_precision": 0.34814814814814815,
+        "positive_recall": 0.6619718309859155,
+        "zero_vectors": 0
+      }
+    },
+    "stop_c2": {
+      "dev": {
+        "accuracy": 0.9578651685393258,
+        "errors": {
+          "marked_long": {
+            "fn": 7,
+            "fp": 1,
+            "negative": 176,
+            "positive": 36
+          },
+          "marked_short": {
+            "fn": 13,
+            "fp": 8,
+            "negative": 450,
+            "positive": 33
+          },
+          "unmarked_short": {
+            "fn": 1,
+            "negative": 15,
+            "positive": 2
+          }
+        },
+        "macro_f1": 0.873023421709666,
+        "matrix": [
+          [
+            632,
+            9
+          ],
+          [
+            21,
+            50
+          ]
+        ],
+        "positive_f1": 0.7692307692307693,
+        "positive_precision": 0.847457627118644,
+        "positive_recall": 0.704225352112676,
+        "zero_vectors": 0
+      },
+      "en_dev": {
+        "accuracy": 0.984488107549121,
+        "errors": {
+          "marked_long": {
+            "negative": 11
+          },
+          "marked_short": {
+            "negative": 15
+          },
+          "unmarked_long": {
+            "fn": 9,
+            "fp": 2,
+            "negative": 373,
+            "positive": 79
+          },
+          "unmarked_short": {
+            "fp": 4,
+            "negative": 483,
+            "positive": 6
+          }
+        },
+        "macro_f1": 0.9508453381861066,
+        "matrix": [
+          [
+            876,
+            6
+          ],
+          [
+            9,
+            76
+          ]
+        ],
+        "positive_f1": 0.9101796407185628,
+        "positive_precision": 0.926829268292683,
+        "positive_recall": 0.8941176470588236,
+        "zero_vectors": 0
+      },
+      "old_dev": {
+        "accuracy": 0.9469026548672567,
+        "errors": {
+          "marked_long": {
+            "fn": 2,
+            "fp": 9,
+            "negative": 140,
+            "positive": 84
+          },
+          "marked_short": {
+            "fp": 1,
+            "negative": 8,
+            "positive": 7
+          },
+          "unmarked_long": {
+            "fn": 2,
+            "fp": 10,
+            "negative": 165,
+            "positive": 35
+          },
+          "unmarked_short": {
+            "negative": 7,
+            "positive": 6
+          }
+        },
+        "macro_f1": 0.9379120879120879,
+        "matrix": [
+          [
+            300,
+            20
+          ],
+          [
+            4,
+            128
+          ]
+        ],
+        "positive_f1": 0.9142857142857143,
+        "positive_precision": 0.8648648648648649,
+        "positive_recall": 0.9696969696969697,
+        "zero_vectors": 0
+      },
+      "without_original": {
+        "accuracy": 0.415929203539823,
+        "errors": {
+          "marked_long": {
+            "fn": 46,
+            "fp": 115,
+            "negative": 140,
+            "positive": 84
+          },
+          "marked_short": {
+            "fn": 3,
+            "fp": 1,
+            "negative": 8,
+            "positive": 7
+          },
+          "unmarked_long": {
+            "fn": 25,
+            "fp": 69,
+            "negative": 165,
+            "positive": 35
+          },
+          "unmarked_short": {
+            "fn": 5,
+            "negative": 7,
+            "positive": 6
+          }
+        },
+        "macro_f1": 0.39605223200728823,
+        "matrix": [
+          [
+            135,
+            185
+          ],
+          [
+            79,
+            53
+          ]
+        ],
+        "positive_f1": 0.2864864864864865,
+        "positive_precision": 0.22268907563025211,
+        "positive_recall": 0.4015151515151515,
+        "zero_vectors": 0
+      },
+      "without_spam": {
+        "accuracy": 0.8609550561797753,
+        "errors": {
+          "marked_long": {
+            "fn": 6,
+            "fp": 42,
+            "negative": 176,
+            "positive": 36
+          },
+          "marked_short": {
+            "fn": 16,
+            "fp": 33,
+            "negative": 450,
+            "positive": 33
+          },
+          "unmarked_short": {
+            "fn": 2,
+            "negative": 15,
+            "positive": 2
+          }
+        },
+        "macro_f1": 0.7033121056641258,
+        "matrix": [
+          [
+            566,
+            75
+          ],
+          [
+            24,
+            47
+          ]
+        ],
+        "positive_f1": 0.48704663212435234,
+        "positive_precision": 0.38524590163934425,
+        "positive_recall": 0.6619718309859155,
+        "zero_vectors": 0
+      }
+    },
+    "stop_c4": {
+      "dev": {
+        "accuracy": 0.9592696629213483,
+        "errors": {
+          "marked_long": {
+            "fn": 7,
+            "fp": 1,
+            "negative": 176,
+            "positive": 36
+          },
+          "marked_short": {
+            "fn": 13,
+            "fp": 7,
+            "negative": 450,
+            "positive": 33
+          },
+          "unmarked_short": {
+            "fn": 1,
+            "negative": 15,
+            "positive": 2
+          }
+        },
+        "macro_f1": 0.876399988027895,
+        "matrix": [
+          [
+            633,
+            8
+          ],
+          [
+            21,
+            50
+          ]
+        ],
+        "positive_f1": 0.7751937984496124,
+        "positive_precision": 0.8620689655172413,
+        "positive_recall": 0.704225352112676,
+        "zero_vectors": 0
+      },
+      "en_dev": {
+        "accuracy": 0.984488107549121,
+        "errors": {
+          "marked_long": {
+            "negative": 11
+          },
+          "marked_short": {
+            "negative": 15
+          },
+          "unmarked_long": {
+            "fn": 9,
+            "fp": 2,
+            "negative": 373,
+            "positive": 79
+          },
+          "unmarked_short": {
+            "fp": 4,
+            "negative": 483,
+            "positive": 6
+          }
+        },
+        "macro_f1": 0.9508453381861066,
+        "matrix": [
+          [
+            876,
+            6
+          ],
+          [
+            9,
+            76
+          ]
+        ],
+        "positive_f1": 0.9101796407185628,
+        "positive_precision": 0.926829268292683,
+        "positive_recall": 0.8941176470588236,
+        "zero_vectors": 0
+      },
+      "old_dev": {
+        "accuracy": 0.9469026548672567,
+        "errors": {
+          "marked_long": {
+            "fn": 3,
+            "fp": 9,
+            "negative": 140,
+            "positive": 84
+          },
+          "marked_short": {
+            "fp": 1,
+            "negative": 8,
+            "positive": 7
+          },
+          "unmarked_long": {
+            "fn": 2,
+            "fp": 9,
+            "negative": 165,
+            "positive": 35
+          },
+          "unmarked_short": {
+            "negative": 7,
+            "positive": 6
+          }
+        },
+        "macro_f1": 0.9376652033006183,
+        "matrix": [
+          [
+            301,
+            19
+          ],
+          [
+            5,
+            127
+          ]
+        ],
+        "positive_f1": 0.9136690647482014,
+        "positive_precision": 0.8698630136986302,
+        "positive_recall": 0.9621212121212122,
+        "zero_vectors": 0
+      },
+      "without_original": {
+        "accuracy": 0.4424778761061947,
+        "errors": {
+          "marked_long": {
+            "fn": 47,
+            "fp": 113,
+            "negative": 140,
+            "positive": 84
+          },
+          "marked_short": {
+            "fn": 3,
+            "fp": 1,
+            "negative": 8,
+            "positive": 7
+          },
+          "unmarked_long": {
+            "fn": 26,
+            "fp": 57,
+            "negative": 165,
+            "positive": 35
+          },
+          "unmarked_short": {
+            "fn": 5,
+            "negative": 7,
+            "positive": 6
+          }
+        },
+        "macro_f1": 0.41497688751926043,
+        "matrix": [
+          [
+            149,
+            171
+          ],
+          [
+            81,
+            51
+          ]
+        ],
+        "positive_f1": 0.288135593220339,
+        "positive_precision": 0.22972972972972974,
+        "positive_recall": 0.38636363636363635,
+        "zero_vectors": 0
+      },
+      "without_spam": {
+        "accuracy": 0.8637640449438202,
+        "errors": {
+          "marked_long": {
+            "fn": 6,
+            "fp": 40,
+            "negative": 176,
+            "positive": 36
+          },
+          "marked_short": {
+            "fn": 18,
+            "fp": 31,
+            "negative": 450,
+            "positive": 33
+          },
+          "unmarked_short": {
+            "fn": 2,
+            "negative": 15,
+            "positive": 2
+          }
+        },
+        "macro_f1": 0.701433950518548,
+        "matrix": [
+          [
+            570,
+            71
+          ],
+          [
+            26,
+            45
+          ]
+        ],
+        "positive_f1": 0.48128342245989303,
+        "positive_precision": 0.3879310344827586,
+        "positive_recall": 0.6338028169014085,
+        "zero_vectors": 0
+      }
+    },
+    "stop_c5": {
+      "dev": {
+        "accuracy": 0.9606741573033708,
+        "errors": {
+          "marked_long": {
+            "fn": 7,
+            "negative": 176,
+            "positive": 36
+          },
+          "marked_short": {
+            "fn": 13,
+            "fp": 7,
+            "negative": 450,
+            "positive": 33
+          },
+          "unmarked_short": {
+            "fn": 1,
+            "negative": 15,
+            "positive": 2
+          }
+        },
+        "macro_f1": 0.8798225308641976,
+        "matrix": [
+          [
+            634,
+            7
+          ],
+          [
+            21,
+            50
+          ]
+        ],
+        "positive_f1": 0.78125,
+        "positive_precision": 0.8771929824561403,
+        "positive_recall": 0.704225352112676,
+        "zero_vectors": 0
+      },
+      "en_dev": {
+        "accuracy": 0.984488107549121,
+        "errors": {
+          "marked_long": {
+            "negative": 11
+          },
+          "marked_short": {
+            "negative": 15
+          },
+          "unmarked_long": {
+            "fn": 9,
+            "fp": 2,
+            "negative": 373,
+            "positive": 79
+          },
+          "unmarked_short": {
+            "fp": 4,
+            "negative": 483,
+            "positive": 6
+          }
+        },
+        "macro_f1": 0.9508453381861066,
+        "matrix": [
+          [
+            876,
+            6
+          ],
+          [
+            9,
+            76
+          ]
+        ],
+        "positive_f1": 0.9101796407185628,
+        "positive_precision": 0.926829268292683,
+        "positive_recall": 0.8941176470588236,
+        "zero_vectors": 0
+      },
+      "old_dev": {
+        "accuracy": 0.9446902654867256,
+        "errors": {
+          "marked_long": {
+            "fn": 4,
+            "fp": 9,
+            "negative": 140,
+            "positive": 84
+          },
+          "marked_short": {
+            "fp": 1,
+            "negative": 8,
+            "positive": 7
+          },
+          "unmarked_long": {
+            "fn": 2,
+            "fp": 9,
+            "negative": 165,
+            "positive": 35
+          },
+          "unmarked_short": {
+            "negative": 7,
+            "positive": 6
+          }
+        },
+        "macro_f1": 0.9349374420626558,
+        "matrix": [
+          [
+            301,
+            19
+          ],
+          [
+            6,
+            126
+          ]
+        ],
+        "positive_f1": 0.9097472924187726,
+        "positive_precision": 0.8689655172413793,
+        "positive_recall": 0.9545454545454546,
+        "zero_vectors": 0
+      },
+      "without_original": {
+        "accuracy": 0.4424778761061947,
+        "errors": {
+          "marked_long": {
+            "fn": 47,
+            "fp": 113,
+            "negative": 140,
+            "positive": 84
+          },
+          "marked_short": {
+            "fn": 3,
+            "fp": 1,
+            "negative": 8,
+            "positive": 7
+          },
+          "unmarked_long": {
+            "fn": 26,
+            "fp": 57,
+            "negative": 165,
+            "positive": 35
+          },
+          "unmarked_short": {
+            "fn": 5,
+            "negative": 7,
+            "positive": 6
+          }
+        },
+        "macro_f1": 0.41497688751926043,
+        "matrix": [
+          [
+            149,
+            171
+          ],
+          [
+            81,
+            51
+          ]
+        ],
+        "positive_f1": 0.288135593220339,
+        "positive_precision": 0.22972972972972974,
+        "positive_recall": 0.38636363636363635,
+        "zero_vectors": 0
+      },
+      "without_spam": {
+        "accuracy": 0.8665730337078652,
+        "errors": {
+          "marked_long": {
+            "fn": 6,
+            "fp": 39,
+            "negative": 176,
+            "positive": 36
+          },
+          "marked_short": {
+            "fn": 19,
+            "fp": 29,
+            "negative": 450,
+            "positive": 33
+          },
+          "unmarked_short": {
+            "fn": 2,
+            "negative": 15,
+            "positive": 2
+          }
+        },
+        "macro_f1": 0.7021615742636601,
+        "matrix": [
+          [
+            573,
+            68
+          ],
+          [
+            27,
+            44
+          ]
+        ],
+        "positive_f1": 0.4808743169398907,
+        "positive_precision": 0.39285714285714285,
+        "positive_recall": 0.6197183098591549,
+        "zero_vectors": 0
+      }
+    },
+    "stop_c7": {
+      "dev": {
+        "accuracy": 0.9606741573033708,
+        "errors": {
+          "marked_long": {
+            "fn": 7,
+            "negative": 176,
+            "positive": 36
+          },
+          "marked_short": {
+            "fn": 13,
+            "fp": 7,
+            "negative": 450,
+            "positive": 33
+          },
+          "unmarked_short": {
+            "fn": 1,
+            "negative": 15,
+            "positive": 2
+          }
+        },
+        "macro_f1": 0.8798225308641976,
+        "matrix": [
+          [
+            634,
+            7
+          ],
+          [
+            21,
+            50
+          ]
+        ],
+        "positive_f1": 0.78125,
+        "positive_precision": 0.8771929824561403,
+        "positive_recall": 0.704225352112676,
+        "zero_vectors": 0
+      },
+      "en_dev": {
+        "accuracy": 0.984488107549121,
+        "errors": {
+          "marked_long": {
+            "negative": 11
+          },
+          "marked_short": {
+            "negative": 15
+          },
+          "unmarked_long": {
+            "fn": 9,
+            "fp": 2,
+            "negative": 373,
+            "positive": 79
+          },
+          "unmarked_short": {
+            "fp": 4,
+            "negative": 483,
+            "positive": 6
+          }
+        },
+        "macro_f1": 0.9508453381861066,
+        "matrix": [
+          [
+            876,
+            6
+          ],
+          [
+            9,
+            76
+          ]
+        ],
+        "positive_f1": 0.9101796407185628,
+        "positive_precision": 0.926829268292683,
+        "positive_recall": 0.8941176470588236,
+        "zero_vectors": 0
+      },
+      "old_dev": {
+        "accuracy": 0.9446902654867256,
+        "errors": {
+          "marked_long": {
+            "fn": 4,
+            "fp": 9,
+            "negative": 140,
+            "positive": 84
+          },
+          "marked_short": {
+            "fp": 1,
+            "negative": 8,
+            "positive": 7
+          },
+          "unmarked_long": {
+            "fn": 2,
+            "fp": 9,
+            "negative": 165,
+            "positive": 35
+          },
+          "unmarked_short": {
+            "negative": 7,
+            "positive": 6
+          }
+        },
+        "macro_f1": 0.9349374420626558,
+        "matrix": [
+          [
+            301,
+            19
+          ],
+          [
+            6,
+            126
+          ]
+        ],
+        "positive_f1": 0.9097472924187726,
+        "positive_precision": 0.8689655172413793,
+        "positive_recall": 0.9545454545454546,
+        "zero_vectors": 0
+      },
+      "without_original": {
+        "accuracy": 0.4424778761061947,
+        "errors": {
+          "marked_long": {
+            "fn": 48,
+            "fp": 113,
+            "negative": 140,
+            "positive": 84
+          },
+          "marked_short": {
+            "fn": 3,
+            "fp": 1,
+            "negative": 8,
+            "positive": 7
+          },
+          "unmarked_long": {
+            "fn": 26,
+            "fp": 56,
+            "negative": 165,
+            "positive": 35
+          },
+          "unmarked_short": {
+            "fn": 5,
+            "negative": 7,
+            "positive": 6
+          }
+        },
+        "macro_f1": 0.4137845849802372,
+        "matrix": [
+          [
+            150,
+            170
+          ],
+          [
+            82,
+            50
+          ]
+        ],
+        "positive_f1": 0.2840909090909091,
+        "positive_precision": 0.22727272727272727,
+        "positive_recall": 0.3787878787878788,
+        "zero_vectors": 0
+      },
+      "without_spam": {
+        "accuracy": 0.8707865168539326,
+        "errors": {
+          "marked_long": {
+            "fn": 7,
+            "fp": 36,
+            "negative": 176,
+            "positive": 36
+          },
+          "marked_short": {
+            "fn": 19,
+            "fp": 28,
+            "negative": 450,
+            "positive": 33
+          },
+          "unmarked_short": {
+            "fn": 2,
+            "negative": 15,
+            "positive": 2
+          }
+        },
+        "macro_f1": 0.7046548956661316,
+        "matrix": [
+          [
+            577,
+            64
+          ],
+          [
+            28,
+            43
+          ]
+        ],
+        "positive_f1": 0.48314606741573035,
+        "positive_precision": 0.40186915887850466,
+        "positive_recall": 0.6056338028169014,
+        "zero_vectors": 0
+      }
+    },
+    "v4": {
+      "dev": {
+        "accuracy": 0.9634831460674157,
+        "errors": {
+          "marked_long": {
+            "fn": 7,
+            "negative": 176,
+            "positive": 36
+          },
+          "marked_short": {
+            "fn": 13,
+            "fp": 5,
+            "negative": 450,
+            "positive": 33
+          },
+          "unmarked_short": {
+            "fn": 1,
+            "negative": 15,
+            "positive": 2
+          }
+        },
+        "macro_f1": 0.8868099885049037,
+        "matrix": [
+          [
+            636,
+            5
+          ],
+          [
+            21,
+            50
+          ]
+        ],
+        "positive_f1": 0.7936507936507936,
+        "positive_precision": 0.9090909090909091,
+        "positive_recall": 0.704225352112676,
+        "zero_vectors": 0
+      },
+      "en_dev": {
+        "accuracy": 0.983453981385729,
+        "errors": {
+          "marked_long": {
+            "negative": 11
+          },
+          "marked_short": {
+            "negative": 15
+          },
+          "unmarked_long": {
+            "fn": 10,
+            "fp": 2,
+            "negative": 373,
+            "positive": 79
+          },
+          "unmarked_short": {
+            "fp": 4,
+            "negative": 483,
+            "positive": 6
+          }
+        },
+        "macro_f1": 0.9472823420378347,
+        "matrix": [
+          [
+            876,
+            6
+          ],
+          [
+            10,
+            75
+          ]
+        ],
+        "positive_f1": 0.9036144578313253,
+        "positive_precision": 0.9259259259259259,
+        "positive_recall": 0.8823529411764706,
+        "zero_vectors": 0
+      },
+      "old_dev": {
+        "accuracy": 0.9491150442477876,
+        "errors": {
+          "marked_long": {
+            "fn": 2,
+            "fp": 9,
+            "negative": 140,
+            "positive": 84
+          },
+          "marked_short": {
+            "fp": 1,
+            "negative": 8,
+            "positive": 7
+          },
+          "unmarked_long": {
+            "fn": 2,
+            "fp": 9,
+            "negative": 165,
+            "positive": 35
+          },
+          "unmarked_short": {
+            "negative": 7,
+            "positive": 6
+          }
+        },
+        "macro_f1": 0.9403813620071684,
+        "matrix": [
+          [
+            301,
+            19
+          ],
+          [
+            4,
+            128
+          ]
+        ],
+        "positive_f1": 0.9175627240143369,
+        "positive_precision": 0.8707482993197279,
+        "positive_recall": 0.9696969696969697,
+        "zero_vectors": 0
+      },
+      "without_original": {
+        "accuracy": 0.42920353982300885,
+        "errors": {
+          "marked_long": {
+            "fn": 48,
+            "fp": 113,
+            "negative": 140,
+            "positive": 84
+          },
+          "marked_short": {
+            "fn": 3,
+            "fp": 1,
+            "negative": 8,
+            "positive": 7
+          },
+          "unmarked_long": {
+            "fn": 26,
+            "fp": 62,
+            "negative": 165,
+            "positive": 35
+          },
+          "unmarked_short": {
+            "fn": 5,
+            "negative": 7,
+            "positive": 6
+          }
+        },
+        "macro_f1": 0.40340106820553745,
+        "matrix": [
+          [
+            144,
+            176
+          ],
+          [
+            82,
+            50
+          ]
+        ],
+        "positive_f1": 0.27932960893854747,
+        "positive_precision": 0.22123893805309736,
+        "positive_recall": 0.3787878787878788,
+        "zero_vectors": 0
+      },
+      "without_spam": {
+        "accuracy": 0.8103932584269663,
+        "errors": {
+          "marked_long": {
+            "fn": 7,
+            "fp": 46,
+            "negative": 176,
+            "positive": 36
+          },
+          "marked_short": {
+            "fn": 18,
+            "fp": 62,
+            "negative": 450,
+            "positive": 33
+          },
+          "unmarked_short": {
+            "fn": 2,
+            "negative": 15,
+            "positive": 2
+          }
+        },
+        "macro_f1": 0.6411062530103837,
+        "matrix": [
+          [
+            533,
+            108
+          ],
+          [
+            27,
+            44
+          ]
+        ],
+        "positive_f1": 0.39461883408071746,
+        "positive_precision": 0.2894736842105263,
+        "positive_recall": 0.6197183098591549,
+        "zero_vectors": 0
+      }
+    }
+  }
+}

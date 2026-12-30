@@ -82,6 +82,8 @@ PhoBERT v3 improved on the first wave and declined on the second. Both 95% paire
 
 ### Vietnamese and English experiment
 
+**[Cross-source validation](docs/TRANSFER.md)** — Holding out each Vietnamese training source in turn, mean validation Macro-F1 rose from 52.23% to 55.86%. Most gains came from fewer false positives. Both Vietnamese validation scores fell with joint training. The candidate remains offline and untested on independent fraud data.
+
 **[Vietnamese evaluation and English alerts](docs/V4_FOLLOWUP.md)** — Macro-F1 for v2 / v3 / v4 was 70.29% / 64.83% / 61.97% on 41 external groups and 14.83% / 85.49% / 89.49% on 712 held-out ham/spam groups from a source used to train v3 and v4. Select English in the v4 form to use the 0.39 and 0.75 cutoffs chosen on UCI validation. Their three risk levels still need independent evaluation.
 
 [TF-IDF v4 and error analysis](docs/BILINGUAL.md) adds the UCI SMS Spam Collection (CC BY 4.0). Validation Macro-F1 rose from 93.72% to 94.04% on the original Vietnamese source, 87.98% to 88.68% on Vietnamese ham/spam and 87.12% to 94.73% on English UCI spam. These validation sets informed selection. On [967 held-out UCI groups](docs/V4_TEST.json), Macro-F1 rose from 87.63% to 96.32%. This measures English spam within the same source. The separate Vietnamese comparison reuses existing evaluation sets. With verified local weights, select v4 under **Mô hình AI**. The default remains v2. [Personal SMS intake](docs/FIELD_SMS.md) closed without submissions.

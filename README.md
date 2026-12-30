@@ -72,6 +72,8 @@ PhoBERT v3 cải thiện ở đợt đầu nhưng giảm ở đợt mới. Cả 
 
 ### Thử nghiệm song ngữ Việt – Anh
 
+**[Thử nghiệm chuyển nguồn](docs/TRANSFER.md)** — Khi lần lượt bỏ một nguồn Việt khỏi train, Macro-F1 trung bình trên hai validation tăng từ 52,23% lên 55,86%. Ứng viên giảm báo nhầm nhưng giảm điểm trên cả hai validation Việt khi học chung. Chưa triển khai hoặc chấm test.
+
 **[Đánh giá v4 trên tiếng Việt](docs/V4_FOLLOWUP.md)** — Macro-F1 v2 / v3 / v4 đạt 70,29% / 64,83% / 61,97% trên 41 nhóm ngoài nguồn và 14,83% / 85,49% / 89,49% trên 712 nhóm ham/spam cùng nguồn với dữ liệu học của v3 và v4. Chọn tiếng Anh trong biểu mẫu v4 để dùng ngưỡng 0,39 và 0,75 chọn trên validation UCI.
 
 [TF-IDF v4 và phân tích lỗi](docs/BILINGUAL.md) dùng thêm SMS Spam Collection của UCI (CC BY 4.0). Macro-F1 validation của v3 → v4 đạt 93,72% → 94,04% trên Việt gốc, 87,98% → 88,68% trên Việt ham/spam và 87,12% → 94,73% trên Anh UCI. Nhãn Anh là spam. Trên [967 nhóm test UCI giữ riêng](docs/V4_TEST.json), Macro-F1 tăng từ 87,63% lên 96,32%. Có thể chọn v4 trong **Mô hình AI** khi có trọng số đã xác minh. Mặc định vẫn là v2. Kết quả này chưa chứng minh hiệu quả với lừa đảo tiếng Việt. [Thu thập cá nhân](docs/FIELD_SMS.md) đã dừng khi chưa nhận tin nào.
