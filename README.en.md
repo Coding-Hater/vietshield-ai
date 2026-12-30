@@ -4,7 +4,7 @@
 
 **Should I verify this Vietnamese message before acting on it?** VietShield flags suspicious SMS, explains which character fragments influenced the linear classifier, and suggests a next step. Its positive class includes both **spam and scams**, including advertising. A high score alone cannot establish fraud.
 
-[Defense slides in Vietnamese](docs/BAO_VE.pdf) · [Lightweight interface](docs/demo/quick.png) · [English SMS](docs/demo/bilingual.png)
+[Lightweight interface](docs/demo/quick.png) · [English SMS](docs/demo/bilingual.png)
 
 [Watch the walkthrough](docs/demo/vietshield.webm) · [OCR review](docs/demo/ocr.png) · [URL checks](docs/demo/url.png) · [Model comparison](docs/demo/models.png) · [Dashboard](docs/demo/dashboard.png)
 

@@ -6,7 +6,7 @@
 
 ## Demo 1.0.0
 
-[Slide bảo vệ](docs/BAO_VE.pdf) · [Kịch bản](docs/DEFENSE.md) · [Bản chạy nhanh](docs/demo/quick.png) · [SMS tiếng Anh](docs/demo/bilingual.png)
+[Kịch bản](docs/DEFENSE.md) · [Bản chạy nhanh](docs/demo/quick.png) · [SMS tiếng Anh](docs/demo/bilingual.png)
 
 [Xem bản ghi trên Chrome](docs/demo/vietshield.webm) · [URL](docs/demo/url.png) · [OCR](docs/demo/ocr.png) · [PhoBERT](docs/demo/phobert.png) · [Các phiên bản](docs/demo/models.png) · [Lịch sử](docs/demo/history.png) · [Thống kê](docs/demo/dashboard.png)
 
@@ -99,7 +99,7 @@ docker compose up --build --wait
 
 Mở [ứng dụng](http://localhost:8080). Bản clone dùng được chức năng URL thụ động. SMS cần [trọng số đã xác minh](docs/SMS_V2.md) ngoài Git. OCR và PhoBERT cần cài riêng. [Hướng dẫn chạy cục bộ và kiểm thử](docs/SETUP.md)
 
-[Kiến trúc](docs/ARCHITECTURE.md) · [Lộ trình](docs/ROADMAP.md) · [Báo cáo](docs/THESIS.md) · [Word](docs/VietShield-AI.docx) · [PDF](docs/VietShield-AI.pdf)
+[Kiến trúc](docs/ARCHITECTURE.md) · [Lộ trình](docs/ROADMAP.md) · [Báo cáo](docs/THESIS.md)
 
 <details>
 <summary>Tài liệu học tập và kế hoạch nhóm</summary>
