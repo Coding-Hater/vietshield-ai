@@ -1,5 +1,7 @@
 # Quy trình dữ liệu tin nhắn tiếng Việt
 
+**SMS do người nhận tự nguyện đóng góp** đi qua [quy trình đánh giá riêng](FIELD_SMS.md) và [phiếu thông tin](SMS_PARTICIPANT.md). Không đưa các tin này vào `intake.csv` hoặc lệnh `build` bên dưới. Quy trình CSV này dành cho nguồn có quyền tạo bản chia huấn luyện.
+
 Giai đoạn tuần 3–4 chuẩn bị tập dữ liệu nhị phân có nguồn gốc và bản chia cố định. Hai sinh viên gán nhãn độc lập, sau đó cùng giải quyết trường hợp cần xem xét. Công cụ chạy cục bộ và chỉ đọc các CSV do nhóm cung cấp.
 
 ## Nguồn công khai có sẵn

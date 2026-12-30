@@ -54,6 +54,8 @@ Compose giới hạn cổng công bố ở loopback. nginx phục vụ React và
 
 ## Bảo vệ dữ liệu và phân tích URL
 
+[SMS tự nguyện](FIELD_SMS.md) dùng lệnh Python riêng, không kết nối FastAPI, PostgreSQL hay lịch sử trình duyệt. Máy điều phối giữ hồ sơ và ánh xạ mã phiếu trong `data/private/field/`. Hai người chỉ nhận phiếu đã che riêng cho từng lượt. Bản xuất là ứng viên đánh giá cục bộ, cần đối chiếu trùng nguồn và khóa tập trước khi chấm.
+
 - URL là dữ liệu đầu vào. Luồng phân tích tuyệt đối không truy vấn DNS, gửi HTTP, theo chuyển hướng hay tạo liên kết bấm được từ URL nghi ngờ.
 - [Luồng OCR](URL_OCR.md) giới hạn dung lượng, kiểu tệp và số pixel. Ứng dụng đọc ảnh trong bộ nhớ.
 - Thiết kế lịch sử cần quyền truy cập, thời hạn lưu, xóa theo yêu cầu và hạn chế tối đa lưu nội dung gốc. Dữ liệu nhạy cảm không xuất hiện trong log hoặc artifact công khai.

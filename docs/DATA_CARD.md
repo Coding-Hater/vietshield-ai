@@ -2,6 +2,8 @@
 
 Các [nguồn đánh giá bổ sung](EXTERNAL.md#sms) được xử lý riêng, không bổ sung vào tập huấn luyện, validation hay test v2.
 
+[SMS tự nguyện](FIELD_SMS.md) có quy trình thu thập tại máy, duyệt riêng tư, hai lượt nhãn độc lập, kiểm tra bằng chứng và rút lại. Chưa thu thập mẫu thực địa qua quy trình này. Không gộp với các mẫu trích từ báo chí. Chỉ có quyền đánh giá tại máy, không huấn luyện hay chuyển lên Colab.
+
 [Bản chia v3](ADAPTATION.md) giữ nguyên v2 và bổ sung 3.558 nhóm ham/spam chưa chấm. Trong đó 2.134 nhóm dùng để học, 712 để chọn ứng viên và 712 để xác nhận. Dữ liệu bổ sung có nhãn và điều kiện sử dụng riêng.
 
 [reported-sms-v1](REPORTED_SMS.md) là tập đánh giá riêng gồm 14 tin lừa đảo theo nguồn và 7 tin đối chứng sau lọc. Không dùng mẫu này để huấn luyện hoặc chọn tham số. Bản chép từ nguồn công khai có thể đã được biên tập. Không có thẩm định độc lập của hai người.

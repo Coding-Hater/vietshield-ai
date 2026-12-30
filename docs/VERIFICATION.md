@@ -121,3 +121,9 @@ Pytest dữ liệu cục bộ đạt **80/80**. Kiểm tra logic lọc trùng, m
 Đã chấm TF-IDF và PhoBERT v2/v3, seed 17, 42 và 73, trên [đợt mở rộng](SMS_EXTENSION.md). Khóa ban đầu ở `6ba2fbf`. Phát hiện lỗi nhóm N06 sau khi chấm. Giữ [báo cáo ban đầu](SMS_EXTENSION_RESULTS.json), khóa [hiệu đính](SMS_EXTENSION_REVIEW.json) tại `48c3027` rồi chấm lại [20 nhóm](SMS_EXTENSION_R1_RESULTS.json). Không thay nhãn, bản chép, ngưỡng hay lựa chọn mô hình. Kết quả gộp sử dụng 21 nhóm cũ và 20 nhóm mới.
 
 Đã dựng riêng cả hai bản chia trong thư mục tạm và đối chiếu mã băm với khóa tương ứng. Kết quả trong `artifacts` khớp JSON chuẩn hóa đã công bố. Chạy `python -m pytest -q dataset_pipeline/tests` trên máy, **94/94 đạt**. Kiểm thử công khai kiểm tra số liệu và chuỗi mã băm, không tải bản chép hay trọng số.
+
+## Quy trình SMS tự nguyện
+
+- Trước thay đổi, 94 kiểm thử dữ liệu đạt. Sau khi thêm [19 ca kiểm thử](../dataset_pipeline/tests/test_field_sms.py), chạy `python -m pytest -q dataset_pipeline/tests` trên máy, **113/113 đạt**.
+- Đã thử `init`, `status` và từ chối `collect` tại terminal Windows trong thư mục tạm. Hủy trước khi đọc SMS, kiểm tra sổ vẫn rỗng. Các bước từ duyệt đến thu hồi sau xuất được kiểm thử tự động bằng token kỹ thuật, không phải tin nghiên cứu.
+- [Quy trình thực địa](FIELD_SMS.md) chưa chạy với người tham gia và hai người gán nhãn thực. Chưa có số liệu đồng thuận, mẫu thực địa hay kết quả mô hình trên nguồn này.

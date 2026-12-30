@@ -80,6 +80,8 @@ The independent evaluation now covers **41 groups** from public reports. The [se
 
 PhoBERT v3 improved on the first wave and declined on the second. Both 95% paired bootstrap intervals for the change on new groups include zero. The sample is small, only 9 of the new reports explicitly identify SMS as the channel, and labels lack independent review. The application still serves v2.
 
+The [offline field study workflow](docs/FIELD_SMS.md) supports voluntary consent, masking, separate annotation packets, adjudication and withdrawal. No participant messages have been collected through this workflow yet.
+
 **URL safety limitation.** On 18,993 eligible PhishVN records the rules flagged only 349 of 2,583 phishing URLs (13.51%). An unflagged link can still be dangerous. OCR has yet to be evaluated on consented SMS screenshots with human transcripts. [Offline checks](docs/EXTERNAL.md#url)
 
 ## Run the tests
