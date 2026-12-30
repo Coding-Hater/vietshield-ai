@@ -61,14 +61,14 @@ Giữ nguyên hai mô hình v2, loại nhóm trùng hoặc gần trùng với ng
 
 ### Thử trên SMS lừa đảo từ nguồn khác
 
-[So sánh ba seed](docs/MULTISEED.md) trên 21 nhóm chưa dùng để học hoặc chọn mô hình, gồm 14 tin lừa đảo theo nguồn và 7 tin đối chứng [trích từ tài liệu công khai](docs/REPORTED_SMS.md).
+Đã mở rộng từ 21 lên **42 nhóm** trích từ tài liệu công khai. [Đợt mới](docs/SMS_EXTENSION.md) có 12 tin lừa đảo theo nguồn và 9 đối chứng. Hai đợt dùng cùng ba cặp seed và ngưỡng 0,5, khóa trước khi chấm.
 
-| Macro-F1 trung bình | v2 | v3 | Chênh lệch, điểm phần trăm | Khoảng bootstrap 95% |
-|---|---:|---:|---:|---:|
-| TF-IDF | 65,41% | 55,53% | −9,88 | −37,59 đến +16,84 |
-| PhoBERT | 68,65% | 75,99% | +7,33 | −5,55 đến +21,68 |
+| Macro-F1 trung bình, v2 → v3 | [Đợt đầu, 21 nhóm](docs/MULTISEED.md) | 21 nhóm mới | Gộp 42 nhóm |
+|---|---:|---:|---:|
+| TF-IDF | 65,41% → 55,53% | 75,97% → 75,29% | 70,83% → 65,41% |
+| PhoBERT | 68,65% → 75,99% | 66,18% → 63,26% | 67,50% → 69,77% |
 
-PhoBERT v3 phát hiện 11/14 tin lừa đảo ở mỗi seed. TF-IDF v3 bỏ sót thêm một tin và báo nhầm thêm một tin. Cả hai khoảng đều chứa 0. Mẫu nhỏ, có thể đã qua biên tập và chưa được thẩm định nhãn độc lập. Ứng dụng giữ v2.
+PhoBERT v3 cải thiện ở đợt đầu nhưng giảm ở đợt mới. Cả hai khoảng bootstrap 95% cho chênh lệch trên nhóm mới đều chứa 0. Mẫu nhỏ, chỉ 9/21 nhóm mới được nguồn ghi rõ là SMS và chưa có hai người thẩm định nhãn độc lập. Ứng dụng giữ v2.
 
 **Giới hạn URL.** Luật thụ động chỉ cảnh báo 349/2.583 URL phishing (13,51%) trên [PhishVN](docs/EXTERNAL.md#url). Chưa thấy dấu hiệu vẫn có thể gặp trang giả mạo. OCR chưa được đánh giá trên ảnh SMS thực tế có bản chép tay.
 

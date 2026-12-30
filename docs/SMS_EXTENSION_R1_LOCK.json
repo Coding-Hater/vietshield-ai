@@ -1,0 +1,11 @@
+{
+  "evaluation_manifest_sha256": "1a3e85f5c3be39e9d1ccc4fd65ce745ce4d44d953cebf7bcd1d3b22484bea673",
+  "pilot_lock_sha256": "134915d007173b31689a43dfb802ebb9c0cc7a43baa8a0f251ea4004d3700f4e",
+  "pilot_result_sha256": "40c0ed40aa3373bfeaf2f0b790b3e58fd6f31412f5f420f50a1ac7405c4d7798",
+  "protocol_sha256": "6acacf5ca9f021ca6eccef38f13ca7ebf93f9649ae3e839f2467172c30165354",
+  "review_sha256": "c0cea7963673bb9613c93f920b26ef64448c6ff58a20b1df471ef2efea15e041",
+  "slices": {
+    "channel": "sms",
+    "grade": "A"
+  }
+}

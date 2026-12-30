@@ -23,6 +23,33 @@ OUTPUT = ms.OUTPUT.with_name(RELEASE.name + ".json")
 PILOT_LOCK = "134915d007173b31689a43dfb802ebb9c0cc7a43baa8a0f251ea4004d3700f4e"
 PILOT_RESULT = "40c0ed40aa3373bfeaf2f0b790b3e58fd6f31412f5f420f50a1ac7405c4d7798"
 SECTORS = {"finance", "public", "commerce", "telecom", "social"}
+REVIEW = DOCS / "SMS_EXTENSION_REVIEW.json"
+
+
+def paths(reviewed):
+    if reviewed:
+        return (RELEASE.with_name(RELEASE.name + "-r1"), DOCS / "SMS_EXTENSION_R1_SPLIT.json",
+                DOCS / "SMS_EXTENSION_R1_LOCK.json", OUTPUT.with_name(OUTPUT.stem + "-r1.json"))
+    return RELEASE, SPLIT, LOCK, OUTPUT
+
+
+def load_catalog(reviewed):
+    catalog = public_json(CATALOG)
+    if reviewed:
+        review = public_json(REVIEW)
+        initial = public_json(DOCS / "SMS_EXTENSION_RESULTS.json")
+        if (digest(encode(initial)) != review["initial_result_sha256"]
+                or digest(encode(catalog)) != public_json(SPLIT)["catalog_sha256"]):
+            raise ValueError("Đợt gốc không khớp bản hiệu đính.")
+        changes = review["changes"]
+        if not set(changes) <= {r["id"] for r in catalog}:
+            raise ValueError("Mã hiệu đính không tồn tại.")
+        for row in catalog:
+            patch = changes.get(row["id"], {})
+            if not set(patch) <= {"topic", "group", "evidence"}:
+                raise ValueError("Chỉ hiệu đính nhóm và diễn giải.")
+            row.update(patch)
+    return catalog
 
 
 def article(url):
@@ -63,8 +90,9 @@ def coverage(selected):
     return counts
 
 
-def prepare():
-    if RELEASE.exists():
+def prepare(reviewed=False):
+    release, split_path, lock_path, _ = paths(reviewed)
+    if release.exists():
         raise ValueError("Đã có bản phát hành. Không ghi đè.")
     selections = ms.check_selections()
     ms.verify_lock(PILOT_LOCK, selections)
@@ -74,7 +102,7 @@ def prepare():
     if (digest(encode(old_text)) != old_split["transcripts_sha256"]
             or set(old_text) != {r["id"] for r in old}):
         raise ValueError("Sai bản chép đợt đầu.")
-    catalog = public_json(CATALOG)
+    catalog = load_catalog(reviewed)
     validate_catalog(catalog, old)
     transcripts = public_json(TRANSCRIPTS)
     prior, counts = sms.reference_messages()
@@ -87,7 +115,7 @@ def prepare():
     if set(labels) != set(LABELS):
         raise ValueError("Thiếu lớp để so sánh Macro-F1.")
     report = {
-        "version": RELEASE.name, "catalog_sha256": digest(encode(catalog)),
+        "version": release.name, "catalog_sha256": digest(encode(catalog)),
         "transcripts_sha256": digest(encode(transcripts)), "rows_sha256": digest(encode(rows)),
         "prior_rows": {**counts, sms.RELEASE.name: len(old_text)},
         "prior_sha256": {**old_split["prior_sha256"], sms.RELEASE.name: old_split["transcripts_sha256"]},
@@ -95,27 +123,30 @@ def prepare():
         "labels": labels, "groups": len(rows), "coverage": coverage(selected),
     }
     payload = encode(report)
-    lock = build_lock(report)
-    for path, expected in ((SPLIT, report), (LOCK, lock)):
+    lock = build_lock(report, reviewed)
+    for path, expected in ((split_path, report), (lock_path, lock)):
         if path.exists() and public_json(path) != expected:
             raise ValueError("Bản dựng khác khóa đã công bố.")
-    with TemporaryDirectory(dir=RELEASE.parent) as tmp:
+    with TemporaryDirectory(dir=release.parent) as tmp:
         folder = Path(tmp) / "release"
         folder.mkdir()
         (folder / "rows.json").write_bytes(encode(rows))
         (folder / "manifest.json").write_bytes(payload)
-        folder.rename(RELEASE)
-    for path, data in ((SPLIT, payload), (LOCK, encode(lock))):
+        folder.rename(release)
+    for path, data in ((split_path, payload), (lock_path, encode(lock))):
         if not path.exists():
             with path.open("xb") as stream:
                 stream.write(data)
     print("lock_sha256", digest(encode(lock)), report["counts"], labels)
 
 
-def build_lock(report):
-    if report["catalog_sha256"] != digest(encode(public_json(CATALOG))):
+def build_lock(report, reviewed=False):
+    if report["catalog_sha256"] != digest(encode(load_catalog(reviewed))):
         raise ValueError("Danh mục đã thay đổi.")
+    if reviewed and report["transcripts_sha256"] != public_json(SPLIT)["transcripts_sha256"]:
+        raise ValueError("Không được sửa bản chép khi hiệu đính nhóm.")
     return {
+        **({"review_sha256": digest(encode(public_json(REVIEW)))} if reviewed else {}),
         "protocol_sha256": digest(PROTOCOL.read_text("utf8").encode()),
         "evaluation_manifest_sha256": digest(encode(report)),
         "pilot_lock_sha256": PILOT_LOCK, "pilot_result_sha256": PILOT_RESULT,
@@ -123,10 +154,11 @@ def build_lock(report):
     }
 
 
-def verify_lock(expected):
-    lock = build_lock(public_json(SPLIT))
+def verify_lock(expected, reviewed=False):
+    _, split_path, lock_path, _ = paths(reviewed)
+    lock = build_lock(public_json(split_path), reviewed)
     pilot = public_json(DOCS / "MULTISEED_RESULTS.json")
-    if (digest(encode(lock)) != expected or lock != public_json(LOCK)
+    if (digest(encode(lock)) != expected or lock != public_json(lock_path)
             or digest(encode(pilot)) != PILOT_RESULT or pilot["lock_sha256"] != PILOT_LOCK):
         raise ValueError("Sai khóa hoặc kết quả đợt đầu.")
     return lock, pilot
@@ -169,14 +201,15 @@ def slice_counts(rows, predictions, ids):
     }
 
 
-def evaluate(expected):
-    if OUTPUT.exists():
+def evaluate(expected, reviewed=False):
+    release, _, _, output = paths(reviewed)
+    if output.exists():
         raise ValueError("Đã có báo cáo, không chấm lại.")
-    lock, pilot = verify_lock(expected)
+    lock, pilot = verify_lock(expected, reviewed)
     selections = ms.check_selections()
     ms.verify_lock(PILOT_LOCK, selections)
-    rows, linear, pho, zeros = ms.predict_pairs(selections, lock["evaluation_manifest_sha256"], RELEASE)
-    catalog = public_json(CATALOG)
+    rows, linear, pho, zeros = ms.predict_pairs(selections, lock["evaluation_manifest_sha256"], release)
+    catalog = load_catalog(reviewed)
     ids = {r["id"] for r in rows}
     slices = {key: {r["id"] for r in catalog if r[key] == val and r["id"] in ids}
               for key, val in lock["slices"].items()}
@@ -188,7 +221,7 @@ def evaluate(expected):
         pooled[family] = combine(pilot[family]["pairs"], new[family]["pairs"])
     new["linear"]["zero_vectors"] = zeros
     payload = encode({"lock_sha256": expected, "new": new, "combined": pooled})
-    with OUTPUT.open("xb") as stream:
+    with output.open("xb") as stream:
         stream.write(payload)
     print("result_sha256", digest(payload))
 
@@ -197,13 +230,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("phase", choices=("prepare", "evaluate"))
     parser.add_argument("sha256", nargs="?")
+    parser.add_argument("--reviewed", action="store_true", help="Áp dụng bản hiệu đính nhóm R1")
     args = parser.parse_args()
     os.environ["HF_HUB_OFFLINE"] = "1"
     os.environ["TRANSFORMERS_OFFLINE"] = "1"
     if args.phase == "prepare":
-        prepare()
+        prepare(args.reviewed)
     elif args.sha256:
-        evaluate(args.sha256)
+        evaluate(args.sha256, args.reviewed)
     else:
         parser.error("Cần mã băm của khóa.")
 

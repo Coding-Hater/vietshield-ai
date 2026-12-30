@@ -71,14 +71,14 @@ The [v3 adaptation study](docs/ADAPTATION.md) set aside the 500 groups above, ad
 
 ### Transfer to publicly reported scam messages
 
-The [three-seed study](docs/MULTISEED.md) used 21 previously unseen groups from [public reports](docs/REPORTED_SMS.md), with 14 reported scams and 7 controls. The models and threshold were locked before scoring.
+The independent evaluation now covers **42 groups** from public reports. The [second wave](docs/SMS_EXTENSION.md) adds 12 reported scams and 9 controls. Both waves use the same three seed pairs and 0.5 cutoff, locked before scoring.
 
-| Mean Macro-F1 | v2 | v3 | Change in percentage points | 95% paired bootstrap interval |
-|---|---:|---:|---:|---:|
-| TF-IDF | 65.41% | 55.53% | −9.88 | −37.59 to +16.84 |
-| PhoBERT | 68.65% | 75.99% | +7.33 | −5.55 to +21.68 |
+| Mean Macro-F1, v2 → v3 | [First 21 groups](docs/MULTISEED.md) | 21 new groups | All 42 groups |
+|---|---:|---:|---:|
+| TF-IDF | 65.41% → 55.53% | 75.97% → 75.29% | 70.83% → 65.41% |
+| PhoBERT | 68.65% → 75.99% | 66.18% → 63.26% | 67.50% → 69.77% |
 
-PhoBERT v3 detected 11 of 14 scams at each seed. TF-IDF v3 missed one more scam and added one false alarm. Both intervals include zero. This small sample may contain editorial changes and lacks independent label review. The application still serves v2.
+PhoBERT v3 improved on the first wave and declined on the second. Both 95% paired bootstrap intervals for the change on new groups include zero. The sample is small, only 9 of the new reports explicitly identify SMS as the channel, and labels lack independent review. The application still serves v2.
 
 **URL safety limitation.** On 18,993 eligible PhishVN records the rules flagged only 349 of 2,583 phishing URLs (13.51%). An unflagged link can still be dangerous. OCR has yet to be evaluated on consented SMS screenshots with human transcripts. [Offline checks](docs/EXTERNAL.md#url)
 

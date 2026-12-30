@@ -1,5 +1,7 @@
 # Tập thử SMS trích dẫn công khai · reported-sms-v1
 
+[Đợt thứ hai](SMS_EXTENSION.md) đối chiếu cả 36 bản chép của đợt này trước khi bổ sung 21 nhóm.
+
 **Phạm vi.** Đây là mẫu thuận tiện do dự án tổng hợp từ các SMS được cơ quan, báo chí hoặc người nhận thuật lại. Mới đối với quy trình huấn luyện và đánh giá. Một số bài đã xuất bản nhiều năm trước. Không có quyền truy cập hộp thư của người nhận, nhật ký nhà mạng hoặc kết luận điều tra riêng cho từng tin.
 
 [36 bản ghi nguồn, chủ đề và nhóm](REPORTED_SMS_SOURCES.json) · [Quyết định giữ hoặc loại, mã băm](REPORTED_SMS_SPLIT.json) · [Mã xử lý ngoại tuyến](../dataset_pipeline/reported_sms.py) · [Giao thức](MULTISEED_PROTOCOL.md)

@@ -1,0 +1,14 @@
+{
+  "reason": "Khi rà soát sau phép đo 21 nhóm, phát hiện tiêu đề đã ghi nhầm vào trường group của N06. Ghi chú N07 yêu cầu xếp chung hai tin giả báo có tiền. Sửa siêu dữ liệu và áp dụng lại đúng quy tắc đại diện trước khi đo bản hiệu đính. Không đổi nhãn, nội dung hoặc cấu hình mô hình.",
+  "initial_result_sha256": "7e56e2033641b977ed48dc6f88c71b26d2b1fc31cef76a74dacb67e9a20dc4ae",
+  "changes": {
+    "N06": {
+      "topic": "Giả báo có tiền qua tài khoản",
+      "group": "transfer"
+    },
+    "N12": {
+      "topic": "Dọa ngừng thuê bao vì chưa cập nhật",
+      "evidence": "Công an Vĩnh Long ghi nhận tin dọa khóa trong đợt mạo danh xác thực SIM. Kênh suy từ ngữ cảnh thuê bao. Chỉ trích câu được dẫn."
+    }
+  }
+}

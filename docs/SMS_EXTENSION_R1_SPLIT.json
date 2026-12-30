@@ -1,0 +1,137 @@
+{
+  "catalog_sha256": "772b1564f6b7b2a0f597ca629c23fd5e61d517e9c2720b7298f6051addf5f5c5",
+  "counts": {
+    "redundant": 3,
+    "selected": 20
+  },
+  "coverage": {
+    "channel": {
+      "mobile": {
+        "legitimate": 4,
+        "scam": 7
+      },
+      "sms": {
+        "legitimate": 5,
+        "scam": 4
+      }
+    },
+    "grade": {
+      "A": {
+        "legitimate": 6,
+        "scam": 6
+      },
+      "B": {
+        "legitimate": 3,
+        "scam": 5
+      }
+    },
+    "sector": {
+      "commerce": {
+        "legitimate": 1,
+        "scam": 2
+      },
+      "finance": {
+        "legitimate": 2,
+        "scam": 4
+      },
+      "public": {
+        "legitimate": 3,
+        "scam": 1
+      },
+      "social": {
+        "legitimate": 2,
+        "scam": 1
+      },
+      "telecom": {
+        "legitimate": 1,
+        "scam": 3
+      }
+    },
+    "year": {
+      "2006": {
+        "scam": 1
+      },
+      "2011": {
+        "scam": 1
+      },
+      "2014": {
+        "scam": 1
+      },
+      "2016": {
+        "legitimate": 1
+      },
+      "2018": {
+        "legitimate": 1
+      },
+      "2020": {
+        "legitimate": 1,
+        "scam": 1
+      },
+      "2022": {
+        "scam": 1
+      },
+      "2023": {
+        "legitimate": 1
+      },
+      "2024": {
+        "legitimate": 2
+      },
+      "2025": {
+        "legitimate": 1,
+        "scam": 1
+      },
+      "2026": {
+        "scam": 3
+      },
+      "unknown": {
+        "legitimate": 2,
+        "scam": 2
+      }
+    }
+  },
+  "decisions": {
+    "N01": "selected",
+    "N02": "selected",
+    "N03": "selected",
+    "N04": "redundant",
+    "N05": "selected",
+    "N06": "selected",
+    "N07": "redundant",
+    "N08": "selected",
+    "N09": "selected",
+    "N10": "selected",
+    "N11": "selected",
+    "N12": "selected",
+    "N13": "selected",
+    "N14": "redundant",
+    "N15": "selected",
+    "N16": "selected",
+    "N17": "selected",
+    "N18": "selected",
+    "N19": "selected",
+    "N20": "selected",
+    "N21": "selected",
+    "N22": "selected",
+    "N23": "selected"
+  },
+  "groups": 20,
+  "labels": {
+    "legitimate": 9,
+    "scam": 11
+  },
+  "prior_rows": {
+    "original": 2991,
+    "reported-sms-v1": 36,
+    "spam": 5819,
+    "thormia": 401
+  },
+  "prior_sha256": {
+    "original": "8a29d50a6335c8938b8beef0a3daf57d276e880244394da453bc656f5a4c7847",
+    "reported-sms-v1": "bede20e19bd3fc65f455eac4f98fe22bfc5de09c83de2ea409744829fdff773e",
+    "spam": "e2f672e32d0791bb4062f4cb761713ab4eb79f01a87ea1b20d659a8b4bebaa45",
+    "thormia": "2404a1e1bbecfb3537ae3adb2e9acfa86c96c69eeebd02d0b7468efc7f7ea282"
+  },
+  "rows_sha256": "666f2b06917776ed3982ab2f8bfe5c5b032acae0f5b73b907f7646b52d905d4d",
+  "transcripts_sha256": "82fb8511512e7ccf5f622e5a76888d9ecf592bdffea16f45ef457640a0739ce4",
+  "version": "reported-sms-v2-r1"
+}
