@@ -226,6 +226,9 @@ __marimo__/
 .env.*
 !.env.example
 /data/
+# Phiếu SMS riêng tư kể cả khi sao chép ra ngoài data/
+*.vsms.json
+*.vsms.tmp
 /artifacts/
 /.demo/
 /frontend/node_modules/
