@@ -45,6 +45,25 @@ it('gửi tin nhắn và hiển thị nhãn gộp, mức rủi ro, giải thích
   expect(screen.queryByText('Nghiêng về rác hoặc lừa đảo')).toBeNull()
 })
 
+it('chỉ yêu cầu ngưỡng Anh khi chọn tiếng Anh ở v4', async () => {
+  const api = vi.fn().mockResolvedValue(Response.json({
+    model_version: 'vs-public-sms-v4-bilingual', risk_policy: 'v4-en-uci-val-v1',
+    label: 'legitimate', risk: 'medium', score: 0.395, thresholds: [0.39, 0.75],
+    contributions: [], recommendations: [],
+  }))
+  vi.stubGlobal('fetch', api)
+  render(<MessageAnalysis bilingual />)
+  const language = screen.getByRole<HTMLSelectElement>('combobox')
+  expect(language.value).toBe('vi')
+  fireEvent.change(language, { target: { value: 'en' } })
+  fireEvent.change(screen.getByLabelText('Nội dung tin nhắn'), { target: { value: 'English check' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Phân tích' }))
+  expect(await screen.findByText(/validation spam UCI/)).toBeTruthy()
+  expect(JSON.parse(api.mock.calls[0][1].body)).toEqual({ language: 'en', text: 'English check' })
+  fireEvent.change(language, { target: { value: 'vi' } })
+  expect(screen.queryByText(/validation spam UCI/)).toBeNull()
+})
+
 it.each(['legitimate', 'scam'])('ưu tiên xác minh ở mức trung bình với nhãn %s', async label => {
   const negative = label === 'legitimate'
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({

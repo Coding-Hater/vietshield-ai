@@ -171,7 +171,7 @@ function Models({ onModelChange }: ModelEvents) {
       {data?.items.map(item => <article className={panel} key={item.version}>
         <h2 className="text-xl font-semibold">{item.name}</h2>
         {item.version.endsWith('-bilingual') && <p className="mt-2 text-sm text-muted">
-          Thử nghiệm Việt – Anh. Điểm dưới đây đo spam tiếng Anh trên UCI, chưa đo riêng lừa đảo. V4 dùng lại ngưỡng cảnh báo v2.
+          Thử nghiệm Việt – Anh. Điểm dưới đây đo spam tiếng Anh trên UCI, chưa đo riêng lừa đảo. Chọn tiếng Anh trong biểu mẫu để dùng ngưỡng riêng.
         </p>}
         <p className="my-2 wrap-anywhere text-sm text-muted">{item.version}</p>
         <button disabled={busy || !item.configured || item.version === data.selected} className={button + ' text-accent'}
@@ -194,7 +194,7 @@ function Models({ onModelChange }: ModelEvents) {
   </>
 }
 
-export default function Workspace({ onModelChange }: ModelEvents) {
+export default function Workspace({ onModelChange, bilingual }: ModelEvents & { bilingual?: boolean }) {
   const [section, setSection] = useState<keyof typeof sections>('analyze')
   const [save, setSave] = useState(false)
   return <div className="space-y-6">
@@ -210,7 +210,7 @@ export default function Workspace({ onModelChange }: ModelEvents) {
         <input type="checkbox" checked={save} onChange={event => setSave(event.target.checked)} className="mt-1 accent-accent" />
         Lưu kết quả trong 30 ngày cho trình duyệt này. Không lưu nội dung, URL hay ảnh.
       </label>
-      <Analysis save={save} />
+      <Analysis save={save} bilingual={bilingual} />
     </> : <>
       <h1 className="font-display text-4xl font-bold">{sections[section]}</h1>
       {section === 'history' ? <History /> : section === 'dashboard' ? <Dashboard /> : <Models onModelChange={onModelChange} />}

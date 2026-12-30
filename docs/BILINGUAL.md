@@ -52,7 +52,7 @@ Macro-F1 tăng 8,69 điểm phần trăm. Khoảng tin cậy 95% của chênh l�
 
 Đặt trọng số tin cậy tại `artifacts/bilingual-v4/model.joblib` rồi chạy `docker compose up --build --wait` theo hướng dẫn cấu hình trong README. Compose gắn thư mục chỉ đọc và chạy migration 0004. Nếu chạy riêng backend với PostgreSQL, chạy `python -m alembic upgrade head` từ thư mục backend trước khi khởi động. FastAPI chỉ nạp v4 khi SHA-256 khớp. Git không chứa trọng số.
 
-Trong **Mô hình AI**, chọn **TF-IDF v4 · Việt – Anh** rồi **Chọn phiên bản**. Lựa chọn áp dụng cho trình duyệt hiện tại. Mặc định vẫn là v2. Các mức cảnh báo dùng lại ngưỡng 0,40 và 0,64 của v2, chưa được đánh giá riêng cho tiếng Anh. Bảng trên chỉ đo phân loại nhị phân.
+Trong **Mô hình AI**, chọn **TF-IDF v4 · Việt – Anh** rồi **Chọn phiên bản**. Lựa chọn áp dụng cho trình duyệt hiện tại. Mặc định vẫn là v2. V4 giữ ngưỡng 0,40 và 0,64 cho tiếng Việt. Chọn tiếng Anh để dùng mốc 0,39 và 0,75 từ [validation UCI](V4_FOLLOWUP.md). Bảng trên chỉ đo phân loại nhị phân.
 
 ## Chạy lại validation tại máy nghiên cứu
 

@@ -13,13 +13,17 @@ for snapshot in ("releases_v1.json", "releases_v2.json", "releases_v4.json"):
 ROOT = Path(__file__).resolve().parents[2] / "artifacts"
 
 
-def risk_settings(version):
+def risk_settings(version, language="vi"):
+    if language == "en":
+        if version != BILINGUAL:
+            raise ValueError("English requires v4")
+        return "v4-en-uci-val-v1", (0.39, 0.75)
     # Chọn riêng trên validation mỗi phiên bản. Xem docs/RECHECK*.json.
     return {
         MODEL_VERSION: ("baseline-v1", (LOW_BOUNDARY, HIGH_BOUNDARY)),
         PHOBERT: ("phobert-v1", (0.0089, 0.69)),
         BASELINE_V2: ("baseline-v2", (0.40, 0.64)),
-        # Kế thừa chính sách v2, chưa hiệu chỉnh riêng cho v4.
+        # Tiếng Việt vẫn kế thừa chính sách v2.
         BILINGUAL: ("bilingual-v4-inherited", (LOW_BOUNDARY, HIGH_BOUNDARY)),
         PHOBERT_V2: ("phobert-v2", (0.01, 0.83)),
     }[version]

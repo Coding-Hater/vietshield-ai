@@ -94,7 +94,7 @@ function UrlAnalysis({ save }: { save: boolean }) {
   )
 }
 
-function Screenshot({ save }: { save: boolean }) {
+function Screenshot({ save, bilingual }: { save: boolean; bilingual?: boolean }) {
   const { result, pending, error, send, reset } = useAnalysis<{ text: string }>()
   const [file, setFile] = useState<File | null>(null)
   return (
@@ -121,12 +121,12 @@ function Screenshot({ save }: { save: boolean }) {
         </div>
         {error && <p className="mt-3 text-danger" role="alert">{error}</p>}
       </div>
-      {result && <MessageAnalysis initialText={result.text} save={save} />}
+      {result && <MessageAnalysis initialText={result.text} save={save} bilingual={bilingual} />}
     </section>
   )
 }
 
-export default function Analysis({ save = false }: { save?: boolean }) {
+export default function Analysis({ save = false, bilingual }: { save?: boolean; bilingual?: boolean }) {
   const [mode, setMode] = useState<Mode>('message')
   return (
     <div>
@@ -137,7 +137,7 @@ export default function Analysis({ save = false }: { save?: boolean }) {
             {modes[key]}
           </button>)}
       </div>
-      {mode === 'message' ? <MessageAnalysis save={save} /> : mode === 'url' ? <UrlAnalysis save={save} /> : <Screenshot save={save} />}
+      {mode === 'message' ? <MessageAnalysis save={save} bilingual={bilingual} /> : mode === 'url' ? <UrlAnalysis save={save} /> : <Screenshot save={save} bilingual={bilingual} />}
     </div>
   )
 }

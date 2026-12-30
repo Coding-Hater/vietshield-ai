@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 
 from app.api.workspace import selected
 from app.history import record
-from app.message_model import Risk, UnusableMessage, risk_for_score
+from app.message_model import BILINGUAL, Risk, UnusableMessage, risk_for_score
 from app.registry import resolve_model, risk_settings
 
 router = APIRouter(prefix="/api/v1", tags=["messages"])
@@ -33,6 +33,7 @@ RECOMMENDATIONS: dict[Risk, tuple[str, ...]] = {
 
 class MessageInput(BaseModel):
     text: str = Field(min_length=1, max_length=MAX_MESSAGE_LENGTH)
+    language: Literal["vi", "en"] = "vi"
 
 
 class Contribution(BaseModel):
@@ -65,6 +66,8 @@ def analyze_message(body: MessageInput, request: Request, response: Response) ->
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Hãy nhập nội dung tin nhắn.", headers=headers)
 
     version = selected(request)
+    if body.language == "en" and version != BILINGUAL:
+        raise HTTPException(422, "Hãy chọn TF-IDF v4 để phân tích tin tiếng Anh.", headers=headers)
     model = resolve_model(request.app.state, version)
     if model is None:
         raise HTTPException(
@@ -80,7 +83,7 @@ def analyze_message(body: MessageInput, request: Request, response: Response) ->
     except UnusableMessage as error:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(error), headers=headers) from None
 
-    policy, thresholds = risk_settings(version)
+    policy, thresholds = risk_settings(version, body.language)
     risk = risk_for_score(score, *thresholds)
     response.headers.update(headers)
     result = MessageAnalysis(

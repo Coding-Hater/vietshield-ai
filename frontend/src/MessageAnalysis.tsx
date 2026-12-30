@@ -88,7 +88,9 @@ function Result({ analysis }: { analysis: Analysis }) {
           <p className="mt-2">Thấp khi điểm dưới {formatScore.format(analysis.thresholds[0])}.
             Cao từ {formatScore.format(analysis.thresholds[1])}. Các điểm còn lại ở mức trung bình.</p>
           {analysis.model_version.endsWith('-bilingual')
-            ? <p>V4 dùng lại ngưỡng cảnh báo v2. Ba mức này chưa được kiểm chứng riêng cho tiếng Anh.</p>
+            ? <p>{analysis.risk_policy === 'v4-en-uci-val-v1'
+              ? 'Ngưỡng tiếng Anh được chọn trên validation spam UCI. Chưa đo ba mức trên tập độc lập.'
+              : 'V4 dùng lại ngưỡng cảnh báo v2 cho tiếng Việt.'}</p>
             : <p>Bộ ngưỡng {analysis.risk_policy} ưu tiên giảm bỏ sót nên có thể đề nghị xác minh cả khi điểm dưới 50%.</p>}
         </details>
       )}
@@ -108,7 +110,10 @@ async function errorMessage(response: Response): Promise<string> {
   return 'Không thể phân tích tin nhắn. Hãy thử lại.'
 }
 
-export default function MessageAnalysis({ initialText = '', save = false }: { initialText?: string; save?: boolean }) {
+export default function MessageAnalysis({ initialText = '', save = false, bilingual = false }: {
+  initialText?: string; save?: boolean; bilingual?: boolean
+}) {
+  const [language, setLanguage] = useState('vi')
   const [text, setText] = useState(initialText)
   const [analysis, setAnalysis] = useState<Analysis | null>(null)
   const [pending, setPending] = useState(false)
@@ -139,7 +144,7 @@ export default function MessageAnalysis({ initialText = '', save = false }: { in
         headers: { 'Content-Type': 'application/json',
           ...(save ? { 'X-Save-History': '1' } : {}),
           ...(initialText ? { 'X-Input-Kind': 'image' } : {}) },
-        body: JSON.stringify({ text }),
+        body: JSON.stringify(bilingual ? { text, language } : { text }),
         signal: controller.signal,
         cache: 'no-store',
       })
@@ -183,6 +188,14 @@ export default function MessageAnalysis({ initialText = '', save = false }: { in
 
       <div className="mt-8 grid items-start gap-5 md:grid-cols-[1fr_1.15fr]">
         <form onSubmit={submit} className="min-w-0 border border-line bg-panel p-5 sm:p-6">
+          {bilingual && <label className="mb-4 block text-sm font-semibold">
+            Ngôn ngữ tin nhắn
+            <select value={language} disabled={pending} className="mt-2 block w-full border border-line bg-canvas p-3"
+              onChange={event => { setLanguage(event.target.value); setAnalysis(null); setError('') }}>
+              <option value="vi">Tiếng Việt</option>
+              <option value="en">Tiếng Anh (spam)</option>
+            </select>
+          </label>}
           <label htmlFor="message" className="block font-semibold">Nội dung tin nhắn</label>
           <textarea
             id="message"

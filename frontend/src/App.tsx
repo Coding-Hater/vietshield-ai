@@ -4,12 +4,14 @@ import Workspace from './Workspace'
 type DatabaseStatus = 'connected' | 'not_configured' | 'unavailable' | 'unknown'
 type SystemStatus = { api: boolean; database: DatabaseStatus; sms: string | null }
 
+const bilingualName = 'TF-IDF v4 · Việt – Anh'
+
 async function fetchSms(signal: AbortSignal): Promise<string | null> {
   const response = await fetch('/api/v1/ready/sms', { signal, cache: 'no-store' })
   const data = await response.json()
   if (response.status === 503 && data.status === 'not_ready') return null
   if (response.ok && data.status === 'ready' && data.model_version === 'vs-public-sms-v4-bilingual') {
-    return 'TF-IDF v4 · Việt – Anh'
+    return bilingualName
   }
   const version = /^vs-public-sms-(v[12])-(baseline|phobert)$/.exec(data.model_version)
   if (!response.ok || data.status !== 'ready' || !version) throw new Error()
@@ -102,7 +104,7 @@ export default function App() {
       </header>
 
       <main className="space-y-10 py-7">
-        <Workspace onModelChange={refresh} />
+        <Workspace onModelChange={refresh} bilingual={status?.sms === bilingualName} />
         <details className="max-w-md border-t border-line pt-4" open>
           <summary className="mb-4 cursor-pointer font-semibold">Trạng thái hệ thống</summary>
           <dl className="space-y-3" aria-live="polite" aria-busy={status === null}>
