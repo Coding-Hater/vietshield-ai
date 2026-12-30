@@ -126,18 +126,18 @@ function Screenshot({ save, bilingual }: { save: boolean; bilingual?: boolean })
   )
 }
 
-export default function Analysis({ save = false, bilingual }: { save?: boolean; bilingual?: boolean }) {
+export default function Analysis({ save = false, bilingual, demo = false }: { save?: boolean; bilingual?: boolean; demo?: boolean }) {
   const [mode, setMode] = useState<Mode>('message')
   return (
     <div>
       <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label="Loại đầu vào">
-        {(Object.keys(modes) as Mode[]).map(key =>
+        {(Object.keys(modes) as Mode[]).filter(key => !demo || key !== 'image').map(key =>
           <button key={key} aria-pressed={mode === key} onClick={() => setMode(key)}
             className="border border-line px-3 py-2 text-sm font-semibold aria-pressed:border-accent aria-pressed:text-accent hover:bg-panel">
             {modes[key]}
           </button>)}
       </div>
-      {mode === 'message' ? <MessageAnalysis save={save} bilingual={bilingual} /> : mode === 'url' ? <UrlAnalysis save={save} /> : <Screenshot save={save} bilingual={bilingual} />}
+      {mode === 'message' ? <MessageAnalysis demo={demo} save={save} bilingual={bilingual} /> : mode === 'url' ? <UrlAnalysis save={save} /> : <Screenshot save={save} bilingual={bilingual} />}
     </div>
   )
 }

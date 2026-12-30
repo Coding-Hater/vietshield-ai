@@ -194,9 +194,15 @@ function Models({ onModelChange }: ModelEvents) {
   </>
 }
 
-export default function Workspace({ onModelChange, bilingual }: ModelEvents & { bilingual?: boolean }) {
+export default function Workspace({ onModelChange, bilingual, demo = false }: ModelEvents & { demo?: boolean; bilingual?: boolean }) {
   const [section, setSection] = useState<keyof typeof sections>('analyze')
   const [save, setSave] = useState(false)
+  if (demo) return <div className="space-y-6">
+    <p className="border-l-2 border-accent pl-3 text-sm text-muted">
+      Bản demo cục bộ · Tin nhắn tiếng Việt và URL. Không lưu lịch sử.
+    </p>
+    <Analysis demo />
+  </div>
   return <div className="space-y-6">
     <nav aria-label="Chức năng" className="flex flex-wrap gap-x-6 gap-y-2 border-b border-line">
       {(Object.keys(sections) as Array<keyof typeof sections>).map(key =>

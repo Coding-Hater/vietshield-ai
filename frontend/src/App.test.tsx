@@ -19,6 +19,9 @@ it('hiển thị trạng thái API và PostgreSQL từ backend', async () => {
   expect(await screen.findByText('Đang hoạt động')).toBeTruthy()
   expect(screen.getByText('Đã kết nối')).toBeTruthy()
   expect(screen.getByText(/TF-IDF v2 · huấn luyện tại chỗ/)).toBeTruthy()
+  expect(screen.queryByText('Ảnh chụp')).toBeNull()
+  expect(screen.queryByRole('checkbox')).toBeNull()
+  expect(screen.getByText('Đường dẫn')).toBeTruthy()
   expect(fetchStatus.mock.calls.map(([url]) => url)).toEqual(['/api/v1/health', '/api/v1/ready', '/api/v1/ready/sms'])
 })
 

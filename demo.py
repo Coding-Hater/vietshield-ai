@@ -32,42 +32,74 @@ def ensure_source(path: Path, download: bool):
             file.write(payload)
 
 
-def start_local(port):
-    """Cài môi trường riêng và phục vụ React cùng cổng với API."""
+def fingerprint(web):
+    """Khóa đầu vào và bản build để tránh trình chiếu nhầm giao diện cũ."""
+    digest = hashlib.sha256()
+    paths = [ROOT / "backend/requirements.txt"]
+    frontend = ROOT / "frontend"
+    paths.extend(frontend / name for name in WEB_FILES)
+    for folder in (frontend / "src", frontend / "public", web / "dist"):
+        paths.extend(p for p in folder.rglob("*") if p.is_file())
+    for path in sorted(paths):
+        digest.update(path.relative_to(ROOT).as_posix().encode())
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+WEB_FILES = ("package.json", "package-lock.json", "vite.config.ts", "tsconfig.json", "index.html")
+
+
+def prepare(runtime, python, web):
     npm = shutil.which("npm")
     if not npm:
         raise ValueError("Cần cài Node.js 24 và npm.")
-    runtime = BUILD / "python"
-    python = runtime / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     if not python.is_file():
         venv.create(runtime, with_pip=True)
     subprocess.run([python, "-m", "pip", "install", "--disable-pip-version-check",
                     "-r", ROOT / "backend/requirements.txt"], check=True)
     # Không thay node_modules hoặc dist của người đang phát triển giao diện.
-    web = BUILD / "web"
     web.mkdir(parents=True, exist_ok=True)
-    for name in ("package.json", "package-lock.json", "vite.config.ts", "tsconfig.json", "index.html"):
+    for name in WEB_FILES:
         shutil.copy2(ROOT / "frontend" / name, web / name)
     for folder in ("src", "public"):
         shutil.copytree(ROOT / "frontend" / folder, web / folder, dirs_exist_ok=True)
     subprocess.run([npm, "ci", "--no-audit", "--no-fund"], cwd=web, check=True)
     subprocess.run([npm, "run", "build"], cwd=web, check=True)
+    (BUILD / "prepared.sha256").write_text(fingerprint(web), encoding="ascii")
+
+
+def start_local(port, offline=False, check=False):
+    runtime = BUILD / "python"
+    python = runtime / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    web = BUILD / "web"
+    if not offline and not check:
+        prepare(runtime, python, web)
+    stamp = BUILD / "prepared.sha256"
+    if not (python.is_file() and (web / "dist/index.html").is_file() and stamp.is_file()
+            and stamp.read_text("ascii") == fingerprint(web)):
+        raise ValueError("Chưa chuẩn bị hoặc bản build đã thay đổi. Chạy python demo.py --download.")
     env = {key: value for key, value in os.environ.items()
            if not key.startswith(("POSTGRES_", "VIETSHIELD_"))}
     env.update(PYTHONPATH=os.pathsep.join([str(ROOT), str(ROOT / "backend")]),
                VIETSHIELD_DEMO_SOURCE=str(SOURCE), OPENBLAS_NUM_THREADS="2", OMP_NUM_THREADS="2")
-    subprocess.run([python, "-m", "dataset_pipeline.serve_demo", str(port)], cwd=ROOT, env=env, check=True)
+    if check:
+        subprocess.run([python, "-m", "pip", "check"], check=True, env=env)
+    subprocess.run([python, "-m", "dataset_pipeline.serve_demo", "check" if check else str(port)],
+                   cwd=ROOT, env=env, check=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--download", action="store_true", help="Cho phép tải CSV còn thiếu")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--download", action="store_true", help="Cho phép tải CSV còn thiếu")
+    modes.add_argument("--offline", action="store_true", help="Dùng bản đã chuẩn bị, không tải lại")
+    modes.add_argument("--check", action="store_true", help="Kiểm tra môi trường và chạy thử mô hình")
     parser.add_argument("--port", type=int, default=18080)
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
         parser.error("Cổng phải từ 1 đến 65535.")
     ensure_source(SOURCE, args.download)
-    start_local(args.port)
+    start_local(args.port, args.offline, args.check)
 
 
 if __name__ == "__main__":

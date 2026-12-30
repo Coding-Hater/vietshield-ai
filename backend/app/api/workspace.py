@@ -53,6 +53,8 @@ def dashboard(request: Request, days: int = Query(7, ge=1, le=30), key: str = De
 
 
 def selected(request):
+    if getattr(request.app.state, "refit", False):
+        return request.app.state.default_version
     return request.cookies.get("vs_model", request.app.state.default_version)
 
 

@@ -44,9 +44,9 @@ async def lifespan(app: FastAPI):
     app.state.models = {
         MODEL_VERSION: None if source else load_message_model(),
         BASELINE_V2: baseline,
-        BILINGUAL: load_message_model(BILINGUAL),
-        PHOBERT: PhoBERT(),
-        PHOBERT_V2: PhoBERT(PHOBERT_V2),
+        BILINGUAL: None if source else load_message_model(BILINGUAL),
+        PHOBERT: None if source else PhoBERT(),
+        PHOBERT_V2: None if source else PhoBERT(PHOBERT_V2),
     }
     app.state.default_version = BASELINE_V2 if app.state.models[BASELINE_V2] is not None else MODEL_VERSION
     task = asyncio.create_task(cleanup(engine)) if engine is not None else None
@@ -64,7 +64,7 @@ async def lifespan(app: FastAPI):
             engine.dispose()
 
 
-app = FastAPI(title="VietShield AI", version="0.2.0", lifespan=lifespan)
+app = FastAPI(title="VietShield AI", version="1.0.0", lifespan=lifespan)
 app.include_router(health_router)
 app.include_router(messages_router)
 app.include_router(urls_router)

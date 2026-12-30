@@ -110,8 +110,8 @@ async function errorMessage(response: Response): Promise<string> {
   return 'Không thể phân tích tin nhắn. Hãy thử lại.'
 }
 
-export default function MessageAnalysis({ initialText = '', save = false, bilingual = false }: {
-  initialText?: string; save?: boolean; bilingual?: boolean
+export default function MessageAnalysis({ initialText = '', save = false, bilingual = false, demo = false }: {
+  initialText?: string; save?: boolean; bilingual?: boolean; demo?: boolean
 }) {
   const [language, setLanguage] = useState('vi')
   const [text, setText] = useState(initialText)
@@ -183,7 +183,7 @@ export default function MessageAnalysis({ initialText = '', save = false, biling
         </h1>
       )}
       <p className="mt-3 max-w-xl text-pretty leading-relaxed text-muted">
-        Kiểm tra tin nhắn tiếng Việt với nhãn gộp “rác hoặc lừa đảo”. Với tin tiếng Anh, chọn TF-IDF v4 trong Mô hình AI để kiểm tra spam.
+        Kiểm tra tin nhắn tiếng Việt với nhãn gộp “rác hoặc lừa đảo”.{!demo && ' Với tin tiếng Anh, chọn TF-IDF v4 trong Mô hình AI để kiểm tra spam.'}
       </p>
 
       <div className="mt-8 grid items-start gap-5 md:grid-cols-[1fr_1.15fr]">
