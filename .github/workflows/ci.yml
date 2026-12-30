@@ -96,3 +96,21 @@ jobs:
       - name: Clean up containers
         if: always()
         run: docker compose down
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/tags/v1.0.0'
+    needs: [dataset, backend, frontend, compose]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish verified demo and defense materials
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "VietShield AI 1.0.0" \
+            --notes-file docs/RELEASE_1.0.0.md docs/BAO_VE.pdf docs/VietShield-AI.docx \
+            docs/VietShield-AI.pdf docs/demo/vietshield.webm

@@ -4,7 +4,9 @@
 
 **Should I verify this Vietnamese message before acting on it?** VietShield flags suspicious SMS, explains which character fragments influenced the linear classifier, and suggests a next step. Its positive class includes both **spam and scams**, including advertising. A high score alone cannot establish fraud.
 
-[Watch the 2-minute walkthrough](docs/demo/vietshield.webm) · [OCR review](docs/demo/ocr.png) · [URL checks](docs/demo/url.png) · [Model comparison](docs/demo/models.png) · [Dashboard](docs/demo/dashboard.png)
+[Defense slides in Vietnamese](docs/BAO_VE.pdf) · [Lightweight interface](docs/demo/quick.png) · [English SMS](docs/demo/bilingual.png)
+
+[Watch the walkthrough](docs/demo/vietshield.webm) · [OCR review](docs/demo/ocr.png) · [URL checks](docs/demo/url.png) · [Model comparison](docs/demo/models.png) · [Dashboard](docs/demo/dashboard.png)
 
 ![A Vietnamese prize message flagged by the character TF-IDF classifier](docs/demo/sms.png)
 
@@ -20,7 +22,7 @@ cd vietshield-ai
 python demo.py --download
 ```
 
-Open [the app](http://127.0.0.1:18080) when Uvicorn is ready. Use `--port 18081` if the default port is busy. Stop with Ctrl+C. The interface is in Vietnamese. Choose **Tin nhắn** for SMS, enter a message and click **Phân tích**. **Đường dẫn** checks a URL as text.
+Open [the app](http://127.0.0.1:18080) when Uvicorn is ready. Use `--port 18081` if the default port is busy. Stop with Ctrl+C. After setup, run `python demo.py --check` and restart with `python demo.py --offline` for a local presentation. The interface is in Vietnamese. Choose **Tin nhắn** for SMS, enter a message and click **Phân tích**. **Đường dẫn** checks a URL as text.
 
 The launcher installs dependencies under `.demo/`. With `--download` it fetches the missing [pinned SMS source](https://huggingface.co/datasets/trannguyenthaituan/vietnamese_sms_dataset/tree/a90e2bd), checks the SHA-256 digest, reconstructs the grouped split and fits the reference baseline in memory using only the 1,357 training rows. Data and model weights stay out of Git. See [source credits and privacy limitations](docs/DATA_CARD.md).
 

@@ -2,6 +2,10 @@
 
 Dự kiến 12 phút cho hai người, chưa tính hỏi đáp. Phân công trình bày dự kiến theo [lộ trình](ROADMAP.md). A trình bày dữ liệu và mô hình, B phụ trách ứng dụng và kiểm thử. Dùng một máy chiếu và một cửa sổ trình duyệt riêng. Không mở liên kết trong tin nhắn.
 
+Mở [slide HTML](BAO_VE.html) ngay trong bản clone, nhấn F11 và chuyển trang bằng phím mũi tên. Có thể dùng [bản PDF](BAO_VE.pdf) khi trình chiếu trên máy khác.
+
+Nếu chỉ có bản [demo ngoại tuyến](SETUP.md), trình diễn SMS và URL trực tiếp. Chọn tin minh họa rồi nhấn **Phân tích**. Mở phần giải thích, nêu khả năng báo nhầm và thử URL dạng IP dành cho tài liệu. Dùng [video đã ghi](demo/vietshield.webm) cho OCR, lịch sử, thống kê và chuyển mô hình. Trong phần cuối video, v4 dùng nhánh tiếng Anh do người dùng chọn thủ công.
+
 ## Chuẩn bị từ hôm trước
 
 1. Trên máy trình bày, làm theo [hướng dẫn cục bộ](WORKSPACE.md). Chuẩn bị PostgreSQL riêng cho demo, chạy migration, kiểm tra phiên bản Python, Node và Java. Chỉ chuyển các artifact được phép dùng và xác minh hash. Không sao chép mật khẩu, cookie, môi trường ảo Windows hay CSV vào Git.

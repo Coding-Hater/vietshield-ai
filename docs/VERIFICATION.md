@@ -2,6 +2,22 @@
 
 Các kết quả dưới đây ghi nhận từng thời điểm. [GitHub Actions trên main](https://github.com/Coding-Hater/vietshield-ai/actions/workflows/ci.yml?query=branch%3Amain) cho biết trạng thái hiện tại. Các job CI dùng bản clone không có trọng số. Đối chiếu dự đoán và phép đo ngoài nguồn cần dữ liệu và mô hình tại máy.
 
+## Demo 1.0.0 trên Windows
+
+| Phạm vi | Kiểm tra cục bộ | Kết quả |
+| --- | --- | --- |
+| Dữ liệu và khởi động | `python -m pytest -q dataset_pipeline/tests` | 134 đạt |
+| API | Pytest, PostgreSQL 18 tạm, Alembic, PaddleOCR, PhoBERT và v4 | 78 đạt, 2 cảnh báo |
+| React | `npm test` và `npm run build` trong frontend | 20 đạt, TypeScript và Vite thành công |
+| Bản ngoại tuyến | `python demo.py --check`, Chrome nối API ở cổng 18080 | CSV, giao diện, FastAPI và TF-IDF v2 đạt |
+| Bố cục sau chỉnh sửa | Trang đầu, cảnh báo SMS và URL dạng IP ở 320, 390 và 1.360 px | 9 trường hợp không tràn ngang, không có yêu cầu ra ngoài từ trang |
+
+Tại `1a56c11`, chạy `python demo.py --download` trên bản clone sạch cùng máy. Chrome thực hiện 31 vòng SMS và URL trong 900 giây, xen kẽ chiều rộng 390 và 1.360 px. Lần chạy dài dùng giao diện trước khi chỉnh bố cục. Chưa chạy 15 phút trên máy thứ hai. Docker Desktop cục bộ không có daemon sẵn sàng, xem job Compose trên Actions.
+
+Video 135 giây ghi trên Chrome với PostgreSQL tạm. Đã kiểm tra SMS v2, URL, OCR, chuyển PhoBERT, thống kê giảm từ 4 xuống 3 sau khi xóa, chọn v4 tiếng Anh và chuyển về v2. Trang không gửi yêu cầu ra ngoài máy trong lần ghi.
+
+Ví dụ giao diện tự soạn chỉ dùng để kiểm tra thao tác. Một tin hẹn gặp ở thư viện nhận cảnh báo cao từ TF-IDF v2 dù nội dung lành tính. OCR trên ảnh tiêu đề đọc “nhắn” thành “nhăn”. Các quan sát này không tham gia huấn luyện, chọn ngưỡng hoặc tính điểm nghiên cứu.
+
 ## Mốc đối chứng v1
 
 Đã chạy cục bộ trên Windows, mã gốc `4353907`, Python 3.11, PostgreSQL 18 tạm, có PaddleOCR và PhoBERT. Đây là kết quả trước khi sửa ở giai đoạn 1.

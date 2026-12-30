@@ -16,7 +16,7 @@ Từ khóa gồm SMS tiếng Việt, phân loại văn bản, TF-IDF, PhoBERT, c
 
 ### Bố cục
 
-Chương 1 xác định bài toán. Chương 2 trình bày dữ liệu. Chương 3 mô tả phương pháp. Chương 4 giải thích thiết kế hệ thống. Chương 5 so sánh mô hình. Chương 6 phân tích ngưỡng cảnh báo. Chương 7 trình bày kiểm chứng và giới hạn. Chương 8–9 đánh giá v2 so với mốc v1 của chương 2–6. Phần cuối tập hợp tài liệu tham khảo và thông tin tái lập.
+Chương 1–4 trình bày bài toán, dữ liệu, phương pháp và hệ thống. Chương 5–7 phân tích kết quả, ngưỡng cảnh báo và giới hạn của v1. Chương 8–9 đánh giá v2. Chương 10–11 khảo sát thay đổi nguồn, mô hình song ngữ và phạm vi bản trình diễn 1.0.0.
 
 ## 1. Bài toán và câu hỏi nghiên cứu
 
@@ -167,7 +167,7 @@ Trên 32 tin xác thực sau ba lượt làm nóng, thời gian CPU trung vị c
 
 Các kiểm thử dữ liệu đối chiếu mã băm, phân bố nhãn và điều kiện cách ly nhóm. Kiểm thử API dùng PostgreSQL tạm để kiểm tra di chuyển lược đồ, phân trang, giới hạn lưu giữ, truy cập giữa hai phiên và tổng hợp theo ngày. Kiểm thử React bao gồm trạng thái trống, lỗi, xác nhận xóa và chuyển phiên bản. Biên bản nghiệm thu tách các kiểm thử đã chạy khỏi điều kiện còn thiếu [8].
 
-Với đường dẫn, kiểm thử chặn phân giải tên miền và kết nối socket trong tiến trình Python. Giao diện chỉ gửi chuỗi đến API nội bộ. Đối với ảnh tiêu đề giao diện “Phân tích tin nhắn”, bản Latin PP-OCRv5 trả “Phân tích tin nhn” ở cả PNG và JPEG. Từ điển đã kiểm tra thiếu chữ “ắ”. Đây là lỗi chức năng có thể quan sát, chưa phải phép đo trên ảnh chụp thực tế [6].
+Với đường dẫn, kiểm thử chặn phân giải tên miền và kết nối socket trong tiến trình Python. Giao diện chỉ gửi chuỗi đến API nội bộ. Ở lần thử ban đầu, mô hình Latin PP-OCRv5 bỏ mất chữ “ắ” trên ảnh tiêu đề “Phân tích tin nhắn” [6]. Khi ghi hình bản trình diễn 1.0.0, mô hình đọc “nhắn” thành “nhăn”. Các lỗi này minh họa lý do cần rà lại chữ. Chưa có phép đo trên tập ảnh SMS thật.
 
 ### 7.2. Giới hạn của kết luận
 
@@ -234,6 +234,47 @@ Từng dòng so Macro-F1 trên cùng nhóm tin trước và sau biến đổi. S
 
 Bỏ dấu gây giảm lớn nhất cho cả hai mô hình. Với teencode, mỗi mô hình chỉ đổi một nhãn. Những biến thể tự tạo có thể làm đổi nghĩa và chưa đại diện cho cách viết trên thực tế.
 
+## 10. Kết quả khi thay đổi nguồn tin nhắn
+
+### 10.1. Tin rác và tin lừa đảo
+
+Nhóm so sánh ba mô hình TF-IDF ở seed 42, giữ mốc nhị phân 0,5. V3 học thêm từ 2.134 nhóm tin tiếng Việt mang nhãn ham hoặc spam. V4 bổ sung 2.899 nhóm tin tiếng Anh, kết hợp đặc trưng từ và ký tự. Hai thay đổi đồng thời về dữ liệu và đặc trưng khiến ta chưa thể quy chênh lệch cho riêng việc học thêm tiếng Anh [11].
+
+| Macro-F1 theo nguồn | v2 | v3 | v4 |
+|---|---:|---:|---:|
+| 712 nhóm ham/spam | 14,83% | 85,49% | 89,49% |
+| 41 nhóm ngoài nguồn | 70,29% | 64,83% | 61,97% |
+
+Ở hàng đầu, các nhóm đánh giá tách khỏi train nhưng cùng nguồn với một phần dữ liệu học của v3 và v4. V4 bỏ sót 18/71 tin spam và báo nhầm 7/641 tin hợp lệ. V2 có một tin không có đặc trưng. Bảng dùng dự đoán từ hệ số chặn cho tin đó, còn ứng dụng từ chối suy luận.
+
+Ở hàng thứ hai, 41 nhóm tin trích từ tài liệu công khai gồm 25 tin lừa đảo và 16 đối chứng. Cả ba mô hình phát hiện 17/25 tin dương. V2 báo nhầm 4 tin, v3 báo nhầm 6 tin và v4 báo nhầm 7 tin. Mẫu nhỏ, chọn thủ công, một số nguồn chưa xác nhận kênh SMS. Khoảng bootstrap 95% cho chênh lệch Macro-F1 v4 trừ v2 trải từ −27,35 đến +10,14 điểm phần trăm. Nhóm chưa có đủ bằng chứng khẳng định mô hình nào tốt hơn trên tin lừa đảo thực tế.
+
+### 10.2. Phạm vi tiếng Anh
+
+Trên 967 nhóm test UCI giữ riêng, Macro-F1 tăng từ 87,63% ở v3 lên 96,32% ở v4. Số báo nhầm giảm từ 28 xuống 3 và số bỏ sót giảm từ 13 xuống 8. Tập này đo spam tiếng Anh trong cùng nguồn UCI. Nhóm chọn hai ngưỡng cảnh báo 0,39 và 0,75 trên 967 nhóm validation khác. Chưa có phép đo độc lập cho ba mức cảnh báo mới [12].
+
+## 11. Quyết định triển khai và giới hạn
+
+### 11.1. Kiểm tra khi thiếu một nguồn huấn luyện
+
+Nhóm loại lần lượt từng nguồn Việt khỏi train rồi học lại từ vựng, trọng số IDF và bộ phân loại. Mỗi lần, nhóm đo trên validation của nguồn đã loại. Trong 20 cấu hình mới, một cấu hình đạt tiêu chí lựa chọn. Cấu hình này loại 253 từ thông dụng ở nhánh từ và giảm C từ 10 xuống 5 [13].
+
+| Macro-F1 trên validation | Công thức v4 | Ứng viên |
+|---|---:|---:|
+| Thiếu nguồn Việt gốc | 40,34% | 41,50% |
+| Thiếu nguồn ham/spam | 64,11% | 70,22% |
+| Trung bình hai hướng | 52,23% | 55,86% |
+| Học chung, đo trên nguồn Việt gốc | 94,04% | 93,49% |
+| Học chung, đo trên nguồn ham/spam | 88,68% | 87,98% |
+
+Khi thiếu nguồn ham/spam, ứng viên giảm báo nhầm từ 108 xuống 68 nhưng vẫn bỏ sót 27 tin. Khi học chung, cả hai điểm validation Việt đều giảm. Các lượt lựa chọn dùng chung validation nên chưa chứng minh ứng viên cải thiện phát hiện lừa đảo ngoài nguồn. Nhóm giữ ứng viên ở giai đoạn nghiên cứu và không dùng test để điều chỉnh mô hình.
+
+### 11.2. Phạm vi bản trình diễn 1.0.0
+
+Ứng dụng mặc định dùng TF-IDF v2 để giải thích ngay trên CPU. Bản đầy đủ cho phép chọn PhoBERT hoặc v4 song ngữ. Bản gọn dựng lại TF-IDF v2 trong bộ nhớ, phân tích SMS tiếng Việt và kiểm tra cấu trúc URL tại máy. Hệ thống chưa phân loại từng hình thức lừa đảo.
+
+Trên PhishVN, quy tắc URL phát hiện 276/1.686 mẫu dương tầng gold và 73/897 mẫu dương tầng silver [14]. Do đó, mức thấp chưa bảo đảm an toàn. Khi nhận dạng ảnh, người dùng cần kiểm tra lại dấu và chữ số trước khi phân tích. Chưa có tập ảnh SMS thật có bản chép để đo tỷ lệ lỗi ký tự.
+
 ## Tài liệu tham khảo và tái lập
 
 ### Nguồn bên ngoài
@@ -260,6 +301,34 @@ Bỏ dấu gây giảm lớn nhất cho cả hai mô hình. Với teencode, mỗ
 
 [10] docs/STUDY.md, docs/STUDY.json và docs/reliability.svg. Ba seed, các lượt sai, biểu đồ độ tin cậy và biến thể tự tạo.
 
-### Điều kiện tái lập
+[11] docs/ADAPTATION.md, docs/SMS_EXTENSION.md và docs/V4_VI.json. Nguồn, bản chia và các ma trận lỗi ở hai tập tiếng Việt.
 
-Bản dữ liệu vs-public-sms-v1 có SHA-256 của dataset.csv là 385792fe9a344a597e8c19412586d495df99d4c01448b18cd50657f3f47a3f31. Cấu hình tham chiếu gồm Python 3.11.9, scikit-learn 1.9.1, PyTorch 2.8.0 và Transformers 4.57.3. Trọng số và dữ liệu không nằm trong Git. Chạy lại suy luận từ trọng số đã lưu giúp kiểm tra báo cáo. Lệnh tái lập v2 nằm trong docs/EXPERIMENTS.md.
+[12] Almeida và Gómez Hidalgo (2011). [SMS Spam Collection](https://doi.org/10.24432/C5CC84), UCI, CC BY 4.0. Xem docs/BILINGUAL.md và docs/V4_FOLLOWUP.md về chia nhóm và chọn ngưỡng.
+
+[13] Gene Diaz. [Stopwords Vietnamese](https://github.com/stopwords-iso/stopwords-vi/tree/0bf911ed74c5eb15bb6b1ca3b20f0ee390e193e1), MIT. Xem docs/TRANSFER.md và ba báo cáo validation.
+
+[14] T. N. Vu. [PhishVN, Mendeley Data v5](https://doi.org/10.17632/b97hxbxtpd.5), CC BY 4.0. Xem docs/EXTERNAL.md về tiêu chí lọc và đánh giá URL.
+
+## Phụ lục. Tái lập và trình diễn
+
+### Môi trường nghiên cứu
+
+Môi trường tham chiếu dùng Python 3.11.9, scikit-learn 1.9.1, PyTorch 2.8.0 và Transformers 4.57.3. Tệp dữ liệu và trọng số nằm ngoài Git. Mỗi bản công bố lưu mã băm để đối chiếu trước khi chạy. Tài liệu docs/EXPERIMENTS.md mô tả lệnh tái lập v2.
+
+### Bản trình diễn gọn
+
+Lần đầu cần Python 3.11, Node.js 24 và kết nối mạng. Tại thư mục dự án, chạy python demo.py --download rồi đợi máy chủ sẵn sàng. Lệnh tải CSV từ bản công khai đã khóa, đối chiếu SHA-256, cài các gói vào thư mục riêng và dựng giao diện.
+
+Sau khi dừng máy chủ, chạy python demo.py --check để kiểm tra môi trường và thử suy luận. Khi trình chiếu, chạy python demo.py --offline và mở http://127.0.0.1:18080. Mỗi lần khởi động, chương trình chỉ học từ 1.357 tin train. Kết quả demo không thay thế số liệu kiểm thử từ mô hình đã lưu.
+
+### Phân biệt hai cách chạy
+
+| Chức năng | Bản gọn | Bản đầy đủ |
+|---|---:|---:|
+| Kiểm tra tin Việt | TF-IDF v2 | Chọn mô hình |
+| Phân tích URL thụ động | Có | Có |
+| Rà chữ từ ảnh | Không | Cần PaddleOCR |
+| Lưu lịch sử và thống kê | Không | Cần PostgreSQL |
+| Phân tích tin tiếng Anh | Không | Cần v4 |
+
+Trong phiên trình diễn đầy đủ, nhóm dùng tin minh họa tự soạn, một địa chỉ IP dành cho tài liệu và ảnh tiêu đề ứng dụng. Những dữ liệu này chỉ phục vụ kiểm tra thao tác. Bản ghi và kịch bản trong kho giúp đối chiếu từng bước nếu máy trình bày thiếu tài nguyên.

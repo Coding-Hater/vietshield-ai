@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VietShield AI | Bảo vệ đồ án</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d192b;font-family:Arial,sans-serif;color:#f8faff;display:grid;place-items:center;min-height:100dvh}
+main{width:min(100vw,177.77778vh);container-type:inline-size}
+section{display:none;flex-direction:column;justify-content:center;background:#112641;position:relative;width:100%;height:56.25cqw;padding:5cqw 6cqw 6cqw;font-size:2.05cqw;line-height:1.4}
+section.active{display:flex}
+h1,h2,p{margin:0}
+h1{font-size:7cqw;letter-spacing:-.3cqw;line-height:1.1}
+h2{font-size:3.65cqw;line-height:1.14;letter-spacing:-.11cqw;margin-bottom:2cqw}
+p{max-width:85ch;color:#deeafe}
+p+p{margin-top:1.5cqw}
+strong,em{color:#9ac5ff;font-style:normal}
+b{color:#ffb3a7}
+.hero{font-size:8cqw;line-height:1.1;font-weight:bold;color:#9ac5ff;display:block;letter-spacing:-.3cqw;margin:1cqw 0}
+.title img{width:8cqw;margin-bottom:2.8cqw}
+.title p{font-size:2.8cqw;max-width:26em;margin-top:1.8cqw}
+small{position:absolute;bottom:2.5cqw;left:6cqw;font-size:1.18cqw;color:#b3c7df}
+table{width:100%;border-collapse:collapse;margin:1cqw 0 2.1cqw;font-variant-numeric:tabular-nums}
+td,th{padding:1.22cqw .55cqw;border-bottom:1px solid #506884;text-align:right}
+th{font-size:1.65cqw;color:#9ac5ff}
+td:first-child,th:first-child{text-align:left}
+.split{display:grid;grid-template-columns:55% 1fr;gap:3cqw;align-items:center}
+.split img{width:100%;max-height:35cqw;object-fit:contain}
+.split p{font-size:1.85cqw}
+nav{position:absolute;right:4cqw;bottom:1.7cqw;display:flex;align-items:center;gap:1cqw;font-size:1.2cqw}
+main{position:relative}
+button{color:#9ac5ff;background:transparent;font:inherit;font-size:2cqw;cursor:pointer;border:0;padding:0 .5cqw}
+button:focus-visible{outline:2px solid #9ac5ff}
+@page{size:1280px 720px;margin:0}
+@media print{
+body,main{display:block;width:1280px;min-height:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+section{display:flex;break-after:page}
+section:last-of-type{break-after:auto}
+nav{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="title active">
+<img src="../frontend/public/shield.svg" alt="">
+<h1>VietShield AI</h1>
+<p>Phát hiện và cảnh báo tin nhắn rác hoặc lừa đảo bằng tiếng Việt</p>
+<small>Đồ án tốt nghiệp ngành Công nghệ thông tin</small>
+</section>
+<section>
+<h2>Khi nào người nhận nên dừng lại để xác minh?</h2>
+<div class="split"><img src="demo/sms.png" alt="Kết quả phân tích trên giao diện thật">
+<div><p>VietShield AI đánh giá nội dung, chỉ ra cụm ký tự ảnh hưởng đến điểm và gợi ý cách kiểm tra người gửi.</p>
+<p><strong>Dữ liệu gộp quảng cáo rác và lừa đảo.</strong> Điểm cao chưa đủ để kết luận người gửi gian lận.</p></div></div>
+<small>Giao diện VietShield AI với tin minh họa tự soạn</small>
+</section>
+<section>
+<h2>Các tin gần giống nhau phải ở cùng một tập</h2>
+<p>Từ 2.991 SMS công khai, nhóm che định danh và lọc trùng, giữ lại 2.263 tin thuộc 1.942 nhóm.</p>
+<table><thead><tr><th>Phần dữ liệu</th><th>Hợp lệ</th><th>Rác hoặc lừa đảo</th><th>Tổng số tin</th></tr></thead>
+<tbody><tr><td>Huấn luyện</td><td>962</td><td>395</td><td>1.357</td></tr>
+<tr><td>Chọn cấu hình</td><td>320</td><td>132</td><td>452</td></tr>
+<tr><td>Kiểm thử</td><td>322</td><td>132</td><td>454</td></tr></tbody></table>
+<p>Giữ các biến thể cùng mẫu trong một nhóm giúp hạn chế việc mô hình ghi nhớ câu mẫu rồi gặp lại trên tập kiểm thử.</p>
+<small>Trần Nguyễn Thái Tuấn và cộng sự, Vietnamese SMS Dataset. Nhóm chia lại dữ liệu với seed 42.</small>
+</section>
+<section>
+<h2>Hai cách phân tích cùng một tin nhắn</h2>
+<table><thead><tr><th>Đặc điểm</th><th>TF-IDF v2</th><th>PhoBERT v2</th></tr></thead>
+<tbody><tr><td>Đầu vào</td><td>Cụm 3 đến 5 ký tự</td><td>Văn bản đã tách từ</td></tr>
+<tr><td>Phân loại</td><td>Hồi quy logistic</td><td>Transformer tinh chỉnh</td></tr>
+<tr><td>Căn cứ giải thích</td><td>Trọng số nhân giá trị TF-IDF</td><td>Chưa giải thích từng cụm</td></tr></tbody></table>
+<p>Nhóm chọn TF-IDF cho bản demo vì mô hình chạy trên CPU và cho thấy cụm từ nào làm tăng hoặc giảm điểm.</p>
+<small>VietShield AI, thiết kế thí nghiệm v2</small>
+</section>
+<section>
+<h2>PhoBERT bỏ sót ít hơn trên 454 tin kiểm thử</h2>
+<table><thead><tr><th>Mô hình v2</th><th>Macro-F1</th><th>Báo nhầm</th><th>Bỏ sót</th></tr></thead>
+<tbody><tr><td>TF-IDF</td><td>93,90%</td><td>13</td><td>10</td></tr>
+<tr><td>PhoBERT</td><td><strong>96,29%</strong></td><td>9</td><td><strong>5</strong></td></tr></tbody></table>
+<p>Macro-F1 cho hai lớp trọng số bằng nhau. Khoảng tin cậy 95% cho chênh lệch trải từ −0,51 đến +5,80 điểm phần trăm.</p>
+<p>Khoảng này chứa 0 nên kết quả chưa đủ để khẳng định ưu thế ổn định.</p>
+<small>VietShield AI, kiểm chứng v2 với seed 42 và ngưỡng phân loại 0,5</small>
+</section>
+<section>
+<h2>Kiểm tra URL mà không mở trang đích</h2>
+<div class="split"><img src="demo/url.png" alt="Phân tích URL dùng địa chỉ IP dành cho tài liệu">
+<div><p>API đọc chuỗi để tìm dấu hiệu như IP trực tiếp, liên kết rút gọn và tên miền giả thương hiệu. API không truy vấn DNS hay theo chuyển hướng.</p>
+<p>Trên tầng gold của PhishVN, quy tắc chỉ phát hiện <b>276/1.686</b> URL lừa đảo. Mức thấp vẫn cần thận trọng.</p></div></div>
+<small>T. N. Vu, PhishVN v3.1.1. Giao diện dùng địa chỉ IP dành cho tài liệu.</small>
+</section>
+<section>
+<h2>Người dùng rà lại văn bản trước khi phân tích</h2>
+<div class="split"><img src="demo/ocr.png" alt="Bước sửa chữ nhận dạng từ ảnh">
+<div><p>PaddleOCR đọc “tin nhắn” thành <b>“tin nhăn”</b> trong lần thử trên ảnh tiêu đề.</p>
+<p>Người dùng có thể sửa chữ trước khi gửi. Việc trích xuất ảnh không tạo bản ghi lịch sử.</p>
+<p>Nhóm chưa đo tỷ lệ lỗi trên ảnh SMS thực tế.</p></div></div>
+<small>VietShield AI, thử nghiệm với ảnh chụp tiêu đề ứng dụng</small>
+</section>
+<section>
+<h2>Lịch sử chỉ lưu khi người dùng bật tùy chọn</h2>
+<div class="split"><img src="demo/dashboard.png" alt="Thống kê từ các lượt thực hiện khi demo">
+<div><p>PostgreSQL lưu kết quả theo trình duyệt trong 30 ngày. Nội dung SMS, URL và ảnh không nằm trong bảng lịch sử.</p>
+<p>Biểu đồ đếm <strong>lượt phân tích đã lưu</strong>. Mỗi lượt chưa chắc là một vụ lừa đảo.</p></div></div>
+<small>VietShield AI, dữ liệu phát sinh trong phiên trình diễn</small>
+</section>
+<section>
+<h2>Hiệu quả thay đổi theo nguồn tin</h2>
+<p>Macro-F1 của ba mô hình TF-IDF trên hai tập tiếng Việt</p>
+<table><thead><tr><th>Tập đánh giá</th><th>v2</th><th>v3</th><th>v4</th></tr></thead>
+<tbody><tr><td>712 nhóm tin thường và spam</td><td>14,83%</td><td>85,49%</td><td><strong>89,49%</strong></td></tr>
+<tr><td>41 nhóm từ tài liệu công khai</td><td>70,29%</td><td>64,83%</td><td><b>61,97%</b></td></tr></tbody></table>
+<p>V3 và v4 học thêm tin cùng nguồn với tập 712 nhóm. Trên 41 nhóm ngoài nguồn, cả ba phát hiện 17/25 tin lừa đảo. V4 báo nhầm 7 tin, v2 báo nhầm 4 tin.</p>
+<small>VietShield AI, so sánh cùng seed 42. Mẫu 41 nhóm nhỏ và chọn thủ công.</small>
+</section>
+<section>
+<h2>Thêm tiếng Anh giúp phát hiện spam trên UCI</h2>
+<span class="hero">96,32%</span>
+<p>Macro-F1 của v4 trên 967 nhóm kiểm thử UCI, so với 87,63% của v3. V4 học thêm từ 2.899 nhóm UCI và kết hợp đặc trưng từ với ký tự.</p>
+<p>Nhóm chọn ngưỡng cảnh báo tiếng Anh 0,39 và 0,75 trên tập xác thực riêng. Cần kiểm chứng độc lập ba mức cảnh báo này.</p>
+<small>Almeida và Gómez Hidalgo, SMS Spam Collection, UCI. Nhãn dương là spam tiếng Anh.</small>
+</section>
+<section>
+<h2>Giảm báo nhầm khi thiếu một nguồn Việt</h2>
+<p>Nhóm lần lượt loại từng nguồn khỏi huấn luyện và đo trên phần xác thực của nguồn đó.</p>
+<table><thead><tr><th>Macro-F1 trên tập xác thực</th><th>Công thức v4</th><th>Ứng viên</th></tr></thead>
+<tbody><tr><td>Thiếu nguồn Việt gốc</td><td>40,34%</td><td>41,50%</td></tr>
+<tr><td>Thiếu nguồn ham/spam</td><td>64,11%</td><td>70,22%</td></tr>
+<tr><td>Trung bình</td><td>52,23%</td><td><strong>55,86%</strong></td></tr></tbody></table>
+<p>Ở hướng thứ hai, số báo nhầm giảm từ 108 xuống 68. Cả hai vẫn bỏ sót 27 tin.</p>
+<small>VietShield AI, 20 biến thể trên tập xác thực. Cấu hình chọn loại từ thông dụng và dùng C = 5.</small>
+</section>
+<section>
+<h2>VietShield hỗ trợ người nhận xác minh tin nhắn</h2>
+<p><strong>Giữ TF-IDF v2 làm mặc định.</strong> Người dùng có thể đọc giải thích và đối chiếu với PhoBERT hoặc chọn v4 cho tin tiếng Anh.</p>
+<p>Ứng viên mới giảm điểm trên cả hai nguồn Việt khi huấn luyện chung. Nhóm giữ mô hình này ở giai đoạn nghiên cứu.</p>
+<p>Để đo chính xác khả năng phát hiện lừa đảo, cần một tập mới có nhãn tách biệt với quảng cáo và có tin hợp lệ đối chứng.</p>
+<small>VietShield AI, phạm vi bản trình diễn 1.0.0</small>
+</section>
+<nav aria-label="Chuyển trang"><button aria-label="Trang trước">‹</button><output></output><button aria-label="Trang sau">›</button></nav>
+</main>
+<script>
+const slides = [...document.querySelectorAll('section')]
+let current=0
+function go(i) {
+ current=Math.max(0,Math.min(slides.length-1,i))
+ slides.forEach((s,n)=>s.classList.toggle('active',n===current))
+ document.querySelector('output').textContent=(current+1)+' / '+slides.length
+}
+document.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>go(current+(i?1:-1)))
+document.addEventListener('keydown',e=>{
+ if(e.key==='Home')go(0)
+ if(e.key==='End')go(slides.length-1)
+ if(['ArrowRight','PageDown'].includes(e.key))go(current+1)
+ if(['ArrowLeft','PageUp'].includes(e.key))go(current-1)
+})
+go(0)
+</script>
+</body></html>

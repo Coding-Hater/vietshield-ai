@@ -4,7 +4,9 @@
 
 **Tin nhắn này có cần xác minh trước khi làm theo?** VietShield phân tích SMS tiếng Việt, giải thích các cụm ký tự ảnh hưởng đến điểm baseline và đưa ra khuyến nghị. Nhãn nguồn gộp **rác hoặc lừa đảo**, bao gồm cả quảng cáo.
 
-## Demo
+## Demo 1.0.0
+
+[Slide bảo vệ](docs/BAO_VE.pdf) · [Kịch bản](docs/DEFENSE.md) · [Bản chạy nhanh](docs/demo/quick.png) · [SMS tiếng Anh](docs/demo/bilingual.png)
 
 [Xem bản ghi trên Chrome](docs/demo/vietshield.webm) · [URL](docs/demo/url.png) · [OCR](docs/demo/ocr.png) · [PhoBERT](docs/demo/phobert.png) · [Các phiên bản](docs/demo/models.png) · [Lịch sử](docs/demo/history.png) · [Thống kê](docs/demo/dashboard.png)
 
@@ -21,6 +23,8 @@ python demo.py --download
 ```
 
 Lần đầu cần Internet để cài thư viện và tải [CSV công khai CC BY 4.0](docs/DATA_CARD.md). Demo xác minh SHA-256, khôi phục bản chia v2 và huấn luyện TF-IDF trong RAM trên 1.357 tin train. Chạy được SMS và URL thụ động. [Cài bản đầy đủ](docs/SETUP.md) để dùng PostgreSQL, PaddleOCR và PhoBERT.
+
+Sau khi chuẩn bị, dừng bằng Ctrl+C. Chạy `python demo.py --check` để kiểm tra, sau đó dùng `python demo.py --offline` khi trình bày.
 
 Nhập SMS, chọn **Phân tích**. Ở mức trung bình, ứng dụng đề nghị xác minh thêm. Với bản đầy đủ, bạn có thể rà chữ nhận dạng từ ảnh và chọn PhoBERT trong **Mô hình AI** để đối chiếu.
 
