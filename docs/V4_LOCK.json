@@ -1,0 +1,13 @@
+{
+  "validation_sha256": "9f1e471a856645be013ff30c8d7c78a1ff73786c290220135f020077b91415b5",
+  "v4_sha256": "f078aa16fb5867e14c8c75cdf146db05f10e8802a05c2e519fc104f44e7f20b0",
+  "v3_fingerprint": "658aae2afec8cdbdc43837ee34a5e7df9baffd78a77a673261206d8b21096466",
+  "test_sha256": "319475f9e02b13917d129c47379e683211bd42f6e939fa3e0a25f9e3226ce8c9",
+  "groups": 967,
+  "variant": "word_lr",
+  "seed": 42,
+  "cutoff": 0.5,
+  "bootstrap": 10000,
+  "gate": "delta_macro_f1_ci95_low > 0 and v4_recall >= v3_recall",
+  "scope": "UCI English spam, opt-in only"
+}
