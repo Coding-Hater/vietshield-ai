@@ -1,0 +1,44 @@
+{
+  "columns": [
+    "ham",
+    "spam"
+  ],
+  "counts": {
+    "high": [
+      3,
+      70
+    ],
+    "low": [
+      874,
+      4
+    ],
+    "medium": [
+      5,
+      11
+    ]
+  },
+  "inherited_0.40_0.64": {
+    "high": [
+      5,
+      72
+    ],
+    "low": [
+      874,
+      5
+    ],
+    "medium": [
+      3,
+      8
+    ]
+  },
+  "model": "f078aa16fb5867e14c8c75cdf146db05f10e8802a05c2e519fc104f44e7f20b0",
+  "policy": "v4-en-uci-val-v1",
+  "thresholds": [
+    0.39,
+    0.75
+  ],
+  "validation": {
+    "groups": 967,
+    "sha256": "fb4ec2628b42f0df229b11eadfd7bb405a819f1c773668415d5da32b1083368a"
+  }
+}
