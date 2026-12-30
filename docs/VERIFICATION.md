@@ -115,3 +115,9 @@ Chạy cục bộ trên Windows, Python 3.11.9, scikit-learn 1.9.1, RTX 4050 Lap
 Chạy thêm seed 17 và 73 trên cùng máy với v3. Giữ nguyên seed 42 và cách chọn ứng viên. [Khóa đánh giá](MULTISEED_LOCK.json) lưu ở `4da90b7` trước khi chấm [21 nhóm](REPORTED_SMS.md). Chỉ đối chiếu độ trùng với các tập cũ, không tối ưu trên test. [Bảng theo seed](MULTISEED.md) và [JSON kết quả](MULTISEED_RESULTS.json) bao gồm độ lệch chuẩn mẫu và khoảng bootstrap ghép cặp theo nhóm.
 
 Pytest dữ liệu cục bộ đạt **80/80**. Kiểm tra logic lọc trùng, mã băm, lựa chọn trên validation, số liệu từ ma trận, thống kê từng cặp và hai README. Các kiểm thử không thay thế việc thẩm định nhãn hoặc đo trên dữ liệu thực địa được thu thập có sự đồng ý.
+
+## Mở rộng tập trích dẫn độc lập
+
+Đã chấm TF-IDF và PhoBERT v2/v3, seed 17, 42 và 73, trên [đợt mở rộng](SMS_EXTENSION.md). Khóa ban đầu ở `6ba2fbf`. Phát hiện lỗi nhóm N06 sau khi chấm. Giữ [báo cáo ban đầu](SMS_EXTENSION_RESULTS.json), khóa [hiệu đính](SMS_EXTENSION_REVIEW.json) tại `48c3027` rồi chấm lại [20 nhóm](SMS_EXTENSION_R1_RESULTS.json). Không thay nhãn, bản chép, ngưỡng hay lựa chọn mô hình. Kết quả gộp sử dụng 21 nhóm cũ và 20 nhóm mới.
+
+Đã dựng riêng cả hai bản chia trong thư mục tạm và đối chiếu mã băm với khóa tương ứng. Kết quả trong `artifacts` khớp JSON chuẩn hóa đã công bố. Chạy `python -m pytest -q dataset_pipeline/tests` trên máy, **94/94 đạt**. Kiểm thử công khai kiểm tra số liệu và chuỗi mã băm, không tải bản chép hay trọng số.

@@ -6,7 +6,7 @@ Các [nguồn đánh giá bổ sung](EXTERNAL.md#sms) được xử lý riêng, 
 
 [reported-sms-v1](REPORTED_SMS.md) là tập đánh giá riêng gồm 14 tin lừa đảo theo nguồn và 7 tin đối chứng sau lọc. Không dùng mẫu này để huấn luyện hoặc chọn tham số. Bản chép từ nguồn công khai có thể đã được biên tập. Không có thẩm định độc lập của hai người.
 
-[Đợt mở rộng reported-sms-v2](SMS_EXTENSION.md) bổ sung 12 nhóm lừa đảo và 9 nhóm đối chứng, sau khi đối chiếu cả 36 bản chép đợt đầu. Trong 21 nhóm mới, 9 nhóm được nguồn ghi rõ là SMS. Còn lại là tin trong ngữ cảnh thuê bao di động, số điện thoại hoặc tổng đài. [Danh mục](SMS_EXTENSION_SOURCES.json) ghi căn cứ từng nhãn. Chỉ dùng để đánh giá. Số phiên bản tập đánh giá độc lập với số phiên bản mô hình.
+[Đợt mở rộng reported-sms-v2-r1](SMS_EXTENSION.md) bổ sung 11 nhóm lừa đảo và 9 nhóm đối chứng, sau khi đối chiếu cả 36 bản chép đợt đầu. Trong 20 nhóm mới, 9 nhóm được nguồn ghi rõ là SMS. Còn lại là tin trong ngữ cảnh thuê bao di động, số điện thoại hoặc tổng đài. Đọc [danh mục](SMS_EXTENSION_SOURCES.json) cùng [hiệu đính sau lần chấm đầu](SMS_EXTENSION_REVIEW.json) để xem căn cứ từng nhãn và cách gộp hai tin giả báo có tiền. Chỉ dùng để đánh giá. Số phiên bản tập đánh giá độc lập với số phiên bản mô hình.
 
 **Nguồn.** [Vietnamese SMS Dataset, revision a90e2bd](https://huggingface.co/datasets/trannguyenthaituan/vietnamese_sms_dataset/tree/a90e2bd), tệp full_dataset.csv, 2.991 dòng. Tran Nguyen Thai Tuan, Le Hoang Khang, Nguyen Minh Tai, Nguyen Van Thang và Mai Hoang Dinh. Nguồn công bố giấy phép CC BY 4.0. Xem [đối chiếu SHA-256 và loại mẫu](BASELINE_REPORT.md).
 

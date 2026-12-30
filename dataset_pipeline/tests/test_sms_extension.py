@@ -97,11 +97,15 @@ def test_review_corrects_campaign_without_changing_labels_or_transcripts():
         ext.verify_lock(LOCK_SHA, reviewed=True)
 
 
-def test_published_extension_recomputes_each_pair_and_checks_slices():
-    result = ms.public_json(ms.DOCS / "SMS_EXTENSION_RESULTS.json")
-    assert digest(encode(result)) == "7e56e2033641b977ed48dc6f88c71b26d2b1fc31cef76a74dacb67e9a20dc4ae"
-    lock, pilot = ext.verify_lock(result["lock_sha256"])
-    split = ms.public_json(ext.SPLIT)
+@pytest.mark.parametrize("reviewed", [False, True])
+def test_published_extension_recomputes_each_pair_and_checks_slices(reviewed):
+    name = "SMS_EXTENSION_R1_RESULTS.json" if reviewed else "SMS_EXTENSION_RESULTS.json"
+    result = ms.public_json(ms.DOCS / name)
+    expected = ("a3c0d7447f4c39e9eb8e8cc0f3c667b2052eac740aa6305434c087d6a6d7ef7b" if reviewed
+                else ms.public_json(ext.REVIEW)["initial_result_sha256"])
+    assert digest(encode(result)) == expected
+    lock, pilot = ext.verify_lock(result["lock_sha256"], reviewed)
+    split = ms.public_json(ext.paths(reviewed)[1])
     new, combined = result["new"], result["combined"]
     assert new["groups"] == split["groups"]
     assert new["positive"] == split["labels"]["scam"]
@@ -137,7 +141,7 @@ def test_published_extension_recomputes_each_pair_and_checks_slices():
 
 
 def test_bilingual_summary_and_detailed_report():
-    result = ms.public_json(ms.DOCS / "SMS_EXTENSION_RESULTS.json")
+    result = ms.public_json(ms.DOCS / "SMS_EXTENSION_R1_RESULTS.json")
     pilot = ms.public_json(ms.DOCS / "MULTISEED_RESULTS.json")
     detail = (ms.DOCS / "SMS_EXTENSION.md").read_text("utf8")
     for family, title in (("linear", "TF-IDF"), ("phobert", "PhoBERT")):

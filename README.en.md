@@ -71,12 +71,12 @@ The [v3 adaptation study](docs/ADAPTATION.md) set aside the 500 groups above, ad
 
 ### Transfer to publicly reported scam messages
 
-The independent evaluation now covers **42 groups** from public reports. The [second wave](docs/SMS_EXTENSION.md) adds 12 reported scams and 9 controls. Both waves use the same three seed pairs and 0.5 cutoff, locked before scoring.
+The independent evaluation now covers **41 groups** from public reports. The [second wave](docs/SMS_EXTENSION.md) adds 11 reported scams and 9 controls after correcting a grouping error found after initial scoring. Both waves use the same three seed pairs and 0.5 cutoff, locked before scoring.
 
-| Mean Macro-F1, v2 → v3 | [First 21 groups](docs/MULTISEED.md) | 21 new groups | All 42 groups |
+| Mean Macro-F1, v2 → v3 | [First 21 groups](docs/MULTISEED.md) | 20 new groups | All 41 groups |
 |---|---:|---:|---:|
-| TF-IDF | 65.41% → 55.53% | 75.97% → 75.29% | 70.83% → 65.41% |
-| PhoBERT | 68.65% → 75.99% | 66.18% → 63.26% | 67.50% → 69.77% |
+| TF-IDF | 65.41% → 55.53% | 74.94% → 74.42% | 70.29% → 64.83% |
+| PhoBERT | 68.65% → 75.99% | 64.67% → 61.53% | 66.88% → 69.23% |
 
 PhoBERT v3 improved on the first wave and declined on the second. Both 95% paired bootstrap intervals for the change on new groups include zero. The sample is small, only 9 of the new reports explicitly identify SMS as the channel, and labels lack independent review. The application still serves v2.
 

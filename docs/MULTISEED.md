@@ -1,6 +1,6 @@
 # SMS lừa đảo từ nguồn khác · v2 và v3 qua ba seed
 
-Đây là đợt đầu. Xem [21 nhóm mới và kết quả gộp 42 nhóm](SMS_EXTENSION.md) với cùng cấu hình.
+Đây là đợt đầu. Xem [20 nhóm mới và kết quả gộp 41 nhóm](SMS_EXTENSION.md) với cùng cấu hình.
 
 **PhoBERT v3 phát hiện 11 trong 14 tin được nguồn xác định là lừa đảo ở cả ba seed.** PhoBERT v2 phát hiện 9, 9 và 10 tin. Số báo nhầm không đổi trong từng cặp. TF-IDF v3 bỏ sót thêm một tin và báo nhầm thêm một tin so với v2. Tín hiệu cải thiện trên nguồn ham/spam không đồng đều khi chuyển sang tin lừa đảo.
 
